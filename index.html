@@ -26,18 +26,22 @@
     --text-sm--line-height: calc(1.25 / 0.875);
     --text-lg: 1.125rem;
     --text-lg--line-height: calc(1.75 / 1.125);
-    --text-xl: 1.25rem;
-    --text-xl--line-height: calc(1.75 / 1.25);
     --text-2xl: 1.5rem;
     --text-2xl--line-height: calc(2 / 1.5);
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --tracking-tight: -0.025em;
+    --tracking-wider: 0.05em;
+    --leading-tight: 1.25;
     --leading-snug: 1.375;
     --leading-relaxed: 1.625;
     --radius-md: 0.375rem;
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
@@ -193,6 +197,9 @@
   }
 }
 @layer utilities {
+  .pointer-events-none {
+    pointer-events: none;
+  }
   .visible {
     visibility: visible;
   }
@@ -202,6 +209,9 @@
   .fixed {
     position: fixed;
   }
+  .relative {
+    position: relative;
+  }
   .sticky {
     position: sticky;
   }
@@ -210,6 +220,12 @@
   }
   .top-0 {
     top: 0px;
+  }
+  .top-1\/2 {
+    top: calc(1 / 2 * 100%);
+  }
+  .top-full {
+    top: 100%;
   }
   .right-0 {
     right: 0px;
@@ -222,6 +238,15 @@
   }
   .bottom-5 {
     bottom: calc(var(--spacing) * 5);
+  }
+  .bottom-full {
+    bottom: 100%;
+  }
+  .left-0 {
+    left: 0px;
+  }
+  .left-3 {
+    left: calc(var(--spacing) * 3);
   }
   .z-10 {
     z-index: 10;
@@ -253,9 +278,6 @@
   .m-0 {
     margin: 0px;
   }
-  .-mx-2 {
-    margin-inline: calc(var(--spacing) * -2);
-  }
   .mx-auto {
     margin-inline: auto;
   }
@@ -265,20 +287,20 @@
   .mt-1 {
     margin-top: var(--spacing);
   }
+  .mt-1\.5 {
+    margin-top: calc(var(--spacing) * 1.5);
+  }
   .mt-2 {
     margin-top: calc(var(--spacing) * 2);
   }
-  .mt-3 {
-    margin-top: calc(var(--spacing) * 3);
+  .mt-3\.5 {
+    margin-top: calc(var(--spacing) * 3.5);
+  }
+  .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
   }
   .mb-2 {
     margin-bottom: calc(var(--spacing) * 2);
-  }
-  .line-clamp-2 {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
   }
   .block {
     display: block;
@@ -301,17 +323,41 @@
   .table {
     display: table;
   }
+  .h-1\.5 {
+    height: calc(var(--spacing) * 1.5);
+  }
   .h-4 {
     height: calc(var(--spacing) * 4);
   }
+  .h-6 {
+    height: calc(var(--spacing) * 6);
+  }
+  .h-7 {
+    height: calc(var(--spacing) * 7);
+  }
   .h-full {
     height: 100%;
+  }
+  .max-h-60 {
+    max-height: calc(var(--spacing) * 60);
   }
   .min-h-screen {
     min-height: 100vh;
   }
   .w-4 {
     width: calc(var(--spacing) * 4);
+  }
+  .w-6 {
+    width: calc(var(--spacing) * 6);
+  }
+  .w-7 {
+    width: calc(var(--spacing) * 7);
+  }
+  .w-16 {
+    width: calc(var(--spacing) * 16);
+  }
+  .w-\[244px\] {
+    width: 244px;
   }
   .w-full {
     width: 100%;
@@ -346,6 +392,10 @@
   .border-collapse {
     border-collapse: collapse;
   }
+  .-translate-y-1\/2 {
+    --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
   .transform {
     transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
   }
@@ -361,11 +411,17 @@
   .grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .grid-cols-7 {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
   .flex-col {
     flex-direction: column;
   }
   .flex-wrap {
     flex-wrap: wrap;
+  }
+  .items-baseline {
+    align-items: baseline;
   }
   .items-center {
     align-items: center;
@@ -388,6 +444,9 @@
   .justify-end {
     justify-content: flex-end;
   }
+  .gap-0\.5 {
+    gap: calc(var(--spacing) * 0.5);
+  }
   .gap-1 {
     gap: var(--spacing);
   }
@@ -408,6 +467,9 @@
   }
   .gap-5 {
     gap: calc(var(--spacing) * 5);
+  }
+  .gap-6 {
+    gap: calc(var(--spacing) * 6);
   }
   .gap-\[2px\] {
     gap: 2px;
@@ -452,6 +514,12 @@
     margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
   }
+  .gap-x-2 {
+    column-gap: calc(var(--spacing) * 2);
+  }
+  .gap-y-1 {
+    row-gap: var(--spacing);
+  }
   :where(.divide-y > :not(:last-child)) {
     --tw-divide-y-reverse: 0;
     border-bottom-style: var(--tw-border-style);
@@ -478,6 +546,9 @@
   }
   .rounded {
     border-radius: 0.25rem;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
   }
   .rounded-full {
     border-radius: calc(infinity * 1px);
@@ -540,9 +611,6 @@
   .p-2\.5 {
     padding: calc(var(--spacing) * 2.5);
   }
-  .p-3 {
-    padding: calc(var(--spacing) * 3);
-  }
   .p-3\.5 {
     padding: calc(var(--spacing) * 3.5);
   }
@@ -576,6 +644,9 @@
   .px-4 {
     padding-inline: calc(var(--spacing) * 4);
   }
+  .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
   .py-0\.5 {
     padding-block: calc(var(--spacing) * 0.5);
   }
@@ -597,14 +668,14 @@
   .py-3\.5 {
     padding-block: calc(var(--spacing) * 3.5);
   }
-  .py-5 {
-    padding-block: calc(var(--spacing) * 5);
+  .py-4 {
+    padding-block: calc(var(--spacing) * 4);
+  }
+  .py-6 {
+    padding-block: calc(var(--spacing) * 6);
   }
   .py-8 {
     padding-block: calc(var(--spacing) * 8);
-  }
-  .pt-0\.5 {
-    padding-top: calc(var(--spacing) * 0.5);
   }
   .pt-1 {
     padding-top: var(--spacing);
@@ -618,11 +689,23 @@
   .pt-4 {
     padding-top: calc(var(--spacing) * 4);
   }
+  .pr-3 {
+    padding-right: calc(var(--spacing) * 3);
+  }
+  .pb-0\.5 {
+    padding-bottom: calc(var(--spacing) * 0.5);
+  }
   .pb-2 {
     padding-bottom: calc(var(--spacing) * 2);
   }
   .pb-2\.5 {
     padding-bottom: calc(var(--spacing) * 2.5);
+  }
+  .pl-4 {
+    padding-left: calc(var(--spacing) * 4);
+  }
+  .pl-8 {
+    padding-left: calc(var(--spacing) * 8);
   }
   .text-center {
     text-align: center;
@@ -640,6 +723,10 @@
     font-size: var(--text-2xl);
     line-height: var(--tw-leading, var(--text-2xl--line-height));
   }
+  .text-3xl {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+  }
   .text-lg {
     font-size: var(--text-lg);
     line-height: var(--tw-leading, var(--text-lg--line-height));
@@ -648,10 +735,6 @@
     font-size: var(--text-sm);
     line-height: var(--tw-leading, var(--text-sm--line-height));
   }
-  .text-xl {
-    font-size: var(--text-xl);
-    line-height: var(--tw-leading, var(--text-xl--line-height));
-  }
   .text-xs {
     font-size: var(--text-xs);
     line-height: var(--tw-leading, var(--text-xs--line-height));
@@ -659,8 +742,15 @@
   .text-\[10px\] {
     font-size: 10px;
   }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
   .text-\[13px\] {
     font-size: 13px;
+  }
+  .leading-none {
+    --tw-leading: 1;
+    line-height: 1;
   }
   .leading-relaxed {
     --tw-leading: var(--leading-relaxed);
@@ -669,6 +759,10 @@
   .leading-snug {
     --tw-leading: var(--leading-snug);
     line-height: var(--leading-snug);
+  }
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
   }
   .font-medium {
     --tw-font-weight: var(--font-weight-medium);
@@ -682,6 +776,10 @@
     --tw-tracking: var(--tracking-tight);
     letter-spacing: var(--tracking-tight);
   }
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
   .break-words {
     overflow-wrap: break-word;
   }
@@ -690,6 +788,9 @@
   }
   .text-\[var\(--background\)\] {
     color: var(--background);
+  }
+  .text-\[var\(--error\)\] {
+    color: var(--error);
   }
   .text-\[var\(--foreground\)\] {
     color: var(--foreground);
@@ -700,8 +801,14 @@
   .text-\[var\(--muted-foreground\)\] {
     color: var(--muted-foreground);
   }
-  .text-\[var\(--primary\)\] {
-    color: var(--primary);
+  .text-\[var\(--secondary-text\)\] {
+    color: var(--secondary-text);
+  }
+  .text-\[var\(--success\)\] {
+    color: var(--success);
+  }
+  .uppercase {
+    text-transform: uppercase;
   }
   .tabular-nums {
     --tw-numeric-spacing: tabular-nums;
@@ -745,6 +852,10 @@
     --tw-duration: 200ms;
     transition-duration: 200ms;
   }
+  .ease-in-out {
+    --tw-ease: var(--ease-in-out);
+    transition-timing-function: var(--ease-in-out);
+  }
   .select-none {
     -webkit-user-select: none;
     user-select: none;
@@ -752,18 +863,23 @@
   .placeholder\:text-\[var\(--placeholder\)\]::placeholder {
     color: var(--placeholder);
   }
-  .first\:pt-1:first-child {
-    padding-top: var(--spacing);
-  }
-  .last\:pb-1:last-child {
-    padding-bottom: var(--spacing);
-  }
   @media (hover: hover) {
-    .hover\:border-\[var\(--primary\)\]:hover {
-      border-color: var(--primary);
+    .hover\:bg-\[var\(--content\)\]:hover {
+      background-color: var(--content);
+    }
+    .hover\:bg-\[var\(--content\)\]\/40:hover {
+      background-color: var(--content);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-\[var\(--content\)\]\/40:hover {
+        background-color: color-mix(in oklab, var(--content) 40%, transparent);
+      }
     }
     .hover\:text-\[var\(--foreground\)\]:hover {
       color: var(--foreground);
+    }
+    .hover\:text-\[var\(--primary\)\]:hover {
+      color: var(--primary);
     }
     .hover\:underline:hover {
       text-decoration-line: underline;
@@ -777,9 +893,6 @@
     outline-style: none;
   }
   @media (width >= 40rem) {
-    .sm\:block {
-      display: block;
-    }
     .sm\:hidden {
       display: none;
     }
@@ -814,17 +927,20 @@
     }
   }
   @media (width >= 64rem) {
-    .lg\:col-span-2 {
-      grid-column: span 2 / span 2;
+    .lg\:col-span-4 {
+      grid-column: span 4 / span 4;
+    }
+    .lg\:col-span-8 {
+      grid-column: span 8 / span 8;
     }
     .lg\:w-64 {
       width: calc(var(--spacing) * 64);
     }
-    .lg\:grid-cols-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
     .lg\:grid-cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .lg\:grid-cols-12 {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
     }
     .lg\:flex-row {
       flex-direction: row;
@@ -833,6 +949,21 @@
       align-items: center;
     }
   }
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
 }
 @property --tw-rotate-x {
   syntax: "*";
@@ -970,9 +1101,16 @@
   syntax: "*";
   inherits: false;
 }
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
       --tw-rotate-x: initial;
       --tw-rotate-y: initial;
       --tw-rotate-z: initial;
@@ -1004,6 +1142,7 @@
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
       --tw-duration: initial;
+      --tw-ease: initial;
     }
   }
 }
@@ -1017,11 +1156,13 @@
       line-height: 1.5;
     }
     #appRoot[data-theme="light"] {
-      --background: #f8fafc;
-      --content: #f1f5f9;
+      --background: #f7f8fa;
+      --content: #f1f3f6;
       --card: #ffffff;
-      --border: #e2e8f0;
+      --border: #e4e7ec;
+      --border-strong: #d0d5dd;
       --foreground: #0f172a;
+      --secondary-text: #334155;
       --muted-foreground: #64748b;
       --placeholder: #94a3b8;
       --primary: #2563eb;
@@ -1030,78 +1171,127 @@
       --success: #15803d;
       --warning: #b45309;
       --error: #dc2626;
+      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.02);
+      --card-shadow-hover: 0 6px 16px -6px rgba(15, 23, 42, 0.1), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+      --popover-shadow: 0 14px 32px -6px rgba(15, 23, 42, 0.16), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
     }
     #appRoot[data-theme="dark"] {
-      --background: #0b0d11;
-      --content: #12151c;
-      --card: #171b24;
-      --border: #262c3a;
+      --background: #0a0c10;
+      --content: #11141c;
+      --card: #161a23;
+      --border: #232836;
+      --border-strong: #32394c;
       --foreground: #f1f5f9;
-      --muted-foreground: #94a3b8;
-      --placeholder: #64748b;
+      --secondary-text: #cbd5e1;
+      --muted-foreground: #8b95a8;
+      --placeholder: #5f697d;
       --primary: #60a5fa;
       --primary-foreground: #0b1120;
       --link: #60a5fa;
       --success: #34d399;
       --warning: #fbbf24;
       --error: #f87171;
+      --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 1px 2px rgba(0, 0, 0, 0.35);
+      --card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 20px -6px rgba(0, 0, 0, 0.55);
+      --popover-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.65), 0 4px 12px -2px rgba(0, 0, 0, 0.4);
     }
+
+    .surface-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+      transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+      cursor: pointer;
+    }
+    .kpi-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--border-strong);
+    }
+    .kpi-card.is-active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary), var(--card-shadow-hover);
+    }
+
+    .icon-well {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     .drawer-backdrop {
-      background: rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(2px);
+      background: rgba(15, 23, 42, 0.4);
+      backdrop-filter: blur(3px);
     }
+
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 9999px;
       display: inline-block;
       flex-shrink: 0;
     }
+
     .pill-success {
-      background: color-mix(in srgb, var(--success) 13%, transparent);
+      background: color-mix(in srgb, var(--success) 11%, transparent);
       color: var(--success);
-      border: 1px solid color-mix(in srgb, var(--success) 28%, transparent);
+      border: 1px solid color-mix(in srgb, var(--success) 22%, transparent);
     }
     .pill-warning {
-      background: color-mix(in srgb, var(--warning) 14%, transparent);
+      background: color-mix(in srgb, var(--warning) 12%, transparent);
       color: var(--warning);
-      border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
+      border: 1px solid color-mix(in srgb, var(--warning) 24%, transparent);
     }
     .pill-error {
-      background: color-mix(in srgb, var(--error) 13%, transparent);
+      background: color-mix(in srgb, var(--error) 11%, transparent);
       color: var(--error);
-      border: 1px solid color-mix(in srgb, var(--error) 28%, transparent);
+      border: 1px solid color-mix(in srgb, var(--error) 22%, transparent);
     }
     .pill-external {
-      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
       color: var(--primary);
-      border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
     }
     .pill-internal {
-      background: color-mix(in srgb, var(--foreground) 5%, transparent);
+      background: color-mix(in srgb, var(--foreground) 4.5%, transparent);
       color: var(--muted-foreground);
       border: 1px solid var(--border);
     }
-    .decision-banner {
-      background: color-mix(in srgb, var(--error) 8%, transparent);
-      border: 1px solid color-mix(in srgb, var(--error) 24%, transparent);
+
+    .decision-inline {
+      background: color-mix(in srgb, var(--error) 7%, transparent);
+      border: 1px solid color-mix(in srgb, var(--error) 18%, transparent);
       color: var(--error);
     }
+
     .tab-active {
       background: var(--card);
       color: var(--foreground);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
+
     .lifecycle-active {
       color: var(--foreground);
-      border-bottom: 2px solid var(--primary);
+      border-bottom: 2px solid var(--foreground);
     }
+
     .clamp-2 {
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -1109,7 +1299,7 @@
       gap: 6px;
       font-weight: 500;
       border-radius: 10px;
-      transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease, opacity 150ms ease;
+      transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
       cursor: pointer;
     }
     #appRoot[data-theme="light"] .btn-primary {
@@ -1132,11 +1322,28 @@
     #appRoot[data-theme="dark"] .btn-primary:hover {
       background: #ffffff;
       transform: translateY(-0.5px);
-      box-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(0, 0, 0, 0.5), 0 8px 20px -4px rgba(255, 255, 255, 0.22);
     }
-    .btn-primary:active {
-      transform: translateY(0) scale(0.985);
+    .btn-primary:active { transform: translateY(0) scale(0.985); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-weight: 500;
+      border-radius: 9px;
+      background: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 1px rgba(15, 23, 42, 0.03);
+      transition: border-color 140ms ease, background 140ms ease;
+      cursor: pointer;
     }
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--content);
+    }
+
     .btn-kbd {
       font-size: 11px;
       line-height: 1;
@@ -1153,6 +1360,7 @@
       background: rgba(11, 13, 17, 0.09);
       border: 1px solid rgba(11, 13, 17, 0.14);
     }
+
     .theme-pill {
       display: inline-flex;
       align-items: center;
@@ -1170,12 +1378,10 @@
       align-items: center;
       justify-content: center;
       color: var(--muted-foreground);
-      transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 120ms ease;
+      transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
       cursor: pointer;
     }
-    .theme-icon-btn:hover {
-      color: var(--foreground);
-    }
+    .theme-icon-btn:hover { color: var(--foreground); }
     .theme-icon-btn.active-sun {
       background: var(--card);
       color: #d97706;
@@ -1186,9 +1392,103 @@
       color: #93c5fd;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
     }
+
+    /* Custom Select & Date Picker Trigger */
+    .ui-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      font-size: 12px;
+      line-height: 1.4;
+      transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .ui-trigger:hover {
+      border-color: var(--border-strong);
+      background: color-mix(in srgb, var(--foreground) 2%, var(--card));
+    }
+    .ui-trigger.is-open {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 16%, transparent);
+    }
+    .ui-trigger svg.chevron {
+      transition: transform 150ms ease;
+      color: var(--muted-foreground);
+      flex-shrink: 0;
+    }
+    .ui-trigger.is-open svg.chevron {
+      transform: rotate(180deg);
+      color: var(--foreground);
+    }
+
+    /* Anchored Dropdown Menu (Custom Select & Date Picker) */
+    .ui-menu {
+      position: absolute;
+      z-index: 75;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--popover-shadow);
+      padding: 5px;
+      min-width: 195px;
+    }
+    .ui-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--foreground);
+      text-align: left;
+      cursor: pointer;
+      transition: background 100ms ease;
+    }
+    .ui-option:hover {
+      background: var(--content);
+    }
+    .ui-option.selected {
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    /* Calendar Grid */
+    .cal-day {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--foreground);
+      cursor: pointer;
+      transition: background 100ms ease, color 100ms ease;
+    }
+    .cal-day:hover { background: var(--content); }
+    .cal-day.is-muted { color: var(--placeholder); }
+    .cal-day.is-today { border: 1px solid var(--primary); color: var(--primary); font-weight: 500; }
+    .cal-day.is-selected {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      font-weight: 600;
+      border-color: var(--primary);
+    }
+
+    /* Floating Tooltip */
     #floatingTooltip {
       position: fixed;
-      z-index: 80;
+      z-index: 95;
       pointer-events: none;
       padding: 5px 9px;
       border-radius: 7px;
@@ -1210,43 +1510,41 @@
       color: #0b0d11;
       box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.55);
     }
-    #floatingTooltip.visible {
-      opacity: 1;
-      transform: translateY(0);
+    #floatingTooltip.visible { opacity: 1; transform: translateY(0); }
+
+    .row-hover:hover { background: color-mix(in srgb, var(--foreground) 2.5%, transparent); }
+    .card-hover { transition: border-color 140ms ease, box-shadow 140ms ease; }
+    .card-hover:hover { border-color: var(--border-strong); box-shadow: var(--card-shadow-hover); }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
     }
-    .row-hover:hover {
-      background: color-mix(in srgb, var(--foreground) 3%, transparent);
-    }
-    .card-hover:hover {
-      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
-    }
+    .pulse-dot { animation: pulseSoft 2.2s ease-in-out infinite; }
   </style>
 </head>
 <body class="antialiased m-0 p-0">
   <div id="appRoot" data-theme="light" class="bg-[var(--background)] text-[var(--foreground)] min-h-screen transition-colors duration-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5">
 
       <!-- Header -->
       <header class="space-y-4">
         <div class="flex items-start justify-between gap-4">
           <div>
-            <div class="flex items-center gap-2.5">
-              <h1 class="text-xl font-semibold tracking-tight">Портфель проектов</h1>
-              <span class="text-xs px-2 py-0.5 rounded-full pill-internal">Концепт v2</span>
-            </div>
+            <h1 class="text-2xl font-semibold tracking-tight leading-tight">Портфель проектов</h1>
             <p class="text-xs text-[var(--muted-foreground)] mt-1">
-              Внутренний обзор для руководства · кликните по проекту, чтобы открыть карточку или обновить статус
+              Актуальный обзор для руководства · кликните по проекту, чтобы увидеть детали или обновить статус
             </p>
           </div>
 
           <div class="theme-pill shrink-0" role="group" aria-label="Переключение темы">
-            <button id="btnThemeLight" onclick="setTheme('light')" class="theme-icon-btn" title="Светлая тема" aria-label="Светлая тема">
+            <button id="btnThemeLight" onclick="setTheme('light')" class="theme-icon-btn" data-tooltip="Светлая тема" aria-label="Светлая тема">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="4" />
                 <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
               </svg>
             </button>
-            <button id="btnThemeDark" onclick="setTheme('dark')" class="theme-icon-btn" title="Тёмная тема" aria-label="Тёмная тема">
+            <button id="btnThemeDark" onclick="setTheme('dark')" class="theme-icon-btn" data-tooltip="Тёмная тема" aria-label="Тёмная тема">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
               </svg>
@@ -1255,20 +1553,20 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="inline-flex p-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs">
-            <button id="btnViewTable" onclick="setView('table')" class="px-3 py-1.5 rounded-md font-medium transition">
+          <div class="inline-flex p-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs">
+            <button id="btnViewTable" onclick="setView('table')" class="px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer">
               Таблица
             </button>
-            <button id="btnViewBoard" onclick="setView('board')" class="px-3 py-1.5 rounded-md font-medium transition">
+            <button id="btnViewBoard" onclick="setView('board')" class="px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer">
               По стадиям
             </button>
-            <button id="btnViewDigest" onclick="setView('digest')" class="px-3 py-1.5 rounded-md font-medium transition">
+            <button id="btnViewDigest" onclick="setView('digest')" class="px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer">
               <span class="sm:hidden">Сводка</span>
               <span class="hidden sm:inline">Сводка за неделю</span>
             </button>
           </div>
 
-          <button onclick="openCreateDrawer()" class="btn-primary text-xs px-3.5 py-2" title="Создать проект (клавиша N)">
+          <button onclick="openCreateDrawer()" class="btn-primary text-xs px-3.5 py-2" data-tooltip="Создать проект (клавиша N)">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <path d="M8 3.25v9.5M3.25 8h9.5" />
             </svg>
@@ -1279,54 +1577,56 @@
       </header>
 
       <!-- Summary KPI Strip -->
-      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="kpiStrip"></section>
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="kpiStrip"></section>
 
       <!-- Lifecycle Tabs + Filters (hidden on Digest view) -->
       <section id="controlsWrapper" class="space-y-3">
         <!-- Lifecycle Tabs -->
         <div class="flex items-center justify-between border-b border-[var(--border)] gap-4 overflow-x-auto">
-          <div class="flex items-center gap-5 text-sm whitespace-nowrap" id="lifecycleTabs"></div>
-          <div class="text-xs text-[var(--muted-foreground)] pb-2.5 hidden sm:block whitespace-nowrap">
-            Сортировка: сначала требующие решения и высокий приоритет
+          <div class="flex items-center gap-6 text-sm whitespace-nowrap" id="lifecycleTabs"></div>
+          <div class="text-xs text-[var(--muted-foreground)] pb-2.5 hidden md:block whitespace-nowrap">
+            Сначала требующие решения и срочные
           </div>
         </div>
 
         <!-- Filter Toolbar -->
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+        <div class="surface-card rounded-xl p-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
           <div class="flex flex-wrap items-center gap-2">
             <div class="inline-flex p-0.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs" id="execFilterGroup">
-              <button data-exec="all" onclick="setExecFilter('all')" class="px-2.5 py-1.5 rounded-md font-medium">Все</button>
-              <button data-exec="external" onclick="setExecFilter('external')" class="px-2.5 py-1.5 rounded-md font-medium">Подрядчики</button>
-              <button data-exec="internal" onclick="setExecFilter('internal')" class="px-2.5 py-1.5 rounded-md font-medium">Своя команда</button>
+              <button data-exec="all" onclick="setExecFilter('all')" class="px-2.5 py-1.5 rounded-md font-medium cursor-pointer">Все</button>
+              <button data-exec="external" onclick="setExecFilter('external')" class="px-2.5 py-1.5 rounded-md font-medium cursor-pointer">Подрядчики</button>
+              <button data-exec="internal" onclick="setExecFilter('internal')" class="px-2.5 py-1.5 rounded-md font-medium cursor-pointer">Своя команда</button>
             </div>
 
-            <select id="deptFilter" onchange="setDeptFilter(this.value)" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]">
-              <option value="all">Все направления</option>
-            </select>
+            <!-- Custom Department Select -->
+            <div id="deptSelectMount"></div>
 
-            <button id="btnDecisionToggle" onclick="toggleDecisionOnly()" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition flex items-center gap-1.5">
+            <button id="btnDecisionToggle" onclick="toggleDecisionOnly()" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition flex items-center gap-1.5 cursor-pointer">
               <span class="status-dot" style="background: var(--error)"></span>
               Нужно решение
             </button>
 
-            <button id="btnRiskToggle" onclick="toggleRiskOnly()" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition flex items-center gap-1.5">
+            <button id="btnRiskToggle" onclick="toggleRiskOnly()" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition flex items-center gap-1.5 cursor-pointer">
               <span class="status-dot" style="background: var(--warning)"></span>
               Риски
             </button>
 
-            <button id="btnStaleToggle" onclick="toggleStaleOnly()" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition flex items-center gap-1.5">
+            <button id="btnStaleToggle" onclick="toggleStaleOnly()" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition flex items-center gap-1.5 cursor-pointer">
               <span class="status-dot" style="background: var(--error)"></span>
               Нет апдейта &gt; 7 дн.
             </button>
           </div>
 
-          <div class="w-full lg:w-64">
+          <div class="relative w-full lg:w-64">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+            </svg>
             <input
               id="searchInput"
               type="text"
               oninput="setSearch(this.value)"
               placeholder="Поиск: проект, ПМ, подрядчик..."
-              class="w-full text-xs px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+              class="w-full text-xs pl-8 pr-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] transition"
             />
           </div>
         </div>
@@ -1359,11 +1659,11 @@
 
   <script>
     const STAGES = [
-      { id: 'discovery', label: 'Обсуждение' },
-      { id: 'design', label: 'Проектирование' },
-      { id: 'development', label: 'В разработке' },
-      { id: 'testing', label: 'Тестирование' },
-      { id: 'live', label: 'Запущен' }
+      { id: 'discovery', label: 'Обсуждение', dot: '#94a3b8' },
+      { id: 'design', label: 'Проектирование', dot: '#8b5cf6' },
+      { id: 'development', label: 'В разработке', dot: '#3b82f6' },
+      { id: 'testing', label: 'Тестирование', dot: '#f59e0b' },
+      { id: 'live', label: 'Запущен', dot: '#10b981' }
     ];
 
     const LIFECYCLES = [
@@ -1384,8 +1684,26 @@
       low: { label: 'Низкий', tooltip: 'Низкий приоритет', rank: 1, bars: 1, color: 'var(--muted-foreground)' }
     };
 
-    const STORAGE_KEY = "portfolio_mockup_projects_v2";
-    const THEME_KEY = "portfolio_mockup_theme_v2";
+    const MONTHS_SHORT = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+    const MONTHS_FULL = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+    const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+
+    function formatShortDate(iso) {
+      if (!iso) return 'Без срока';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+      const [y, m, d] = iso.split('-').map(Number);
+      return `${d} ${MONTHS_SHORT[m - 1]}`;
+    }
+
+    function formatFullDate(iso) {
+      if (!iso) return 'Выбрать дату';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+      const [y, m, d] = iso.split('-').map(Number);
+      return `${d} ${MONTHS_SHORT[m - 1]} ${y}`;
+    }
+
+    const STORAGE_KEY = "portfolio_mockup_projects_v3";
+    const THEME_KEY = "portfolio_mockup_theme_v3";
     const DEFAULT_PROJECTS = [
       {
         id: 'p3',
@@ -1403,7 +1721,9 @@
         vendorContact: 'Елена Морозова (РП подрядчика)',
         lead: 'Мария Соколова',
         leadRole: 'ПМ',
-        targetDate: '25 янв',
+        targetIso: '2027-01-25',
+        nextDemoDay: 'Перенос',
+        nextDemoTime: 'ждём доступ',
         nextDemo: 'Перенесено (ждём доступ)',
         demoThisWeek: false,
         updatedDaysAgo: 9,
@@ -1439,8 +1759,11 @@
         vendorContact: 'Антон Громов (тимлид подрядчика)',
         lead: 'Мария Соколова',
         leadRole: 'ПМ',
-        targetDate: '15 фев',
+        targetIso: '2027-02-15',
+        nextDemoDay: 'Чт',
+        nextDemoTime: '14:00',
         nextDemo: 'Чт, 14:00 · корзина и оплата',
+        nextDemoTopic: 'Корзина и оплата',
         demoThisWeek: true,
         updatedDaysAgo: 1,
         updatedLabel: 'вчера',
@@ -1486,8 +1809,11 @@
         vendorContact: 'Дмитрий Белов (аккаунт-менеджер)',
         lead: 'Мария Соколова',
         leadRole: 'ПМ',
-        targetDate: '20 янв',
+        targetIso: '2027-01-20',
+        nextDemoDay: 'Завтра',
+        nextDemoTime: '11:00',
         nextDemo: 'Завтра, 11:00 · финальное демо',
+        nextDemoTopic: 'Финальное демо перед приёмкой',
         demoThisWeek: true,
         updatedDaysAgo: 0,
         updatedLabel: 'сегодня',
@@ -1525,8 +1851,11 @@
         vendorContact: null,
         lead: 'Алексей Орлов',
         leadRole: 'Разработчик',
-        targetDate: '30 янв',
+        targetIso: '2027-01-30',
+        nextDemoDay: 'Пт',
+        nextDemoTime: '16:00',
         nextDemo: 'Пт, 16:00 · пилотный сценарий',
+        nextDemoTopic: 'Пилотный сценарий',
         demoThisWeek: true,
         updatedDaysAgo: 2,
         updatedLabel: '2 дн. назад',
@@ -1564,8 +1893,11 @@
         vendorContact: null,
         lead: 'Игорь Титов',
         leadRole: 'Разработчик',
-        targetDate: '28 фев',
+        targetIso: '2027-02-28',
+        nextDemoDay: 'Ср',
+        nextDemoTime: '15:00',
         nextDemo: 'Ср, 15:00 · макет метрик',
+        nextDemoTopic: 'Макет ключевых метрик',
         demoThisWeek: true,
         updatedDaysAgo: 3,
         updatedLabel: '3 дн. назад',
@@ -1600,7 +1932,7 @@
         vendorContact: 'Дмитрий Белов (аккаунт-менеджер)',
         lead: 'Мария Соколова',
         leadRole: 'ПМ',
-        targetDate: 'Q2',
+        targetIso: '2027-04-30',
         nextDemo: 'На паузе до запуска ERP',
         demoThisWeek: false,
         updatedDaysAgo: 12,
@@ -1635,7 +1967,7 @@
         vendorContact: null,
         lead: 'Алексей Орлов',
         leadRole: 'Разработчик',
-        targetDate: '18 дек',
+        targetIso: '2026-12-18',
         nextDemo: 'Запущено в прод',
         demoThisWeek: false,
         updatedDaysAgo: 5,
@@ -1670,7 +2002,7 @@
         vendorContact: 'Елена Морозова (РП подрядчика)',
         lead: 'Мария Соколова',
         leadRole: 'ПМ',
-        targetDate: '04 дек',
+        targetIso: '2026-12-04',
         nextDemo: 'Принято и закрыто',
         demoThisWeek: false,
         updatedDaysAgo: 20,
@@ -1720,7 +2052,7 @@
       try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
       projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
       closeDrawer();
-      populateDepartments();
+      renderDeptSelect();
       syncControls();
       render();
       showToast('Демо-данные сброшены');
@@ -1736,9 +2068,195 @@
       riskOnly: false,
       staleOnly: false,
       search: '',
-      selectedId: null
+      selectedId: null,
+      // Draft states for drawer update form & create form
+      updDraft: null,
+      createDraft: null
     };
 
+    /* ========================
+       CUSTOM ANCHORED DROPDOWN ENGINE (Select + Calendar Date Picker)
+       ======================== */
+    let activePopoverKey = null;
+    const popoverRegistry = {};
+
+    function chevronSvg() {
+      return `<svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+    }
+
+    function calendarSvg() {
+      return `<svg class="shrink-0 text-[var(--muted-foreground)]" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`;
+    }
+
+    function closePopover() {
+      activePopoverKey = null;
+      document.querySelectorAll('.ui-menu').forEach(m => m.classList.add('hidden'));
+      document.querySelectorAll('.ui-trigger.is-open').forEach(b => b.classList.remove('is-open'));
+    }
+
+    function togglePopover(e, key) {
+      if (e) e.stopPropagation();
+      const wrap = document.querySelector(`[data-dropdown-key="${key}"]`);
+      if (!wrap) return;
+      const menu = wrap.querySelector('.ui-menu');
+      const btn = wrap.querySelector('.ui-trigger');
+      if (!menu || !btn) return;
+      const wasOpen = !menu.classList.contains('hidden');
+      closePopover();
+      if (!wasOpen) {
+        activePopoverKey = key;
+        menu.classList.remove('hidden');
+        btn.classList.add('is-open');
+      }
+    }
+
+    function renderCustomSelect({ key, value, options, prefix = '', fullWidth = false, openUp = false, alignRight = false, onSelect }) {
+      popoverRegistry[key] = { type: 'select', value, options, onSelect };
+      const current = options.find(o => o.value === value) || options[0];
+      const posCls = `${openUp ? 'bottom-full mb-1.5' : 'top-full mt-1.5'} ${alignRight ? 'right-0' : 'left-0'}`;
+      return `
+        <div class="relative ${fullWidth ? 'w-full' : 'inline-block'}" data-dropdown-key="${key}">
+          <button type="button" onclick="togglePopover(event, '${key}')" class="ui-trigger ${fullWidth ? 'w-full' : ''}">
+            <span class="flex items-center gap-1.5 min-w-0">
+              ${current && current.dot ? `<span class="status-dot" style="background:${current.dot}"></span>` : ''}
+              ${prefix ? `<span class="text-[var(--muted-foreground)] shrink-0">${prefix}</span>` : ''}
+              <span class="truncate font-medium">${current ? current.label : ''}</span>
+            </span>
+            ${chevronSvg()}
+          </button>
+          <div class="ui-menu hidden ${posCls} ${fullWidth ? 'w-full' : ''}" onclick="event.stopPropagation()">
+            <div class="space-y-0.5 max-h-60 overflow-y-auto">
+              ${options.map((opt, idx) => `
+                <button type="button" onclick="pickPopoverOption(event, '${key}', ${idx})" class="ui-option ${opt.value === value ? 'selected' : ''}">
+                  <span class="flex items-center gap-2 min-w-0">
+                    ${opt.dot ? `<span class="status-dot" style="background:${opt.dot}"></span>` : ''}
+                    <span class="truncate">${opt.label}</span>
+                  </span>
+                  ${opt.value === value ? `<svg class="shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>` : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function pickPopoverOption(e, key, idx) {
+      if (e) e.stopPropagation();
+      const cfg = popoverRegistry[key];
+      if (!cfg || !cfg.options[idx]) return;
+      const val = cfg.options[idx].value;
+      closePopover();
+      cfg.onSelect(val);
+    }
+
+    function toIso(y, m, d) {
+      return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function buildCalendarMarkup(key, valueIso, year, month) {
+      const first = new Date(year, month, 1);
+      const startDow = (first.getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const prevMonthDays = new Date(year, month, 0).getDate();
+      const todayIso = '2026-12-29';
+
+      const cells = [];
+      for (let i = startDow - 1; i >= 0; i--) {
+        const d = prevMonthDays - i;
+        const pm = month === 0 ? 11 : month - 1;
+        const py = month === 0 ? year - 1 : year;
+        cells.push({ d, iso: toIso(py, pm, d), muted: true });
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        cells.push({ d, iso: toIso(year, month, d), muted: false });
+      }
+      while (cells.length % 7 !== 0) {
+        const d = cells.length - (startDow + daysInMonth) + 1;
+        const nm = month === 11 ? 0 : month + 1;
+        const ny = month === 11 ? year + 1 : year;
+        cells.push({ d, iso: toIso(ny, nm, d), muted: true });
+      }
+
+      const prevY = month === 0 ? year - 1 : year;
+      const prevM = month === 0 ? 11 : month - 1;
+      const nextY = month === 11 ? year + 1 : year;
+      const nextM = month === 11 ? 0 : month + 1;
+
+      return `
+        <div class="p-2 w-[244px] space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <button type="button" onclick="navCalendar(event, '${key}', ${prevY}, ${prevM})" class="w-7 h-7 rounded-lg hover:bg-[var(--content)] inline-flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span class="text-xs font-semibold">${MONTHS_FULL[month]} ${year}</span>
+            <button type="button" onclick="navCalendar(event, '${key}', ${nextY}, ${nextM})" class="w-7 h-7 rounded-lg hover:bg-[var(--content)] inline-flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          <div class="grid grid-cols-7 text-center text-[11px] text-[var(--muted-foreground)] font-medium">
+            ${WEEKDAYS.map(w => `<span class="py-1">${w}</span>`).join('')}
+          </div>
+          <div class="grid grid-cols-7 gap-0.5 text-center">
+            ${cells.map(c => {
+              const sel = c.iso === valueIso;
+              const tod = c.iso === todayIso;
+              return `<button type="button" onclick="pickDate(event, '${key}', '${c.iso}')" class="cal-day ${c.muted ? 'is-muted' : ''} ${tod ? 'is-today' : ''} ${sel ? 'is-selected' : ''}">${c.d}</button>`;
+            }).join('')}
+          </div>
+          <div class="pt-2 border-t border-[var(--border)] flex items-center gap-1.5">
+            <button type="button" onclick="pickDate(event, '${key}', '2027-01-15')" class="flex-1 text-[11px] py-1 rounded-md bg-[var(--content)] hover:text-[var(--primary)] text-[var(--muted-foreground)] cursor-pointer">+2 нед</button>
+            <button type="button" onclick="pickDate(event, '${key}', '2027-01-29')" class="flex-1 text-[11px] py-1 rounded-md bg-[var(--content)] hover:text-[var(--primary)] text-[var(--muted-foreground)] cursor-pointer">+1 мес</button>
+            <button type="button" onclick="pickDate(event, '${key}', '2027-03-31')" class="flex-1 text-[11px] py-1 rounded-md bg-[var(--content)] hover:text-[var(--primary)] text-[var(--muted-foreground)] cursor-pointer">Конец Q1</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDateTrigger({ key, valueIso, fullWidth = false, openUp = false, alignRight = true, onSelect }) {
+      popoverRegistry[key] = { type: 'date', valueIso, onSelect };
+      const base = /^\d{4}-\d{2}-\d{2}$/.test(valueIso || '') ? new Date(valueIso + 'T12:00:00') : new Date(2027, 0, 20);
+      const posCls = `${openUp ? 'bottom-full mb-1.5' : 'top-full mt-1.5'} ${alignRight ? 'right-0' : 'left-0'}`;
+      return `
+        <div class="relative ${fullWidth ? 'w-full' : 'inline-block'}" data-dropdown-key="${key}">
+          <button type="button" onclick="togglePopover(event, '${key}')" class="ui-trigger ${fullWidth ? 'w-full' : ''}">
+            <span class="flex items-center gap-2 min-w-0">
+              ${calendarSvg()}
+              <span class="truncate font-medium">${formatFullDate(valueIso)}</span>
+            </span>
+            ${chevronSvg()}
+          </button>
+          <div class="ui-menu hidden ${posCls}" onclick="event.stopPropagation()">
+            ${buildCalendarMarkup(key, valueIso, base.getFullYear(), base.getMonth())}
+          </div>
+        </div>
+      `;
+    }
+
+    function navCalendar(e, key, y, m) {
+      if (e) e.stopPropagation();
+      const cfg = popoverRegistry[key];
+      const wrap = document.querySelector(`[data-dropdown-key="${key}"]`);
+      if (!cfg || !wrap) return;
+      const menu = wrap.querySelector('.ui-menu');
+      if (menu) menu.innerHTML = buildCalendarMarkup(key, cfg.valueIso, y, m);
+    }
+
+    function pickDate(e, key, iso) {
+      if (e) e.stopPropagation();
+      const cfg = popoverRegistry[key];
+      if (!cfg) return;
+      closePopover();
+      cfg.onSelect(iso);
+    }
+
+    document.addEventListener('click', () => {
+      if (activePopoverKey) closePopover();
+    });
+
+    /* ========================
+       DATA & FILTERING
+       ======================== */
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -1747,15 +2265,27 @@
       window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
-    function populateDepartments() {
-      const select = document.getElementById('deptFilter');
-      const depts = [...new Set(projects.map(p => p.department))].sort();
-      select.innerHTML = `<option value="all">Все направления</option>` +
-        depts.map(d => `<option value="${d}">${d}</option>`).join('');
+    function getDepartments() {
+      return [...new Set(projects.map(p => p.department))].sort();
     }
 
-    function getStageLabel(id) {
-      return (STAGES.find(s => s.id === id) || {}).label || id;
+    function renderDeptSelect() {
+      const mount = document.getElementById('deptSelectMount');
+      if (!mount) return;
+      const opts = [
+        { value: 'all', label: 'Все направления' },
+        ...getDepartments().map(d => ({ value: d, label: d }))
+      ];
+      mount.innerHTML = renderCustomSelect({
+        key: 'toolbar-dept',
+        value: state.deptFilter,
+        options: opts,
+        onSelect: val => { state.deptFilter = val; renderDeptSelect(); render(); }
+      });
+    }
+
+    function getStage(id) {
+      return STAGES.find(s => s.id === id) || { id, label: id, dot: '#94a3b8' };
     }
 
     function getFilteredProjects() {
@@ -1793,10 +2323,10 @@
       `;
     }
 
-    function renderExecBadge(p, compact = false) {
+    function renderExecBadge(p) {
       if (p.execution === 'external') {
-        return `<span class="inline-flex items-center gap-1 max-w-full text-xs px-2 py-0.5 rounded-md font-medium pill-external" title="Подрядчик · ${p.vendor}">
-          <span class="truncate">${compact ? p.vendor : `Подрядчик · ${p.vendor}`}</span>
+        return `<span class="inline-flex items-center gap-1 max-w-full text-xs px-2 py-0.5 rounded-md font-medium pill-external" data-tooltip="Подрядчик: ${p.vendor}">
+          <span class="truncate">Подрядчик · ${p.vendor}</span>
         </span>`;
       }
       return `<span class="inline-flex items-center max-w-full text-xs px-2 py-0.5 rounded-md font-medium pill-internal"><span class="truncate">Своя команда</span></span>`;
@@ -1810,10 +2340,15 @@
       </span>`;
     }
 
+    /* ========================
+       MODERN KPI CARDS
+       ======================== */
     function renderKPIs() {
       const activeList = projects.filter(p => p.lifecycle === 'active');
       const active = activeList.length;
       const external = activeList.filter(p => p.execution === 'external').length;
+      const internal = active - external;
+      const extPct = active ? Math.round((external / active) * 100) : 0;
       const decisions = activeList.filter(p => p.decisionNeeded).length;
       const stale = activeList.filter(p => p.updatedDaysAgo >= 7).length;
 
@@ -1825,42 +2360,89 @@
         {
           label: 'Активных проектов',
           value: active,
-          hint: `на паузе: ${projects.filter(p => p.lifecycle === 'paused').length} · завершено: ${projects.filter(p => p.lifecycle === 'completed').length}`,
           accent: 'var(--foreground)',
+          iconBg: 'color-mix(in srgb, var(--foreground) 7%, transparent)',
+          iconColor: 'var(--foreground)',
+          icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>`,
+          footer: `
+            <div class="space-y-1.5 pt-2">
+              <div class="h-1.5 w-full rounded-full bg-[var(--content)] overflow-hidden flex">
+                <div style="width:${extPct}%; background: var(--primary)" class="h-full"></div>
+                <div style="width:${100 - extPct}%; background: var(--border-strong)" class="h-full"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-[var(--muted-foreground)]">
+                <span>Свои: ${internal} · Подряд: ${external}</span>
+                <span>Пауза: ${projects.filter(p => p.lifecycle === 'paused').length}</span>
+              </div>
+            </div>
+          `,
           active: noExtraFilters,
           action: () => { ensureListView(); state.lifecycle = 'active'; state.execFilter = 'all'; state.riskOnly = false; state.decisionOnly = false; state.staleOnly = false; syncControls(); render(); }
         },
         {
           label: 'Ведут подрядчики',
           value: external,
-          hint: 'под контролем ПМа',
           accent: 'var(--primary)',
+          iconBg: 'color-mix(in srgb, var(--primary) 12%, transparent)',
+          iconColor: 'var(--primary)',
+          icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+          footer: `
+            <div class="flex items-center justify-between pt-2 text-[11px]">
+              <span class="text-[var(--muted-foreground)]">Под контролем ПМа</span>
+              <span class="px-1.5 py-0.5 rounded-md font-medium pill-external">${extPct}% портфеля</span>
+            </div>
+          `,
           active: isListOrBoard && state.lifecycle === 'active' && state.execFilter === 'external' && !state.decisionOnly && !state.staleOnly,
           action: () => { ensureListView(); state.lifecycle = 'active'; state.execFilter = state.execFilter === 'external' ? 'all' : 'external'; state.decisionOnly = false; state.staleOnly = false; syncControls(); render(); }
         },
         {
-          label: 'Нужно решение руководства',
+          label: 'Нужно решение',
           value: decisions,
-          hint: decisions > 0 ? 'ждут согласования или помощи' : 'блокеров для директора нет',
           accent: decisions > 0 ? 'var(--error)' : 'var(--success)',
+          iconBg: decisions > 0 ? 'color-mix(in srgb, var(--error) 11%, transparent)' : 'color-mix(in srgb, var(--success) 11%, transparent)',
+          iconColor: decisions > 0 ? 'var(--error)' : 'var(--success)',
+          icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>`,
+          footer: `
+            <div class="flex items-center justify-between pt-2 text-[11px]">
+              <span class="inline-flex items-center gap-1.5 ${decisions > 0 ? 'text-[var(--error)] font-medium' : 'text-[var(--success)]'}">
+                <span class="status-dot ${decisions > 0 ? 'pulse-dot' : ''}" style="background:${decisions > 0 ? 'var(--error)' : 'var(--success)'}"></span>
+                ${decisions > 0 ? 'Ждут ответа руководства' : 'Блокеров нет'}
+              </span>
+            </div>
+          `,
           active: isListOrBoard && state.lifecycle === 'active' && state.decisionOnly,
           action: () => { ensureListView(); state.lifecycle = 'active'; state.decisionOnly = !state.decisionOnly; state.riskOnly = false; state.staleOnly = false; syncControls(); render(); }
         },
         {
-          label: 'Нет апдейта > 7 дней',
+          label: 'Нет апдейта > 7 дн.',
           value: stale,
-          hint: stale > 0 ? 'нажмите, чтобы показать проекты' : 'все проекты обновляются вовремя',
           accent: stale > 0 ? 'var(--warning)' : 'var(--success)',
+          iconBg: stale > 0 ? 'color-mix(in srgb, var(--warning) 12%, transparent)' : 'color-mix(in srgb, var(--success) 11%, transparent)',
+          iconColor: stale > 0 ? 'var(--warning)' : 'var(--success)',
+          icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+          footer: `
+            <div class="flex items-center justify-between pt-2 text-[11px] text-[var(--muted-foreground)]">
+              <span>${stale > 0 ? 'Нажмите, чтобы отфильтровать' : 'Все проекты в ритме'}</span>
+              ${stale > 0 ? `<span class="font-medium" style="color:var(--warning)">Показать →</span>` : ''}
+            </div>
+          `,
           active: isListOrBoard && state.lifecycle === 'active' && state.staleOnly,
           action: () => { ensureListView(); state.lifecycle = 'active'; state.staleOnly = !state.staleOnly; state.decisionOnly = false; state.riskOnly = false; syncControls(); render(); }
         }
       ];
 
       document.getElementById('kpiStrip').innerHTML = items.map((item, idx) => `
-        <button onclick="kpiClick(${idx})" class="text-left bg-[var(--card)] border rounded-xl p-3.5 transition card-hover" style="border-color: ${item.active ? 'var(--primary)' : 'var(--border)'}; box-shadow: ${item.active ? '0 0 0 1px var(--primary)' : 'none'}">
-          <div class="text-xs text-[var(--muted-foreground)]">${item.label}</div>
-          <div class="text-2xl font-semibold mt-1 tabular-nums" style="color: ${item.accent}">${item.value}</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-1">${item.hint}</div>
+        <button onclick="kpiClick(${idx})" class="kpi-card ${item.active ? 'is-active' : ''} text-left rounded-xl p-4 flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">${item.label}</div>
+              <div class="text-3xl font-semibold tracking-tight mt-1.5 tabular-nums leading-none" style="color: ${item.accent}">${item.value}</div>
+            </div>
+            <div class="icon-well" style="background:${item.iconBg}; color:${item.iconColor}">
+              ${item.icon}
+            </div>
+          </div>
+          ${item.footer}
         </button>
       `).join('');
       window._kpiActions = items.map(i => i.action);
@@ -1876,7 +2458,7 @@
         const count = projects.filter(p => p.lifecycle === lc.id).length;
         const active = state.lifecycle === lc.id;
         return `
-          <button onclick="setLifecycle('${lc.id}')" class="pb-2.5 text-xs font-medium flex items-center gap-2 transition ${active ? 'lifecycle-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+          <button onclick="setLifecycle('${lc.id}')" class="pb-2.5 text-xs font-medium flex items-center gap-2 transition cursor-pointer ${active ? 'lifecycle-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
             <span>${lc.label}</span>
             <span class="px-1.5 py-0.5 rounded-full text-xs tabular-nums bg-[var(--content)] text-[var(--muted-foreground)]">${count}</span>
           </button>
@@ -1884,9 +2466,12 @@
       }).join('');
     }
 
+    /* ========================
+       TABLE + MOBILE CARDS
+       ======================== */
     function renderTable(list) {
       if (!list.length) {
-        return `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-10 text-center text-sm text-[var(--muted-foreground)]">
+        return `<div class="surface-card rounded-xl p-10 text-center text-sm text-[var(--muted-foreground)]">
           По выбранным фильтрам проектов нет
         </div>`;
       }
@@ -1895,29 +2480,32 @@
         <!-- Mobile Card List (< 768px) -->
         <div class="md:hidden space-y-2.5">
           ${list.map(p => `
-            <div onclick="openDrawer('${p.id}')" class="cursor-pointer bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5 transition card-hover">
+            <div onclick="openDrawer('${p.id}')" class="cursor-pointer surface-card rounded-xl p-3.5 space-y-2.5 card-hover">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 min-w-0">
                   ${renderPriorityIcon(p.priority)}
-                  <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] truncate">${p.department}</span>
+                  <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--content)] text-[var(--secondary-text)] truncate">${p.department}</span>
                 </div>
                 ${renderHealthBadge(p.health)}
               </div>
               <div>
-                <div class="text-sm font-semibold text-[var(--foreground)] leading-snug">${p.name}</div>
-                <div class="text-xs text-[var(--muted-foreground)] mt-1 line-clamp-2">${p.summary}</div>
+                <div class="text-sm font-medium text-[var(--foreground)] leading-snug">${p.name}</div>
+                <div class="text-xs text-[var(--muted-foreground)] mt-1 clamp-2">${p.summary}</div>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">${getStageLabel(p.stage)}</span>
+                <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--content)] text-[var(--secondary-text)] inline-flex items-center gap-1.5">
+                  <span class="status-dot" style="background:${getStage(p.stage).dot}"></span>
+                  ${getStage(p.stage).label}
+                </span>
                 ${renderExecBadge(p)}
               </div>
               ${p.decisionNeeded ? `
-                <div class="px-2.5 py-1.5 rounded-md text-xs leading-snug decision-banner">
-                  <strong class="font-semibold">Нужно решение:</strong> ${p.decisionNeeded}
+                <div class="px-2.5 py-1.5 rounded-lg text-xs leading-snug decision-inline">
+                  <span class="font-medium">Нужно решение:</span> ${p.decisionNeeded}
                 </div>
               ` : ''}
               <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-                <span class="truncate">${p.lead} · до ${p.targetDate}</span>
+                <span class="truncate">${p.lead} · до ${formatShortDate(p.targetIso)}</span>
                 <span class="shrink-0 ${p.lifecycle === 'active' && p.updatedDaysAgo >= 7 ? 'font-medium' : ''}" style="${p.lifecycle === 'active' && p.updatedDaysAgo >= 7 ? 'color: var(--error)' : ''}">
                   ${p.updatedLabel}
                 </span>
@@ -1927,18 +2515,18 @@
         </div>
 
         <!-- Desktop Table (>= 768px) -->
-        <div class="hidden md:block bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="hidden md:block surface-card rounded-xl overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse min-w-[880px]">
               <thead>
-                <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)] bg-[var(--content)]">
-                  <th class="py-3 px-4 font-medium">Проект и направление</th>
-                  <th class="py-3 px-3 font-medium">Стадия</th>
-                  <th class="py-3 px-3 font-medium">Состояние</th>
-                  <th class="py-3 px-3 font-medium">Кто разрабатывает</th>
-                  <th class="py-3 px-3 font-medium">Ответственный</th>
-                  <th class="py-3 px-3 font-medium">Срок / Демо</th>
-                  <th class="py-3 px-4 font-medium text-right">Апдейт</th>
+                <tr class="border-b border-[var(--border)] text-[11px] uppercase tracking-wider text-[var(--muted-foreground)] bg-[var(--content)]">
+                  <th class="py-3 px-4 font-semibold">Проект и направление</th>
+                  <th class="py-3 px-3 font-semibold">Стадия</th>
+                  <th class="py-3 px-3 font-semibold">Состояние</th>
+                  <th class="py-3 px-3 font-semibold">Кто разрабатывает</th>
+                  <th class="py-3 px-3 font-semibold">Ответственный</th>
+                  <th class="py-3 px-3 font-semibold">Срок / Демо</th>
+                  <th class="py-3 px-4 font-semibold text-right">Апдейт</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-[var(--border)] text-sm">
@@ -1950,19 +2538,20 @@
                         <span class="font-medium text-[var(--foreground)] leading-snug">${p.name}</span>
                       </div>
                       <div class="flex items-center gap-2 mt-1 text-xs text-[var(--muted-foreground)] min-w-0">
-                        <span class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] shrink-0">${p.department}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--secondary-text)] shrink-0">${p.department}</span>
                         <span class="truncate min-w-0">${p.summary}</span>
                       </div>
                       ${p.decisionNeeded ? `
-                        <div class="mt-2 px-2.5 py-1 rounded-md text-xs decision-banner inline-flex items-center gap-1.5 max-w-full overflow-hidden">
-                          <span class="font-semibold shrink-0">Нужно решение:</span>
+                        <div class="mt-2 px-2.5 py-1 rounded-md text-xs decision-inline inline-flex items-center gap-1.5 max-w-full overflow-hidden">
+                          <span class="font-medium shrink-0">Нужно решение:</span>
                           <span class="truncate min-w-0">${p.decisionNeeded}</span>
                         </div>
                       ` : ''}
                     </td>
                     <td class="py-3.5 px-3 whitespace-nowrap align-top">
-                      <span class="text-xs px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] inline-block mt-0.5">
-                        ${getStageLabel(p.stage)}
+                      <span class="text-xs px-2.5 py-1 rounded-md bg-[var(--content)] text-[var(--secondary-text)] inline-flex items-center gap-1.5 mt-0.5">
+                        <span class="status-dot" style="background:${getStage(p.stage).dot}"></span>
+                        ${getStage(p.stage).label}
                       </span>
                     </td>
                     <td class="py-3.5 px-3 whitespace-nowrap align-top">
@@ -1976,7 +2565,7 @@
                       <div class="text-xs text-[var(--muted-foreground)]">${p.leadRole}</div>
                     </td>
                     <td class="py-3.5 px-3 whitespace-nowrap align-top">
-                      <div class="text-xs font-medium text-[var(--foreground)] mt-0.5">до ${p.targetDate}</div>
+                      <div class="text-xs font-medium text-[var(--foreground)] mt-0.5">до ${formatShortDate(p.targetIso)}</div>
                       <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${p.nextDemo}</div>
                     </td>
                     <td class="py-3.5 px-4 whitespace-nowrap text-right align-top">
@@ -1993,6 +2582,9 @@
       `;
     }
 
+    /* ========================
+       5-COLUMN EQUAL BOARD
+       ======================== */
     function renderBoard(list) {
       return `
         <div class="overflow-x-auto pb-2">
@@ -2001,13 +2593,16 @@
               const col = list.filter(p => p.stage === stage.id);
               return `
                 <div class="min-w-0 flex flex-col bg-[var(--content)] border border-[var(--border)] rounded-xl p-2 space-y-2">
-                  <div class="flex items-center justify-between gap-1.5 px-1 pt-0.5">
-                    <span class="text-xs font-semibold text-[var(--foreground)] truncate">${stage.label}</span>
+                  <div class="flex items-center justify-between gap-1.5 px-1.5 pt-1 pb-0.5">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <span class="status-dot" style="background:${stage.dot}"></span>
+                      <span class="text-xs font-semibold text-[var(--foreground)] truncate">${stage.label}</span>
+                    </div>
                     <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums shrink-0">${col.length}</span>
                   </div>
                   <div class="space-y-2 flex-1">
                     ${col.length ? col.map(p => `
-                      <div onclick="openDrawer('${p.id}')" class="min-w-0 w-full overflow-hidden cursor-pointer bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5 space-y-2 transition card-hover">
+                      <div onclick="openDrawer('${p.id}')" class="min-w-0 w-full overflow-hidden cursor-pointer surface-card rounded-lg p-2.5 space-y-2 card-hover">
                         <div class="flex items-center justify-between gap-1.5 min-w-0">
                           <div class="flex items-center gap-1.5 min-w-0">
                             ${renderPriorityIcon(p.priority)}
@@ -2028,13 +2623,13 @@
                           }
                         </div>
                         ${p.decisionNeeded ? `
-                          <div class="px-2 py-1.5 rounded-md text-xs leading-snug decision-banner overflow-hidden" title="${p.decisionNeeded}">
-                            <div class="clamp-2"><strong class="font-semibold">Решение:</strong> ${p.decisionNeeded}</div>
+                          <div class="px-2 py-1.5 rounded-md text-xs leading-snug decision-inline overflow-hidden" data-tooltip="${p.decisionNeeded}">
+                            <div class="clamp-2"><span class="font-medium">Решение:</span> ${p.decisionNeeded}</div>
                           </div>
                         ` : ''}
                         <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-1.5 text-xs text-[var(--muted-foreground)] min-w-0">
                           <span class="truncate min-w-0">${p.lead}</span>
-                          <span class="shrink-0 tabular-nums">${p.targetDate}</span>
+                          <span class="shrink-0 tabular-nums">${formatShortDate(p.targetIso)}</span>
                         </div>
                       </div>
                     `).join('') : `<div class="text-xs text-[var(--muted-foreground)] text-center py-8 opacity-65">Пусто</div>`}
@@ -2047,6 +2642,9 @@
       `;
     }
 
+    /* ========================
+       CLEAN EDITORIAL WEEKLY DIGEST
+       ======================== */
     function renderDigest() {
       const activeList = projects.filter(p => p.lifecycle === 'active');
       const needDecision = activeList.filter(p => p.decisionNeeded);
@@ -2057,110 +2655,154 @@
         .sort((a, b) => a.updatedDaysAgo - b.updatedDaysAgo);
 
       return `
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
-          <!-- Left 2 columns: Decisions + Weekly Updates -->
-          <div class="lg:col-span-2 space-y-4">
-            <!-- Decisions Needed -->
-            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-              <div class="flex items-center justify-between">
-                <h2 class="text-sm font-semibold">Ждут решения руководства</h2>
-                <span class="text-xs px-2 py-0.5 rounded-full ${needDecision.length ? 'pill-error' : 'pill-success'}">
-                  ${needDecision.length ? `${needDecision.length} пункта` : 'Всё решено'}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left 8 columns: Decisions + Weekly Updates -->
+          <div class="lg:col-span-8 space-y-5">
+
+            <!-- Panel 1: Decisions Needed -->
+            <section class="surface-card rounded-2xl overflow-hidden">
+              <div class="px-5 py-3.5 bg-[var(--content)] border-b border-[var(--border)] flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-lg inline-flex items-center justify-center" style="background:color-mix(in srgb, var(--error) 12%, transparent); color:var(--error)">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                  </span>
+                  <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--foreground)]">Ждут решения руководства</h2>
+                </div>
+                <span class="text-xs px-2.5 py-0.5 rounded-full font-medium ${needDecision.length ? 'pill-error' : 'pill-success'}">
+                  ${needDecision.length ? `${needDecision.length} вопроса` : 'Всё решено'}
                 </span>
               </div>
+
               ${needDecision.length ? `
-                <div class="space-y-2.5">
+                <div class="divide-y divide-[var(--border)]">
                   ${needDecision.map(p => `
-                    <div class="p-3 rounded-xl decision-banner flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div class="space-y-1">
-                        <div class="flex flex-wrap items-center gap-2 text-xs">
-                          <span class="font-semibold text-[var(--foreground)]">${p.name}</span>
-                          <span class="text-[var(--muted-foreground)]">· ${p.department}</span>
-                          ${renderExecBadge(p)}
+                    <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[var(--content)]/40 transition" style="border-left: 3px solid var(--error)">
+                      <div class="space-y-1 min-w-0">
+                        <div class="text-sm font-medium text-[var(--foreground)] leading-snug">${p.decisionNeeded}</div>
+                        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--muted-foreground)]">
+                          <span class="text-[var(--secondary-text)]">${p.name}</span>
+                          <span>·</span>
+                          <span>${p.execution === 'external' ? `Подряд: ${p.vendor}` : 'Своя команда'}</span>
+                          <span>·</span>
+                          <span>Запросил ${p.lead}</span>
                         </div>
-                        <div class="text-xs font-medium">${p.decisionNeeded}</div>
-                        <div class="text-xs text-[var(--muted-foreground)]">Запросил: ${p.lead} (${p.leadRole})</div>
                       </div>
-                      <button onclick="openDrawer('${p.id}')" class="shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition">
-                        Открыть
+                      <button onclick="openDrawer('${p.id}')" class="btn-secondary text-xs px-3 py-1.5 shrink-0">
+                        Открыть →
                       </button>
                     </div>
                   `).join('')}
                 </div>
-              ` : `<p class="text-xs text-[var(--muted-foreground)]">Сейчас нет проектов, заблокированных ожиданием решения.</p>`}
-            </div>
+              ` : `<div class="px-5 py-6 text-xs text-[var(--muted-foreground)]">Сейчас нет проектов, заблокированных ожиданием решения.</div>`}
+            </section>
 
-            <!-- Weekly Updates Feed -->
-            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-              <div class="flex items-center justify-between">
-                <h2 class="text-sm font-semibold">Что изменилось за последние 7 дней</h2>
-                <span class="text-xs text-[var(--muted-foreground)]">${freshUpdates.length} проектов обновились</span>
+            <!-- Panel 2: Weekly Updates Feed -->
+            <section class="surface-card rounded-2xl overflow-hidden">
+              <div class="px-5 py-3.5 bg-[var(--content)] border-b border-[var(--border)] flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-lg inline-flex items-center justify-center" style="background:color-mix(in srgb, var(--primary) 12%, transparent); color:var(--primary)">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                  </span>
+                  <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--foreground)]">Обновления за 7 дней</h2>
+                </div>
+                <span class="text-xs text-[var(--muted-foreground)]">${freshUpdates.length} проектов</span>
               </div>
+
               <div class="divide-y divide-[var(--border)]">
                 ${freshUpdates.map(p => {
                   const u = p.updates[0];
+                  const h = HEALTH[u.health];
                   return `
-                    <div onclick="openDrawer('${p.id}')" class="py-3 first:pt-1 last:pb-1 cursor-pointer row-hover rounded-lg px-2 -mx-2 transition space-y-1.5">
-                      <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex flex-wrap items-center gap-2">
-                          ${renderPriorityIcon(p.priority)}
-                          <span class="text-sm font-medium">${p.name}</span>
-                          ${renderExecBadge(p)}
+                    <div onclick="openDrawer('${p.id}')" class="px-5 py-4 cursor-pointer row-hover transition space-y-2">
+                      <div class="flex items-baseline justify-between gap-3">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <span class="status-dot" style="background:${h.dot}" data-tooltip="${h.label}"></span>
+                          <span class="text-sm font-medium text-[var(--foreground)] truncate">${p.name}</span>
                         </div>
-                        <div class="flex items-center gap-2">
-                          ${renderHealthBadge(u.health)}
-                          <span class="text-xs text-[var(--muted-foreground)]">${p.updatedLabel}</span>
-                        </div>
+                        <span class="text-xs text-[var(--muted-foreground)] shrink-0">${p.updatedLabel}</span>
                       </div>
-                      <p class="text-xs text-[var(--foreground)] leading-relaxed">${u.text}</p>
-                      <div class="text-xs text-[var(--muted-foreground)]">${u.author} · Стадия: ${getStageLabel(p.stage)}</div>
+                      <p class="text-[13px] text-[var(--secondary-text)] leading-relaxed pl-4">${u.text}</p>
+                      <div class="pl-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--muted-foreground)]">
+                        <span>${u.author}</span>
+                        <span>·</span>
+                        <span>${p.execution === 'external' ? `Подряд: ${p.vendor}` : 'Своя команда'}</span>
+                        <span>·</span>
+                        <span>${getStage(p.stage).label}</span>
+                        <span>·</span>
+                        <span style="color:${h.dot}">${h.label}</span>
+                      </div>
                     </div>
                   `;
                 }).join('')}
               </div>
-            </div>
+            </section>
           </div>
 
-          <!-- Right column: Upcoming Demos + Stale Reminders -->
-          <div class="space-y-4">
-            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-              <h2 class="text-sm font-semibold">Ближайшие демо</h2>
-              <div class="space-y-2.5">
+          <!-- Right 4 columns: Upcoming Demos + Stale Projects -->
+          <div class="lg:col-span-4 space-y-5">
+
+            <!-- Panel 3: Upcoming Demos (Clean Agenda) -->
+            <section class="surface-card rounded-2xl overflow-hidden">
+              <div class="px-5 py-3.5 bg-[var(--content)] border-b border-[var(--border)] flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-lg inline-flex items-center justify-center" style="background:color-mix(in srgb, var(--primary) 12%, transparent); color:var(--primary)">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  </span>
+                  <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--foreground)]">Ближайшие демо</h2>
+                </div>
+                <span class="text-xs text-[var(--muted-foreground)]">${demos.length}</span>
+              </div>
+
+              <div class="divide-y divide-[var(--border)]">
                 ${demos.map(p => `
-                  <div onclick="openDrawer('${p.id}')" class="cursor-pointer p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] transition card-hover space-y-1">
-                    <div class="text-xs font-semibold text-[var(--primary)]">${p.nextDemo}</div>
-                    <div class="text-xs font-medium text-[var(--foreground)]">${p.name}</div>
-                    <div class="text-xs text-[var(--muted-foreground)]">${p.lead} · ${p.execution === 'external' ? p.vendor : 'Своя команда'}</div>
+                  <div onclick="openDrawer('${p.id}')" class="px-5 py-3.5 cursor-pointer row-hover transition flex items-start gap-3">
+                    <div class="w-16 shrink-0 text-center rounded-lg py-1.5 px-1 bg-[var(--content)] border border-[var(--border)]">
+                      <div class="text-[11px] font-semibold" style="color:var(--primary)">${p.nextDemoDay || 'Скоро'}</div>
+                      <div class="text-[11px] text-[var(--muted-foreground)] tabular-nums">${p.nextDemoTime || '—'}</div>
+                    </div>
+                    <div class="min-w-0 space-y-0.5">
+                      <div class="text-[13px] font-medium text-[var(--foreground)] leading-snug">${p.name}</div>
+                      <div class="text-xs text-[var(--secondary-text)]">${p.nextDemoTopic || p.nextDemo}</div>
+                      <div class="text-xs text-[var(--muted-foreground)]">${p.lead} · ${p.execution === 'external' ? p.vendor : 'Своя команда'}</div>
+                    </div>
                   </div>
                 `).join('')}
               </div>
-            </div>
+            </section>
 
-            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-              <div class="flex items-center justify-between">
-                <h2 class="text-sm font-semibold">Молчат больше 7 дней</h2>
-                <span class="text-xs text-[var(--muted-foreground)]">ритм апдейтов</span>
-              </div>
-              ${stale.length ? `
-                <div class="space-y-2.5">
-                  ${stale.map(p => `
-                    <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2">
-                      <div class="flex items-start justify-between gap-2">
-                        <div class="text-xs font-medium">${p.name}</div>
-                        <span class="text-xs font-medium shrink-0" style="color: var(--error)">${p.updatedLabel}</span>
-                      </div>
-                      <div class="text-xs text-[var(--muted-foreground)]">Ответственный: ${p.lead}</div>
-                      <button onclick="sendReminder('${p.id}')" class="w-full text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition">
-                        Напомнить в Telegram
-                      </button>
-                    </div>
-                  `).join('')}
+            <!-- Panel 4: Stale Projects -->
+            <section class="surface-card rounded-2xl overflow-hidden">
+              <div class="px-5 py-3.5 bg-[var(--content)] border-b border-[var(--border)] flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-lg inline-flex items-center justify-center" style="background:color-mix(in srgb, var(--warning) 14%, transparent); color:var(--warning)">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </span>
+                  <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--foreground)]">Молчат &gt; 7 дней</h2>
                 </div>
-              ` : `<p class="text-xs text-[var(--muted-foreground)]">Все активные проекты обновлены на этой неделе.</p>`}
-              <p class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
-                Авто-напоминание ведущим может приходить раз в неделю (например, в четверг в 16:00), а дайджест — руководству в пятницу утром.
-              </p>
-            </div>
+                <span class="text-xs text-[var(--muted-foreground)]">ритм</span>
+              </div>
+
+              <div class="p-4 space-y-3">
+                ${stale.length ? stale.map(p => `
+                  <div class="space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="text-[13px] font-medium text-[var(--foreground)]">${p.name}</div>
+                        <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Ведёт: ${p.lead}</div>
+                      </div>
+                      <span class="text-xs font-medium shrink-0" style="color:var(--error)">${p.updatedLabel}</span>
+                    </div>
+                    <button onclick="sendReminder('${p.id}')" class="btn-secondary w-full text-xs py-2 px-3">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                      <span>Напомнить в Telegram</span>
+                    </button>
+                  </div>
+                `).join('') : `<p class="text-xs text-[var(--muted-foreground)]">Все активные проекты обновлены на этой неделе.</p>`}
+                <p class="text-[11px] text-[var(--muted-foreground)] pt-3 border-t border-[var(--border)] leading-relaxed">
+                  Авто-напоминание ведущим можно настроить по расписанию (например, каждый четверг в 16:00).
+                </p>
+              </div>
+            </section>
           </div>
         </div>
       `;
@@ -2172,209 +2814,260 @@
       showToast(`Напоминание по «${p.name}» отправлено: ${p.lead} (Telegram)`);
     }
 
+    /* ========================
+       DRAWERS (VIEW/UPDATE + CREATE)
+       ======================== */
     function openDrawer(id) {
+      closePopover();
       state.selectedId = id;
+      const p = projects.find(x => x.id === id);
+      if (p) {
+        state.updDraft = {
+          lifecycle: p.lifecycle,
+          stage: p.stage,
+          health: p.health,
+          text: '',
+          decisionChecked: Boolean(p.decisionNeeded),
+          decisionText: p.decisionNeeded || ''
+        };
+      }
       renderDrawer();
       document.getElementById('drawerOverlay').classList.remove('hidden');
     }
 
+    function syncUpdInputs() {
+      const d = state.updDraft;
+      if (!d) return;
+      const t = document.getElementById('updText');
+      const chk = document.getElementById('updDecisionCheck');
+      const dt = document.getElementById('updDecisionText');
+      if (t) d.text = t.value;
+      if (chk) d.decisionChecked = chk.checked;
+      if (dt) d.decisionText = dt.value;
+    }
+
     function closeDrawer() {
+      closePopover();
       state.selectedId = null;
+      state.updDraft = null;
+      state.createDraft = null;
       document.getElementById('drawerOverlay').classList.add('hidden');
     }
 
     function openCreateDrawer() {
+      closePopover();
       state.selectedId = null;
-      const depts = [...new Set(projects.map(p => p.department))].sort();
+      state.createDraft = {
+        name: '',
+        summary: '',
+        priority: 'medium',
+        stage: 'discovery',
+        targetIso: '2027-03-30',
+        department: 'Продажи',
+        sponsor: '',
+        execution: 'internal',
+        vendor: '',
+        vendorContact: '',
+        lead: 'Мария Соколова',
+        leadRole: 'ПМ',
+        nextDemo: ''
+      };
+      renderCreateDrawer();
+      document.getElementById('drawerOverlay').classList.remove('hidden');
+      setTimeout(() => document.getElementById('newName')?.focus(), 50);
+    }
+
+    function syncCreateTextInputs() {
+      const d = state.createDraft;
+      if (!d) return;
+      const getVal = id => { const el = document.getElementById(id); return el ? el.value : null; };
+      if (getVal('newName') !== null) d.name = getVal('newName');
+      if (getVal('newSummary') !== null) d.summary = getVal('newSummary');
+      if (getVal('newSponsor') !== null) d.sponsor = getVal('newSponsor');
+      if (getVal('newVendor') !== null) d.vendor = getVal('newVendor');
+      if (getVal('newVendorContact') !== null) d.vendorContact = getVal('newVendorContact');
+      if (getVal('newLead') !== null) d.lead = getVal('newLead');
+      if (getVal('newNextDemo') !== null) d.nextDemo = getVal('newNextDemo');
+    }
+
+    function renderCreateDrawer() {
+      const d = state.createDraft;
+      if (!d) return;
+      const depts = [...new Set([...getDepartments(), 'Продажи', 'B2B', 'Склад и логистика', 'Финансы', 'Внутренние процессы'])].sort();
+
       document.getElementById('drawerContent').innerHTML = `
         <div class="p-5 border-b border-[var(--border)] bg-[var(--card)] sticky top-0 z-10 flex items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-semibold leading-snug">Новый проект</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Заполните базовую карточку — детали и вехи можно дополнить позже</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Базовая карточка — этапы и ссылки можно дополнить позже</p>
           </div>
-          <button onclick="closeDrawer()" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            Закрыть
-          </button>
+          <button onclick="closeDrawer()" class="btn-secondary text-xs px-2.5 py-1.5">Закрыть</button>
         </div>
 
         <form id="createProjectForm" onsubmit="submitNewProject(event)" class="p-5 space-y-4 flex-1 text-xs">
           <div class="space-y-1.5">
             <label class="font-medium text-[var(--foreground)] block">Название проекта *</label>
-            <input id="newName" required type="text" placeholder="Например: Интеграция с курьерской службой" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <input id="newName" required type="text" value="${d.name.replace(/"/g, '&quot;')}" placeholder="Например: Интеграция с курьерской службой" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
           </div>
 
           <div class="space-y-1.5">
-            <label class="font-medium text-[var(--foreground)] block">Коротко о сути (1 строка)</label>
-            <input id="newSummary" type="text" placeholder="Зачем делаем и какой результат ждём" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <label class="font-medium text-[var(--foreground)] block">Коротко о сути</label>
+            <input id="newSummary" type="text" value="${d.summary.replace(/"/g, '&quot;')}" placeholder="Зачем делаем и какой результат ждём" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
           </div>
 
           <div class="space-y-1.5">
-            <label class="font-medium text-[var(--foreground)] block">Срочность / приоритет</label>
-            <input id="newPriority" type="hidden" value="medium" />
-            <div class="grid grid-cols-3 gap-2" id="newPrioGroup">
-              <button type="button" data-prio="low" onclick="pickNewPriority('low')" class="py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] font-medium transition">Низкий</button>
-              <button type="button" data-prio="medium" onclick="pickNewPriority('medium')" class="py-2 rounded-lg border border-[var(--primary)] bg-[var(--content)] text-[var(--foreground)] font-medium transition">Обычный</button>
-              <button type="button" data-prio="high" onclick="pickNewPriority('high')" class="py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] font-medium transition">Срочно</button>
+            <label class="font-medium text-[var(--foreground)] block">Срочность</label>
+            <div class="grid grid-cols-3 gap-2">
+              ${['low', 'medium', 'high'].map(k => `
+                <button type="button" onclick="syncCreateTextInputs(); state.createDraft.priority='${k}'; renderCreateDrawer()" class="py-2 rounded-lg border font-medium transition cursor-pointer ${d.priority === k ? 'border-[var(--primary)] bg-[var(--content)] text-[var(--foreground)]' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]'}">
+                  ${PRIORITY[k].label}
+                </button>
+              `).join('')}
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="space-y-1.5">
               <label class="font-medium text-[var(--foreground)] block">Стадия</label>
-              <select id="newStage" class="w-full px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
-                ${STAGES.map(s => `<option value="${s.id}" ${s.id === 'discovery' ? 'selected' : ''}>${s.label}</option>`).join('')}
-              </select>
+              ${renderCustomSelect({
+                key: 'create-stage',
+                value: d.stage,
+                fullWidth: true,
+                options: STAGES.map(s => ({ value: s.id, label: s.label, dot: s.dot })),
+                onSelect: val => { syncCreateTextInputs(); state.createDraft.stage = val; renderCreateDrawer(); }
+              })}
             </div>
             <div class="space-y-1.5">
               <label class="font-medium text-[var(--foreground)] block">Плановый срок</label>
-              <input id="newTargetDate" type="text" placeholder="Например: 20 мар" value="30 мар" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+              ${renderDateTrigger({
+                key: 'create-date',
+                valueIso: d.targetIso,
+                fullWidth: true,
+                onSelect: iso => { syncCreateTextInputs(); state.createDraft.targetIso = iso; renderCreateDrawer(); }
+              })}
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="space-y-1.5">
               <label class="font-medium text-[var(--foreground)] block">Направление</label>
-              <input id="newDept" list="deptOptions" type="text" value="Продажи" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
-              <datalist id="deptOptions">
-                ${depts.map(d => `<option value="${d}"></option>`).join('')}
-              </datalist>
+              ${renderCustomSelect({
+                key: 'create-dept',
+                value: d.department,
+                fullWidth: true,
+                options: depts.map(dep => ({ value: dep, label: dep })),
+                onSelect: val => { syncCreateTextInputs(); state.createDraft.department = val; renderCreateDrawer(); }
+              })}
             </div>
             <div class="space-y-1.5">
               <label class="font-medium text-[var(--foreground)] block">Заказчик от бизнеса</label>
-              <input id="newSponsor" type="text" placeholder="Например: Коммерческий директор" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+              <input id="newSponsor" type="text" value="${d.sponsor.replace(/"/g, '&quot;')}" placeholder="Коммерческий директор" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
             </div>
           </div>
 
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
+          <div class="surface-card rounded-xl p-3.5 space-y-3">
             <div class="font-medium text-[var(--foreground)]">Кто разрабатывает</div>
-            <input id="newExecution" type="hidden" value="internal" />
-            <div class="grid grid-cols-2 gap-2" id="newExecGroup">
-              <button type="button" data-ex="internal" onclick="pickNewExecution('internal')" class="py-2 rounded-lg border border-[var(--primary)] bg-[var(--content)] text-[var(--foreground)] font-medium transition">Своя команда</button>
-              <button type="button" data-ex="external" onclick="pickNewExecution('external')" class="py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-medium transition">Сторонний подрядчик</button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="syncCreateTextInputs(); state.createDraft.execution='internal'; renderCreateDrawer()" class="py-2 rounded-lg border font-medium transition cursor-pointer ${d.execution === 'internal' ? 'border-[var(--primary)] bg-[var(--content)] text-[var(--foreground)]' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">Своя команда</button>
+              <button type="button" onclick="syncCreateTextInputs(); state.createDraft.execution='external'; state.createDraft.leadRole='ПМ'; renderCreateDrawer()" class="py-2 rounded-lg border font-medium transition cursor-pointer ${d.execution === 'external' ? 'border-[var(--primary)] bg-[var(--content)] text-[var(--foreground)]' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">Сторонний подрядчик</button>
             </div>
-            <div id="newVendorFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-              <input id="newVendor" type="text" placeholder="Название подрядчика *" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
-              <input id="newVendorContact" type="text" placeholder="Контактное лицо (ПМ / лид)" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
-            </div>
+            ${d.execution === 'external' ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <input id="newVendor" type="text" value="${d.vendor.replace(/"/g, '&quot;')}" placeholder="Название подрядчика *" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+                <input id="newVendorContact" type="text" value="${d.vendorContact.replace(/"/g, '&quot;')}" placeholder="Контактное лицо (ПМ / лид)" class="w-full px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+              </div>
+            ` : ''}
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="space-y-1.5">
               <label class="font-medium text-[var(--foreground)] block">Кто ведёт внутри *</label>
-              <input id="newLead" required type="text" value="Мария Соколова" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+              <input id="newLead" required type="text" value="${d.lead.replace(/"/g, '&quot;')}" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
             </div>
             <div class="space-y-1.5">
               <label class="font-medium text-[var(--foreground)] block">Роль ведущего</label>
-              <select id="newLeadRole" class="w-full px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
-                <option value="ПМ">ПМ</option>
-                <option value="Разработчик">Разработчик</option>
-              </select>
+              ${renderCustomSelect({
+                key: 'create-role',
+                value: d.leadRole,
+                fullWidth: true,
+                openUp: true,
+                alignRight: true,
+                options: [{ value: 'ПМ', label: 'ПМ' }, { value: 'Разработчик', label: 'Разработчик' }],
+                onSelect: val => { syncCreateTextInputs(); state.createDraft.leadRole = val; renderCreateDrawer(); }
+              })}
             </div>
           </div>
 
           <div class="space-y-1.5">
-            <label class="font-medium text-[var(--foreground)] block">Ближайшее демо (если известно)</label>
-            <input id="newNextDemo" type="text" placeholder="Например: Пт, 15:00 · прототип" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <label class="font-medium text-[var(--foreground)] block">Ближайшее демо (опционально)</label>
+            <input id="newNextDemo" type="text" value="${d.nextDemo.replace(/"/g, '&quot;')}" placeholder="Например: Пт, 15:00 · прототип" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
           </div>
 
           <div class="pt-3 border-t border-[var(--border)] flex items-center justify-end gap-2">
-            <button type="button" onclick="closeDrawer()" class="px-3.5 py-2 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-              Отмена
-            </button>
-            <button type="submit" class="btn-primary text-xs px-4 py-2">
-              Создать проект
-            </button>
+            <button type="button" onclick="closeDrawer()" class="btn-secondary text-xs px-3.5 py-2">Отмена</button>
+            <button type="submit" class="btn-primary text-xs px-4 py-2">Создать проект</button>
           </div>
         </form>
       `;
-      document.getElementById('drawerOverlay').classList.remove('hidden');
-      setTimeout(() => document.getElementById('newName')?.focus(), 50);
-    }
-
-    function pickNewPriority(val) {
-      document.getElementById('newPriority').value = val;
-      document.querySelectorAll('#newPrioGroup button').forEach(btn => {
-        const active = btn.dataset.prio === val;
-        btn.className = active
-          ? 'py-2 rounded-lg border border-[var(--primary)] bg-[var(--content)] text-[var(--foreground)] font-medium transition'
-          : 'py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] font-medium transition';
-      });
-    }
-
-    function pickNewExecution(val) {
-      document.getElementById('newExecution').value = val;
-      document.getElementById('newVendorFields').classList.toggle('hidden', val !== 'external');
-      document.querySelectorAll('#newExecGroup button').forEach(btn => {
-        const active = btn.dataset.ex === val;
-        btn.className = active
-          ? 'py-2 rounded-lg border border-[var(--primary)] bg-[var(--content)] text-[var(--foreground)] font-medium transition'
-          : 'py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] font-medium transition';
-      });
-      if (val === 'external') {
-        document.getElementById('newLeadRole').value = 'ПМ';
-      }
     }
 
     function submitNewProject(e) {
       e.preventDefault();
-      const name = document.getElementById('newName').value.trim();
-      if (!name) return;
-      const execution = document.getElementById('newExecution').value;
-      const vendor = document.getElementById('newVendor').value.trim();
-      if (execution === 'external' && !vendor) {
-        document.getElementById('newVendor').focus();
+      syncCreateTextInputs();
+      const d = state.createDraft;
+      if (!d || !d.name.trim()) return;
+      if (d.execution === 'external' && !d.vendor.trim()) {
+        document.getElementById('newVendor')?.focus();
         showToast('Укажите название подрядчика');
         return;
       }
 
       const id = 'p' + Date.now();
-      const lead = document.getElementById('newLead').value.trim() || 'Мария Соколова';
-      const leadRole = document.getElementById('newLeadRole').value;
-      const nextDemo = document.getElementById('newNextDemo').value.trim();
+      const lead = d.lead.trim() || 'Мария Соколова';
+      const nextDemo = d.nextDemo.trim();
 
       projects.unshift({
         id,
-        name,
-        summary: document.getElementById('newSummary').value.trim() || 'Описание проекта добавится позже.',
+        name: d.name.trim(),
+        summary: d.summary.trim() || 'Описание проекта добавится позже.',
         lifecycle: 'active',
-        stage: document.getElementById('newStage').value,
+        stage: d.stage,
         health: 'on_track',
-        priority: document.getElementById('newPriority').value,
-        department: document.getElementById('newDept').value.trim() || 'Общее',
-        sponsor: document.getElementById('newSponsor').value.trim() || 'Руководство',
+        priority: d.priority,
+        department: d.department || 'Общее',
+        sponsor: d.sponsor.trim() || 'Руководство',
         decisionNeeded: '',
-        execution,
-        vendor: execution === 'external' ? vendor : null,
-        vendorContact: execution === 'external' ? (document.getElementById('newVendorContact').value.trim() || 'Контакт не указан') : null,
+        execution: d.execution,
+        vendor: d.execution === 'external' ? d.vendor.trim() : null,
+        vendorContact: d.execution === 'external' ? (d.vendorContact.trim() || 'Контакт не указан') : null,
         lead,
-        leadRole,
-        targetDate: document.getElementById('newTargetDate').value.trim() || 'Уточняется',
+        leadRole: d.leadRole,
+        targetIso: d.targetIso,
+        nextDemoDay: nextDemo ? 'Скоро' : '',
+        nextDemoTime: '',
         nextDemo: nextDemo || 'Дата уточняется',
+        nextDemoTopic: nextDemo,
         demoThisWeek: Boolean(nextDemo),
         updatedDaysAgo: 0,
         updatedLabel: 'только что',
         links: [],
-        milestones: [
-          { title: 'Согласование требований и плана', done: false, date: 'Скоро' }
-        ],
-        updates: [
-          {
-            date: 'Сегодня',
-            author: `${lead} (${leadRole})`,
-            health: 'on_track',
-            text: 'Проект добавлен в портфель.'
-          }
-        ]
+        milestones: [{ title: 'Согласование требований и плана', done: false, date: 'Скоро' }],
+        updates: [{
+          date: 'Сегодня',
+          author: `${lead} (${d.leadRole})`,
+          health: 'on_track',
+          text: 'Проект добавлен в портфель.'
+        }]
       });
 
       state.lifecycle = 'active';
       if (state.view === 'digest') state.view = 'table';
-      populateDepartments();
+      renderDeptSelect();
       syncControls();
       render();
       openDrawer(id);
       saveProjects();
-      showToast(`Проект «${name}» создан`);
+      showToast(`Проект «${d.name.trim()}» создан`);
     }
 
     function changePriority(id, prio) {
@@ -2383,6 +3076,16 @@
       p.priority = prio;
       saveProjects();
       showToast(`Срочность изменена: ${PRIORITY[prio].label}`);
+      render();
+      renderDrawer();
+    }
+
+    function changeTargetDate(id, iso) {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      p.targetIso = iso;
+      saveProjects();
+      showToast(`Плановый срок обновлён: ${formatFullDate(iso)}`);
       render();
       renderDrawer();
     }
@@ -2408,15 +3111,18 @@
     function renderDrawer() {
       const p = projects.find(x => x.id === state.selectedId);
       if (!p) return;
-
+      const draft = state.updDraft || { lifecycle: p.lifecycle, stage: p.stage, health: p.health };
       const doneCount = p.milestones.filter(m => m.done).length;
 
       document.getElementById('drawerContent').innerHTML = `
         <div class="p-5 border-b border-[var(--border)] bg-[var(--card)] sticky top-0 z-10">
           <div class="flex items-start justify-between gap-3">
-            <div class="space-y-1.5">
+            <div class="space-y-1.5 min-w-0">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs px-2.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)]">${getStageLabel(p.stage)}</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-md bg-[var(--content)] text-[var(--secondary-text)] inline-flex items-center gap-1.5">
+                  <span class="status-dot" style="background:${getStage(p.stage).dot}"></span>
+                  ${getStage(p.stage).label}
+                </span>
                 ${renderHealthBadge(p.health)}
                 ${renderExecBadge(p)}
               </div>
@@ -2426,16 +3132,14 @@
               </div>
               <p class="text-xs text-[var(--muted-foreground)]">${p.summary}</p>
             </div>
-            <button onclick="closeDrawer()" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] shrink-0">
-              Закрыть
-            </button>
+            <button onclick="closeDrawer()" class="btn-secondary text-xs px-2.5 py-1.5 shrink-0">Закрыть</button>
           </div>
-          <!-- Quick Priority Switcher -->
-          <div class="mt-3 pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+
+          <div class="mt-3.5 pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
             <span class="text-[var(--muted-foreground)]">Срочность проекта:</span>
             <div class="inline-flex p-0.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
               ${['low', 'medium', 'high'].map(key => `
-                <button onclick="changePriority('${p.id}', '${key}')" class="px-2.5 py-1 rounded-md font-medium transition ${p.priority === key ? 'tab-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+                <button onclick="changePriority('${p.id}', '${key}')" class="px-2.5 py-1 rounded-md font-medium transition cursor-pointer ${p.priority === key ? 'tab-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
                   ${PRIORITY[key].label}
                 </button>
               `).join('')}
@@ -2445,25 +3149,23 @@
 
         <div class="p-5 space-y-5 flex-1">
           ${p.decisionNeeded ? `
-            <div class="p-3.5 rounded-xl decision-banner flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="space-y-0.5">
-                <div class="text-xs font-semibold">Нужно решение руководства</div>
-                <div class="text-xs">${p.decisionNeeded}</div>
+            <div class="surface-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-left: 3px solid var(--error)">
+              <div class="space-y-1">
+                <div class="text-[11px] font-semibold uppercase tracking-wider" style="color:var(--error)">Нужно решение руководства</div>
+                <div class="text-[13px] font-medium text-[var(--foreground)]">${p.decisionNeeded}</div>
               </div>
-              <button onclick="resolveDecision('${p.id}')" class="shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] transition">
-                Решено ✓
-              </button>
+              <button onclick="resolveDecision('${p.id}')" class="btn-secondary shrink-0 text-xs px-3 py-1.5">Решено ✓</button>
             </div>
           ` : ''}
 
           <!-- Key Info Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+            <div class="surface-card rounded-xl p-3.5">
               <div class="text-[var(--muted-foreground)]">Ведёт проект (внутри)</div>
               <div class="font-medium text-sm mt-1">${p.lead}</div>
               <div class="text-[var(--muted-foreground)] mt-0.5">${p.leadRole}</div>
             </div>
-            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+            <div class="surface-card rounded-xl p-3.5">
               <div class="text-[var(--muted-foreground)]">Разработка</div>
               ${p.execution === 'external' ? `
                 <div class="font-medium text-sm mt-1" style="color: var(--primary)">${p.vendor}</div>
@@ -2473,27 +3175,29 @@
                 <div class="text-[var(--muted-foreground)] mt-0.5">Внутренняя разработка</div>
               `}
             </div>
-            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+            <div class="surface-card rounded-xl p-3.5">
               <div class="text-[var(--muted-foreground)]">Направление и заказчик</div>
               <div class="font-medium text-sm mt-1">${p.department}</div>
               <div class="text-[var(--muted-foreground)] mt-0.5">${p.sponsor}</div>
             </div>
-            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
-              <div class="text-[var(--muted-foreground)]">Срок и ближайшее демо</div>
-              <div class="font-medium text-sm mt-1">до ${p.targetDate}</div>
-              <div class="text-[var(--muted-foreground)] mt-0.5">${p.nextDemo}</div>
+            <div class="surface-card rounded-xl p-3.5 space-y-2">
+              <div class="text-[var(--muted-foreground)]">Плановый срок</div>
+              ${renderDateTrigger({
+                key: 'drawer-date',
+                valueIso: p.targetIso,
+                fullWidth: true,
+                onSelect: iso => changeTargetDate(p.id, iso)
+              })}
+              <div class="text-[var(--muted-foreground)] truncate">Демо: ${p.nextDemo}</div>
             </div>
           </div>
 
-          <!-- Links -->
           ${p.links.length ? `
           <div>
             <div class="text-xs font-medium text-[var(--muted-foreground)] mb-2">Полезные ссылки</div>
             <div class="flex flex-wrap gap-2">
               ${p.links.map(l => `
-                <a href="javascript:void(0)" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--link)] hover:underline">
-                  ${l.label} ↗
-                </a>
+                <a href="javascript:void(0)" class="btn-secondary text-xs px-3 py-1.5" style="color:var(--link)">${l.label} ↗</a>
               `).join('')}
             </div>
           </div>
@@ -2502,14 +3206,14 @@
           <!-- Milestones -->
           <div>
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-medium text-[var(--muted-foreground)]">Ключевые этапы (можно отмечать кликом)</span>
+              <span class="text-xs font-medium text-[var(--muted-foreground)]">Ключевые этапы</span>
               <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${doneCount} из ${p.milestones.length}</span>
             </div>
-            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl divide-y divide-[var(--border)]">
+            <div class="surface-card rounded-xl divide-y divide-[var(--border)] overflow-hidden">
               ${p.milestones.map((m, idx) => `
-                <button type="button" onclick="toggleMilestone('${p.id}', ${idx})" class="w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs row-hover transition">
+                <button type="button" onclick="toggleMilestone('${p.id}', ${idx})" class="w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs row-hover transition cursor-pointer">
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] shrink-0" style="${m.done ? 'background: var(--success); color: #fff;' : 'border: 1.5px solid var(--border);'}">
+                    <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] shrink-0" style="${m.done ? 'background: var(--success); color: #fff;' : 'border: 1.5px solid var(--border-strong);'}">
                       ${m.done ? '✓' : ''}
                     </span>
                     <span class="${m.done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${m.title}</span>
@@ -2520,48 +3224,64 @@
             </div>
           </div>
 
-          <!-- Quick Status Update Form -->
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <!-- Quick Status Update Form (Custom Selects!) -->
+          <div class="surface-card rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold">Обновить статус (ПМ / разработчик)</span>
-              <span class="text-xs text-[var(--muted-foreground)]">~15 сек</span>
+              <span class="text-xs font-semibold">Обновить статус</span>
+              <span class="text-xs text-[var(--muted-foreground)]">ПМ / разработчик</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <select id="updLifecycle" class="text-xs px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
-                ${LIFECYCLES.map(lc => `<option value="${lc.id}" ${lc.id === p.lifecycle ? 'selected' : ''}>${lc.label}</option>`).join('')}
-              </select>
-              <select id="updStage" class="text-xs px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
-                ${STAGES.map(s => `<option value="${s.id}" ${s.id === p.stage ? 'selected' : ''}>${s.label}</option>`).join('')}
-              </select>
-              <select id="updHealth" class="text-xs px-2.5 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
-                <option value="on_track" ${p.health === 'on_track' ? 'selected' : ''}>В норме</option>
-                <option value="at_risk" ${p.health === 'at_risk' ? 'selected' : ''}>Есть риск</option>
-                <option value="off_track" ${p.health === 'off_track' ? 'selected' : ''}>Проблема</option>
-              </select>
+              ${renderCustomSelect({
+                key: 'upd-lifecycle',
+                value: draft.lifecycle,
+                fullWidth: true,
+                openUp: true,
+                options: LIFECYCLES.map(lc => ({ value: lc.id, label: lc.label })),
+                onSelect: val => { syncUpdInputs(); state.updDraft.lifecycle = val; renderDrawer(); }
+              })}
+              ${renderCustomSelect({
+                key: 'upd-stage',
+                value: draft.stage,
+                fullWidth: true,
+                openUp: true,
+                options: STAGES.map(s => ({ value: s.id, label: s.label, dot: s.dot })),
+                onSelect: val => { syncUpdInputs(); state.updDraft.stage = val; renderDrawer(); }
+              })}
+              ${renderCustomSelect({
+                key: 'upd-health',
+                value: draft.health,
+                fullWidth: true,
+                openUp: true,
+                alignRight: true,
+                options: [
+                  { value: 'on_track', label: 'В норме', dot: 'var(--success)' },
+                  { value: 'at_risk', label: 'Есть риск', dot: 'var(--warning)' },
+                  { value: 'off_track', label: 'Проблема', dot: 'var(--error)' }
+                ],
+                onSelect: val => { syncUpdInputs(); state.updDraft.health = val; renderDrawer(); }
+              })}
             </div>
             <textarea
               id="updText"
               rows="2"
               placeholder="Коротко для руководства: что сделано, когда демо, что мешает..."
               class="w-full text-xs px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
-            ></textarea>
+            >${draft.text || ''}</textarea>
             <div class="space-y-2">
               <label class="flex items-center gap-2 text-xs text-[var(--foreground)] cursor-pointer select-none">
-                <input id="updDecisionCheck" type="checkbox" ${p.decisionNeeded ? 'checked' : ''} onchange="toggleDecisionInput()" class="accent-[var(--primary)]" />
+                <input id="updDecisionCheck" type="checkbox" ${draft.decisionChecked ? 'checked' : ''} onchange="toggleDecisionInput()" class="accent-[var(--primary)]" />
                 <span>Нужно решение руководства</span>
               </label>
               <input
                 id="updDecisionText"
                 type="text"
-                value="${p.decisionNeeded || ''}"
+                value="${(draft.decisionText || '').replace(/"/g, '&quot;')}"
                 placeholder="Например: согласовать бюджет / выдать доступ к базе..."
-                class="${p.decisionNeeded ? '' : 'hidden '}w-full text-xs px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+                class="${draft.decisionChecked ? '' : 'hidden '}w-full text-xs px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
               />
             </div>
             <div class="flex justify-end">
-              <button onclick="submitUpdate('${p.id}')" class="btn-primary text-xs px-3.5 py-2">
-                Опубликовать апдейт
-              </button>
+              <button onclick="submitUpdate('${p.id}')" class="btn-primary text-xs px-3.5 py-2">Опубликовать апдейт</button>
             </div>
           </div>
 
@@ -2570,7 +3290,7 @@
             <div class="text-xs font-medium text-[var(--muted-foreground)] mb-2">История обновлений</div>
             <div class="space-y-2.5">
               ${p.updates.map(u => `
-                <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5">
+                <div class="surface-card rounded-xl p-3.5 space-y-1.5">
                   <div class="flex items-center justify-between gap-2 text-xs">
                     <span class="font-medium text-[var(--foreground)]">${u.author}</span>
                     <div class="flex items-center gap-2">
@@ -2578,7 +3298,7 @@
                       <span class="text-[var(--muted-foreground)]">${u.date}</span>
                     </div>
                   </div>
-                  <p class="text-xs text-[var(--foreground)] leading-relaxed">${u.text}</p>
+                  <p class="text-xs text-[var(--secondary-text)] leading-relaxed">${u.text}</p>
                 </div>
               `).join('')}
             </div>
@@ -2597,25 +3317,31 @@
     function submitUpdate(id) {
       const p = projects.find(x => x.id === id);
       if (!p) return;
-      const newLifecycle = document.getElementById('updLifecycle').value;
-      const newStage = document.getElementById('updStage').value;
-      const newHealth = document.getElementById('updHealth').value;
+      const draft = state.updDraft || { lifecycle: p.lifecycle, stage: p.stage, health: p.health };
       const text = document.getElementById('updText').value.trim();
       const decChecked = document.getElementById('updDecisionCheck').checked;
       const decText = document.getElementById('updDecisionText').value.trim();
 
-      p.lifecycle = newLifecycle;
-      p.stage = newStage;
-      p.health = newHealth;
+      p.lifecycle = draft.lifecycle;
+      p.stage = draft.stage;
+      p.health = draft.health;
       p.decisionNeeded = decChecked ? (decText || 'Требуется решение руководства') : '';
       p.updatedDaysAgo = 0;
       p.updatedLabel = 'только что';
       p.updates.unshift({
         date: 'Сегодня',
         author: `${p.lead} (${p.leadRole})`,
-        health: newHealth,
-        text: text || `Стадия обновлена: «${getStageLabel(newStage)}», состояние — «${HEALTH[newHealth].label}».`
+        health: draft.health,
+        text: text || `Стадия обновлена: «${getStage(draft.stage).label}», состояние — «${HEALTH[draft.health].label}».`
       });
+      state.updDraft = {
+        lifecycle: p.lifecycle,
+        stage: p.stage,
+        health: p.health,
+        text: '',
+        decisionChecked: Boolean(p.decisionNeeded),
+        decisionText: p.decisionNeeded || ''
+      };
 
       saveProjects();
       showToast('Статус проекта обновлён');
@@ -2624,10 +3350,9 @@
     }
 
     function setTheme(t) { state.theme = t; try { localStorage.setItem(THEME_KEY, t); } catch (_) {} syncControls(); }
-    function setView(v) { state.view = v; syncControls(); render(); }
+    function setView(v) { closePopover(); state.view = v; syncControls(); render(); }
     function setLifecycle(lc) { state.lifecycle = lc; syncControls(); render(); }
     function setExecFilter(val) { state.execFilter = val; syncControls(); render(); }
-    function setDeptFilter(val) { state.deptFilter = val; render(); }
     function toggleDecisionOnly() { state.decisionOnly = !state.decisionOnly; syncControls(); render(); }
     function toggleRiskOnly() { state.riskOnly = !state.riskOnly; syncControls(); render(); }
     function toggleStaleOnly() { state.staleOnly = !state.staleOnly; syncControls(); render(); }
@@ -2639,28 +3364,28 @@
       document.getElementById('btnThemeLight').className = `theme-icon-btn ${state.theme === 'light' ? 'active-sun' : ''}`;
       document.getElementById('btnThemeDark').className = `theme-icon-btn ${state.theme === 'dark' ? 'active-moon' : ''}`;
 
-      document.getElementById('btnViewTable').className = `px-3 py-1.5 rounded-md font-medium transition ${state.view === 'table' ? 'tab-active' : 'text-[var(--muted-foreground)]'}`;
-      document.getElementById('btnViewBoard').className = `px-3 py-1.5 rounded-md font-medium transition ${state.view === 'board' ? 'tab-active' : 'text-[var(--muted-foreground)]'}`;
-      document.getElementById('btnViewDigest').className = `px-3 py-1.5 rounded-md font-medium transition ${state.view === 'digest' ? 'tab-active' : 'text-[var(--muted-foreground)]'}`;
+      document.getElementById('btnViewTable').className = `px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer ${state.view === 'table' ? 'tab-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      document.getElementById('btnViewBoard').className = `px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer ${state.view === 'board' ? 'tab-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      document.getElementById('btnViewDigest').className = `px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer ${state.view === 'digest' ? 'tab-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
 
       document.getElementById('controlsWrapper').classList.toggle('hidden', state.view === 'digest');
 
       document.querySelectorAll('#execFilterGroup button').forEach(btn => {
         const active = btn.dataset.exec === state.execFilter;
-        btn.className = `px-2.5 py-1.5 rounded-md font-medium transition ${active ? 'tab-active' : 'text-[var(--muted-foreground)]'}`;
+        btn.className = `px-2.5 py-1.5 rounded-md font-medium transition cursor-pointer ${active ? 'tab-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
       });
 
       document.getElementById('btnDecisionToggle').className = state.decisionOnly
-        ? 'text-xs px-2.5 py-1.5 rounded-lg font-medium pill-error transition flex items-center gap-1.5'
-        : 'text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition flex items-center gap-1.5';
+        ? 'text-xs px-2.5 py-1.5 rounded-lg font-medium pill-error transition flex items-center gap-1.5 cursor-pointer'
+        : 'text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition flex items-center gap-1.5 cursor-pointer';
 
       document.getElementById('btnRiskToggle').className = state.riskOnly
-        ? 'text-xs px-2.5 py-1.5 rounded-lg font-medium pill-warning transition flex items-center gap-1.5'
-        : 'text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition flex items-center gap-1.5';
+        ? 'text-xs px-2.5 py-1.5 rounded-lg font-medium pill-warning transition flex items-center gap-1.5 cursor-pointer'
+        : 'text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition flex items-center gap-1.5 cursor-pointer';
 
       document.getElementById('btnStaleToggle').className = state.staleOnly
-        ? 'text-xs px-2.5 py-1.5 rounded-lg font-medium pill-error transition flex items-center gap-1.5'
-        : 'text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition flex items-center gap-1.5';
+        ? 'text-xs px-2.5 py-1.5 rounded-lg font-medium pill-error transition flex items-center gap-1.5 cursor-pointer'
+        : 'text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition flex items-center gap-1.5 cursor-pointer';
     }
 
     function render() {
@@ -2676,9 +3401,12 @@
     }
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeDrawer();
+      if (e.key === 'Escape') {
+        if (activePopoverKey) { closePopover(); return; }
+        closeDrawer();
+      }
       const tag = (e.target && e.target.tagName || '').toLowerCase();
-      if ((e.key === 'n' || e.key === 'N' || e.key === 'т' || e.key === 'Т') && !e.metaKey && !e.ctrlKey && !e.altKey && tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+      if ((e.key === 'n' || e.key === 'N' || e.key === 'т' || e.key === 'Т') && !e.metaKey && !e.ctrlKey && !e.altKey && tag !== 'input' && tag !== 'textarea') {
         if (document.getElementById('drawerOverlay').classList.contains('hidden')) {
           e.preventDefault();
           openCreateDrawer();
@@ -2686,6 +3414,7 @@
       }
     });
 
+    /* Instant Floating Tooltip */
     const tooltipEl = document.getElementById('floatingTooltip');
     let activeTooltipTarget = null;
 
@@ -2722,23 +3451,18 @@
 
     document.addEventListener('mouseover', e => {
       const target = e.target.closest && e.target.closest('[data-tooltip]');
-      if (target && target !== activeTooltipTarget) {
-        showTooltip(target);
-      } else if (!target && activeTooltipTarget) {
-        hideTooltip();
-      }
+      if (target && target !== activeTooltipTarget) showTooltip(target);
+      else if (!target && activeTooltipTarget) hideTooltip();
     });
-
     document.addEventListener('mouseout', e => {
       if (!activeTooltipTarget) return;
       const related = e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('[data-tooltip]');
       if (related !== activeTooltipTarget) hideTooltip();
     });
-
     window.addEventListener('scroll', hideTooltip, true);
     document.addEventListener('mousedown', hideTooltip);
 
-    populateDepartments();
+    renderDeptSelect();
     syncControls();
     render();
   </script>
