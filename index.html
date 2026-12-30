@@ -1329,30 +1329,35 @@
       color: var(--secondary-text);
     }
     .pill-success {
-      background: color-mix(in srgb, var(--success) 11%, transparent);
-      color: var(--success);
+      background: transparent;
+      color: var(--secondary-text);
+      padding-left: 2px;
+      padding-right: 2px;
     }
     .pill-warning {
-      background: color-mix(in srgb, var(--warning) 12%, transparent);
+      background: color-mix(in srgb, var(--warning) 10%, transparent);
       color: var(--warning);
     }
     .pill-error {
-      background: color-mix(in srgb, var(--error) 11%, transparent);
+      background: color-mix(in srgb, var(--error) 9%, transparent);
       color: var(--error);
     }
     .pill-external {
-      background: color-mix(in srgb, var(--primary) 10%, transparent);
-      color: var(--primary);
+      background: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border-strong);
     }
     .pill-internal {
-      background: var(--content);
-      color: var(--secondary-text);
+      background: transparent;
+      color: var(--muted-foreground);
+      padding-left: 0;
+      padding-right: 0;
     }
 
     .decision-inline {
-      background: color-mix(in srgb, var(--error) 7%, transparent);
-      border: 1px solid color-mix(in srgb, var(--error) 18%, transparent);
-      color: var(--error);
+      background: var(--content);
+      border-left: 2.5px solid var(--error);
+      color: var(--secondary-text);
     }
 
     .tab-active {
@@ -1818,9 +1823,9 @@
     };
 
     const PRIORITY = {
-      high: { label: 'Срочно', tooltip: 'Срочно · высокий приоритет', rank: 3, bars: 3, color: 'var(--error)' },
-      medium: { label: 'Обычный', tooltip: 'Обычный приоритет', rank: 2, bars: 2, color: 'var(--warning)' },
-      low: { label: 'Низкий', tooltip: 'Низкий приоритет', rank: 1, bars: 1, color: 'var(--muted-foreground)' }
+      high: { label: 'Срочно', tooltip: 'Срочно · высокий приоритет', rank: 3, bars: 3, color: 'var(--foreground)' },
+      medium: { label: 'Обычный', tooltip: 'Обычный приоритет', rank: 2, bars: 2, color: 'var(--muted-foreground)' },
+      low: { label: 'Низкий', tooltip: 'Низкий приоритет', rank: 1, bars: 1, color: 'var(--placeholder)' }
     };
 
     const BLOCK_COLORS = [
@@ -2602,7 +2607,6 @@
     function renderStageBadge(stageId, compact = false) {
       const s = getStage(stageId);
       return `<span class="ui-badge ${compact ? 'ui-badge-sm' : ''} pill-neutral">
-        <span class="status-dot" style="background:var(--muted-foreground)"></span>
         <span class="truncate">${s.label}</span>
       </span>`;
     }
@@ -2611,12 +2615,11 @@
       if (p.execution === 'external') {
         const text = `Подряд · ${p.vendor}`;
         return `<span class="ui-badge ${compact ? 'ui-badge-sm' : ''} pill-external overflow-hidden" data-tooltip="Подрядчик: ${p.vendor}">
-          <span class="status-dot" style="background:var(--primary)"></span>
+          <svg class="shrink-0 text-[var(--muted-foreground)]" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           <span class="truncate min-w-0">${text}</span>
         </span>`;
       }
       return `<span class="ui-badge ${compact ? 'ui-badge-sm' : ''} pill-internal">
-        <span class="status-dot" style="background:var(--placeholder)"></span>
         <span class="truncate">Своя команда</span>
       </span>`;
     }
@@ -2891,10 +2894,10 @@
                   <div class="hidden md:block overflow-x-auto">
                     <table class="w-full text-left border-collapse min-w-[980px] table-fixed">
                       <colgroup>
-                        <col style="width: 32%" />
+                        <col style="width: 31%" />
                         <col style="width: 15%" />
                         <col style="width: 12%" />
-                        <col style="width: 17%" />
+                        <col style="width: 18%" />
                         <col style="width: 13%" />
                         <col style="width: 11%" />
                       </colgroup>
