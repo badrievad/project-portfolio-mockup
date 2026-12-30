@@ -330,6 +330,9 @@
   .h-1 {
     height: var(--spacing);
   }
+  .h-1\.5 {
+    height: calc(var(--spacing) * 1.5);
+  }
   .h-2\.5 {
     height: calc(var(--spacing) * 2.5);
   }
@@ -357,6 +360,12 @@
   .min-h-screen {
     min-height: 100vh;
   }
+  .w-1 {
+    width: var(--spacing);
+  }
+  .w-1\.5 {
+    width: calc(var(--spacing) * 1.5);
+  }
   .w-2\.5 {
     width: calc(var(--spacing) * 2.5);
   }
@@ -372,8 +381,8 @@
   .w-8 {
     width: calc(var(--spacing) * 8);
   }
-  .w-16 {
-    width: calc(var(--spacing) * 16);
+  .w-14 {
+    width: calc(var(--spacing) * 14);
   }
   .w-\[244px\] {
     width: 244px;
@@ -392,6 +401,9 @@
   }
   .min-w-0 {
     min-width: 0px;
+  }
+  .min-w-\[96px\] {
+    min-width: 96px;
   }
   .min-w-\[840px\] {
     min-width: 840px;
@@ -417,6 +429,9 @@
   }
   .transform {
     transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
+  }
+  .cursor-default {
+    cursor: default;
   }
   .cursor-pointer {
     cursor: pointer;
@@ -597,6 +612,9 @@
   .border-\[var\(--border\)\] {
     border-color: var(--border);
   }
+  .border-\[var\(--border-strong\)\] {
+    border-color: var(--border-strong);
+  }
   .border-\[var\(--primary\)\] {
     border-color: var(--primary);
   }
@@ -611,6 +629,12 @@
   }
   .bg-\[var\(--content\)\] {
     background-color: var(--content);
+  }
+  .bg-\[var\(--content\)\]\/60 {
+    background-color: var(--content);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--content) 60%, transparent);
+    }
   }
   .bg-\[var\(--foreground\)\] {
     background-color: var(--foreground);
@@ -856,6 +880,9 @@
   }
   .opacity-45 {
     opacity: 45%;
+  }
+  .opacity-60 {
+    opacity: 60%;
   }
   .opacity-65 {
     opacity: 65%;
@@ -1901,8 +1928,8 @@
       return `${n} задач`;
     }
 
-    const STORAGE_KEY = "portfolio_mockup_data_v5";
-    const THEME_KEY = "portfolio_mockup_theme_v5";
+    const STORAGE_KEY = "portfolio_mockup_data_v6";
+    const THEME_KEY = "portfolio_mockup_theme_v6";
     const DEFAULT_BLOCKS = [
       {
         id: 'ai',
@@ -1956,9 +1983,10 @@
         lead: 'Алексей Орлов',
         leadRole: 'Разработчик',
         targetIso: '2027-01-25',
-        nextDemoDay: 'Чт',
+        nextDemoIso: '2027-01-08',
+        nextDemoDay: '8 янв',
         nextDemoTime: '14:00',
-        nextDemo: 'Чт, 14:00 · сверка смен',
+        nextDemo: '8 янв, 14:00 · сверка смен',
         nextDemoTopic: 'Автосверка смен и экспорт табеля',
         demoThisWeek: true,
         updatedDaysAgo: 0,
@@ -1993,9 +2021,10 @@
         lead: 'Мария Соколова',
         leadRole: 'ПМ',
         targetIso: '2027-02-20',
-        nextDemoDay: 'Пт',
+        nextDemoIso: '2027-01-09',
+        nextDemoDay: '9 янв',
         nextDemoTime: '12:00',
-        nextDemo: 'Пт, 12:00 · точность распознавания',
+        nextDemo: '9 янв, 12:00 · точность распознавания',
         nextDemoTopic: 'Замер точности на 50 документах',
         demoThisWeek: true,
         updatedDaysAgo: 1,
@@ -2030,9 +2059,10 @@
         lead: 'Алексей Орлов',
         leadRole: 'Разработчик',
         targetIso: '2027-01-30',
-        nextDemoDay: 'Пт',
+        nextDemoIso: '2027-01-09',
+        nextDemoDay: '9 янв',
         nextDemoTime: '16:00',
-        nextDemo: 'Пт, 16:00 · пилотный сценарий',
+        nextDemo: '9 янв, 16:00 · пилотный сценарий',
         nextDemoTopic: 'Пилотный сценарий',
         demoThisWeek: true,
         updatedDaysAgo: 2,
@@ -2169,9 +2199,10 @@
         lead: 'Мария Соколова',
         leadRole: 'ПМ',
         targetIso: '2027-02-15',
-        nextDemoDay: 'Чт',
+        nextDemoIso: '2027-01-08',
+        nextDemoDay: '8 янв',
         nextDemoTime: '15:30',
-        nextDemo: 'Чт, 15:30 · корзина и оплата',
+        nextDemo: '8 янв, 15:30 · корзина и оплата',
         nextDemoTopic: 'Корзина и оплата',
         demoThisWeek: true,
         updatedDaysAgo: 1,
@@ -2207,9 +2238,10 @@
         lead: 'Мария Соколова',
         leadRole: 'ПМ',
         targetIso: '2027-01-20',
-        nextDemoDay: 'Завтра',
+        nextDemoIso: '2027-01-06',
+        nextDemoDay: '6 янв',
         nextDemoTime: '11:00',
-        nextDemo: 'Завтра, 11:00 · финальное демо',
+        nextDemo: '6 янв, 11:00 · финальное демо',
         nextDemoTopic: 'Финальное демо перед приёмкой',
         demoThisWeek: true,
         updatedDaysAgo: 0,
@@ -2310,9 +2342,10 @@
         lead: 'Игорь Титов',
         leadRole: 'Разработчик',
         targetIso: '2027-02-28',
-        nextDemoDay: 'Ср',
+        nextDemoIso: '2027-01-14',
+        nextDemoDay: '14 янв',
         nextDemoTime: '15:00',
-        nextDemo: 'Ср, 15:00 · макет метрик',
+        nextDemo: '14 янв, 15:00 · макет метрик',
         nextDemoTopic: 'Макет ключевых метрик',
         demoThisWeek: true,
         updatedDaysAgo: 3,
@@ -2384,6 +2417,9 @@
       pulseFilter: 'all', // 'all' | 'external' | 'internal' | 'decision' | 'risk' | 'stale'
       search: '',
       collapsedBlocks: {},
+      digestCalYear: 2027,
+      digestCalMonth: 0,
+      digestSelectedIso: null,
       selectedId: null,
       updDraft: null,
       createDraft: null,
@@ -3128,13 +3164,208 @@
       `;
     }
 
+    function navDigestCal(delta) {
+      let m = state.digestCalMonth + delta;
+      let y = state.digestCalYear;
+      if (m < 0) { m = 11; y -= 1; }
+      if (m > 11) { m = 0; y += 1; }
+      state.digestCalYear = y;
+      state.digestCalMonth = m;
+      state.digestSelectedIso = null;
+      render();
+    }
+
+    function pickDigestDay(iso) {
+      state.digestSelectedIso = state.digestSelectedIso === iso ? null : iso;
+      render();
+    }
+
+    function renderDigestSchedulePanel(activeList) {
+      const year = state.digestCalYear;
+      const month = state.digestCalMonth;
+      const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}-`;
+
+      // Collect all demo & deadline events across active tasks
+      const eventsByIso = {};
+      const addEvent = (iso, evt) => {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
+        if (!eventsByIso[iso]) eventsByIso[iso] = [];
+        eventsByIso[iso].push(evt);
+      };
+
+      activeList.forEach(p => {
+        if (p.demoThisWeek && p.nextDemoIso) {
+          addEvent(p.nextDemoIso, {
+            type: 'demo',
+            iso: p.nextDemoIso,
+            timeLabel: p.nextDemoTime || 'Демо',
+            title: p.name,
+            subtitle: p.nextDemoTopic || p.nextDemo,
+            project: p
+          });
+        }
+        if (p.targetIso && /^\d{4}-\d{2}-\d{2}$/.test(p.targetIso)) {
+          addEvent(p.targetIso, {
+            type: 'deadline',
+            iso: p.targetIso,
+            timeLabel: 'Срок',
+            title: p.name,
+            subtitle: `Стадия: ${getStage(p.stage).label}`,
+            project: p
+          });
+        }
+      });
+
+      const first = new Date(year, month, 1);
+      const startDow = (first.getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const prevMonthDays = new Date(year, month, 0).getDate();
+      const todayIso = '2026-12-30';
+
+      const cells = [];
+      for (let i = startDow - 1; i >= 0; i--) {
+        const d = prevMonthDays - i;
+        const pm = month === 0 ? 11 : month - 1;
+        const py = month === 0 ? year - 1 : year;
+        cells.push({ d, iso: toIso(py, pm, d), muted: true });
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        cells.push({ d, iso: toIso(year, month, d), muted: false });
+      }
+      while (cells.length % 7 !== 0) {
+        const d = cells.length - (startDow + daysInMonth) + 1;
+        const nm = month === 11 ? 0 : month + 1;
+        const ny = month === 11 ? year + 1 : year;
+        cells.push({ d, iso: toIso(ny, nm, d), muted: true });
+      }
+
+      const visibleEvents = state.digestSelectedIso
+        ? (eventsByIso[state.digestSelectedIso] || [])
+        : Object.keys(eventsByIso)
+            .filter(iso => iso.startsWith(monthPrefix))
+            .sort()
+            .flatMap(iso => eventsByIso[iso]);
+
+      const monthCount = Object.keys(eventsByIso)
+        .filter(iso => iso.startsWith(monthPrefix))
+        .reduce((sum, iso) => sum + eventsByIso[iso].length, 0);
+
+      return `
+        <section class="surface-card rounded-2xl overflow-hidden">
+          <div class="px-5 py-3.5 bg-[var(--content)] border-b border-[var(--border)] flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary-text)] inline-flex items-center justify-center">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </span>
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--foreground)]">Ближайшие демо и сроки</h2>
+            </div>
+            <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${monthCount}</span>
+          </div>
+
+          <!-- Compact Interactive Month Calendar -->
+          <div class="px-4 py-3.5 border-b border-[var(--border)] space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="navDigestCal(-1)" class="w-6 h-6 rounded-md hover:bg-[var(--content)] inline-flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer" aria-label="Предыдущий месяц">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <span class="text-xs font-semibold text-[var(--foreground)] min-w-[96px] text-center">${MONTHS_FULL[month]} ${year}</span>
+                <button type="button" onclick="navDigestCal(1)" class="w-6 h-6 rounded-md hover:bg-[var(--content)] inline-flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer" aria-label="Следующий месяц">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+              <div class="flex items-center gap-2.5 text-[11px] text-[var(--muted-foreground)]">
+                <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[var(--foreground)]"></span>Демо</span>
+                <span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--error)"></span>Срок</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-7 text-center text-[11px] text-[var(--muted-foreground)] font-medium">
+              ${WEEKDAYS.map(w => `<span class="py-0.5">${w}</span>`).join('')}
+            </div>
+
+            <div class="grid grid-cols-7 gap-0.5">
+              ${cells.map(c => {
+                const evts = eventsByIso[c.iso] || [];
+                const hasDemo = evts.some(e => e.type === 'demo');
+                const hasDeadline = evts.some(e => e.type === 'deadline');
+                const isSelected = state.digestSelectedIso === c.iso;
+                const isToday = c.iso === todayIso;
+                const tip = evts.length
+                  ? evts.map(e => `${e.type === 'demo' ? 'Демо' : 'Срок'}: ${e.title}`).join(' · ')
+                  : '';
+                return `
+                  <button
+                    type="button"
+                    ${evts.length ? `onclick="pickDigestDay('${c.iso}')" data-tooltip="${tip.replace(/"/g, '&quot;')}"` : 'disabled'}
+                    class="h-8 rounded-lg flex flex-col items-center justify-center gap-0.5 text-xs transition ${
+                      isSelected
+                        ? 'bg-[var(--foreground)] text-[var(--background)] font-semibold cursor-pointer'
+                        : evts.length
+                          ? 'hover:bg-[var(--content)] text-[var(--foreground)] font-medium cursor-pointer'
+                          : c.muted
+                            ? 'text-[var(--placeholder)] opacity-60 cursor-default'
+                            : 'text-[var(--muted-foreground)] cursor-default'
+                    } ${isToday && !isSelected ? 'border border-[var(--border-strong)]' : ''}"
+                  >
+                    <span class="leading-none tabular-nums">${c.d}</span>
+                    <span class="h-1.5 flex items-center gap-0.5">
+                      ${hasDemo ? `<span class="w-1 h-1 rounded-full" style="background:${isSelected ? 'var(--background)' : 'var(--foreground)'}"></span>` : ''}
+                      ${hasDeadline ? `<span class="w-1 h-1 rounded-full" style="background:${isSelected ? 'var(--background)' : 'var(--error)'}"></span>` : ''}
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Selected Date Filter Bar (when a day is clicked) -->
+          ${state.digestSelectedIso ? `
+            <div class="px-5 py-2 bg-[var(--content)]/60 border-b border-[var(--border)] flex items-center justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">На <strong class="font-medium text-[var(--foreground)]">${formatShortDate(state.digestSelectedIso)}</strong></span>
+              <button type="button" onclick="pickDigestDay('${state.digestSelectedIso}')" class="text-[var(--link)] hover:underline cursor-pointer">Весь месяц</button>
+            </div>
+          ` : ''}
+
+          <!-- Chronological Agenda List for Month / Selected Day -->
+          <div class="divide-y divide-[var(--border)]">
+            ${visibleEvents.length ? visibleEvents.map(ev => {
+              const p = ev.project;
+              const blk = getBlock(p.blockId);
+              const isDeadline = ev.type === 'deadline';
+              return `
+                <div onclick="openDrawer('${p.id}')" class="px-5 py-3 cursor-pointer row-hover transition flex items-start gap-3">
+                  <div class="w-14 shrink-0 text-center rounded-lg py-1.5 px-1 bg-[var(--content)]">
+                    <div class="text-[11px] font-semibold tabular-nums ${isDeadline ? '' : 'text-[var(--foreground)]'}" style="${isDeadline ? 'color:var(--error)' : ''}">${formatShortDate(ev.iso)}</div>
+                    <div class="text-[10px] text-[var(--muted-foreground)] tabular-nums mt-0.5">${ev.timeLabel}</div>
+                  </div>
+                  <div class="min-w-0 space-y-0.5">
+                    <div class="flex items-center gap-1.5 text-[11px] text-[var(--muted-foreground)]">
+                      <span>${blk.name}</span>
+                      <span>·</span>
+                      <span class="${isDeadline ? 'font-medium' : ''}" style="${isDeadline ? 'color:var(--error)' : ''}">${isDeadline ? 'Плановый срок' : 'Демо'}</span>
+                    </div>
+                    <div class="text-[13px] font-medium text-[var(--foreground)] leading-snug">${p.name}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] truncate">${ev.subtitle} · ${p.lead}</div>
+                  </div>
+                </div>
+              `;
+            }).join('') : `
+              <div class="px-5 py-6 text-xs text-[var(--muted-foreground)] text-center">
+                В этом месяце запланированных демо и сроков нет
+              </div>
+            `}
+          </div>
+        </section>
+      `;
+    }
+
     /* ========================
        VIEW 3: EDITORIAL WEEKLY DIGEST
        ======================== */
     function renderDigest() {
       const activeList = projects.filter(p => p.lifecycle === 'active');
       const needDecision = activeList.filter(p => p.decisionNeeded);
-      const demos = activeList.filter(p => p.demoThisWeek);
       const stale = activeList.filter(p => p.updatedDaysAgo >= 7);
       const freshUpdates = activeList
         .filter(p => p.updatedDaysAgo < 7 && p.updates.length)
@@ -3147,8 +3378,8 @@
             <section class="surface-card rounded-2xl overflow-hidden">
               <div class="px-5 py-3.5 bg-[var(--content)] border-b border-[var(--border)] flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
-                  <span class="w-6 h-6 rounded-lg inline-flex items-center justify-center" style="background:color-mix(in srgb, var(--error) 12%, transparent); color:var(--error)">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                  <span class="w-6 h-6 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary-text)] inline-flex items-center justify-center">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
                   </span>
                   <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--foreground)]">Ждут решения руководства</h2>
                 </div>
@@ -3163,7 +3394,7 @@
                   ${needDecision.map(p => {
                     const blk = getBlock(p.blockId);
                     return `
-                      <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[var(--content)]/40 transition" style="border-left: 3px solid var(--error)">
+                      <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[var(--content)]/40 transition" style="box-shadow: inset 3px 0 0 var(--error)">
                         <div class="space-y-1 min-w-0">
                           <div class="text-sm font-medium text-[var(--foreground)] leading-snug">${p.decisionNeeded}</div>
                           <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--muted-foreground)]">
@@ -3187,8 +3418,8 @@
             <section class="surface-card rounded-2xl overflow-hidden">
               <div class="px-5 py-3.5 bg-[var(--content)] border-b border-[var(--border)] flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
-                  <span class="w-6 h-6 rounded-lg inline-flex items-center justify-center" style="background:color-mix(in srgb, var(--primary) 12%, transparent); color:var(--primary)">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                  <span class="w-6 h-6 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary-text)] inline-flex items-center justify-center">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
                   </span>
                   <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--foreground)]">Обновления за 7 дней</h2>
                 </div>
@@ -3229,43 +3460,13 @@
           </div>
 
           <div class="lg:col-span-4 space-y-5">
-            <section class="surface-card rounded-2xl overflow-hidden">
-              <div class="px-5 py-3.5 bg-[var(--content)] border-b border-[var(--border)] flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-6 h-6 rounded-lg inline-flex items-center justify-center" style="background:color-mix(in srgb, var(--primary) 12%, transparent); color:var(--primary)">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                  </span>
-                  <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--foreground)]">Ближайшие демо</h2>
-                </div>
-                <span class="text-xs text-[var(--muted-foreground)]">${demos.length}</span>
-              </div>
-
-              <div class="divide-y divide-[var(--border)]">
-                ${demos.map(p => {
-                  const blk = getBlock(p.blockId);
-                  return `
-                    <div onclick="openDrawer('${p.id}')" class="px-5 py-3.5 cursor-pointer row-hover transition flex items-start gap-3">
-                      <div class="w-16 shrink-0 text-center rounded-lg py-1.5 px-1 bg-[var(--content)] border border-[var(--border)]">
-                        <div class="text-[11px] font-semibold" style="color:var(--primary)">${p.nextDemoDay || 'Скоро'}</div>
-                        <div class="text-[11px] text-[var(--muted-foreground)] tabular-nums">${p.nextDemoTime || '—'}</div>
-                      </div>
-                      <div class="min-w-0 space-y-0.5">
-                        <div class="text-[11px] font-medium text-[var(--muted-foreground)]">${blk.name}</div>
-                        <div class="text-[13px] font-medium text-[var(--foreground)] leading-snug">${p.name}</div>
-                        <div class="text-xs text-[var(--secondary-text)]">${p.nextDemoTopic || p.nextDemo}</div>
-                        <div class="text-xs text-[var(--muted-foreground)]">${p.lead} · ${p.execution === 'external' ? p.vendor : 'Своя команда'}</div>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </section>
+            ${renderDigestSchedulePanel(activeList)}
 
             <section class="surface-card rounded-2xl overflow-hidden">
               <div class="px-5 py-3.5 bg-[var(--content)] border-b border-[var(--border)] flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
-                  <span class="w-6 h-6 rounded-lg inline-flex items-center justify-center" style="background:color-mix(in srgb, var(--warning) 14%, transparent); color:var(--warning)">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span class="w-6 h-6 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--secondary-text)] inline-flex items-center justify-center">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                   </span>
                   <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--foreground)]">Молчат &gt; 7 дней</h2>
                 </div>
