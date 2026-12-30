@@ -327,8 +327,8 @@
   .table {
     display: table;
   }
-  .h-1\.5 {
-    height: calc(var(--spacing) * 1.5);
+  .h-1 {
+    height: var(--spacing);
   }
   .h-2\.5 {
     height: calc(var(--spacing) * 2.5);
@@ -344,9 +344,6 @@
   }
   .h-8 {
     height: calc(var(--spacing) * 8);
-  }
-  .h-\[3px\] {
-    height: 3px;
   }
   .h-full {
     height: 100%;
@@ -486,9 +483,6 @@
   }
   .gap-5 {
     gap: calc(var(--spacing) * 5);
-  }
-  .gap-\[1\.5px\] {
-    gap: 1.5px;
   }
   .gap-\[2px\] {
     gap: 2px;
@@ -699,9 +693,6 @@
   .py-8 {
     padding-block: calc(var(--spacing) * 8);
   }
-  .pt-0\.5 {
-    padding-top: calc(var(--spacing) * 0.5);
-  }
   .pt-1 {
     padding-top: var(--spacing);
   }
@@ -848,8 +839,8 @@
   .accent-\[var\(--primary\)\] {
     accent-color: var(--primary);
   }
-  .opacity-50 {
-    opacity: 50%;
+  .opacity-45 {
+    opacity: 45%;
   }
   .opacity-65 {
     opacity: 65%;
@@ -1232,8 +1223,8 @@
       --primary: #2563eb;
       --primary-foreground: #ffffff;
       --link: #2563eb;
-      --success: #15803d;
-      --warning: #b45309;
+      --success: #16a34a;
+      --warning: #d97706;
       --error: #dc2626;
       --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.02);
       --card-shadow-hover: 0 8px 20px -8px rgba(15, 23, 42, 0.12), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
@@ -1808,10 +1799,10 @@
   <script>
     const STAGES = [
       { id: 'discovery', label: 'Обсуждение', dot: '#94a3b8' },
-      { id: 'design', label: 'Проектирование', dot: '#8b5cf6' },
-      { id: 'development', label: 'В разработке', dot: '#3b82f6' },
-      { id: 'testing', label: 'Тестирование', dot: '#f59e0b' },
-      { id: 'live', label: 'Запущен', dot: '#10b981' }
+      { id: 'design', label: 'Проектирование', dot: '#64748b' },
+      { id: 'development', label: 'В разработке', dot: '#475569' },
+      { id: 'testing', label: 'Тестирование', dot: '#334155' },
+      { id: 'live', label: 'Запущен', dot: '#0f172a' }
     ];
 
     const LIFECYCLES = [
@@ -2603,8 +2594,7 @@
 
     function renderBlockTag(blockId, compact = false) {
       const b = getBlock(blockId);
-      return `<span class="ui-badge ${compact ? 'ui-badge-sm' : ''}" style="background:color-mix(in srgb, ${b.color} 11%, transparent); color:${b.color}">
-        <span class="status-dot" style="background:${b.color}"></span>
+      return `<span class="ui-badge ${compact ? 'ui-badge-sm' : ''} pill-neutral">
         <span class="truncate">${b.name}</span>
       </span>`;
     }
@@ -2612,7 +2602,7 @@
     function renderStageBadge(stageId, compact = false) {
       const s = getStage(stageId);
       return `<span class="ui-badge ${compact ? 'ui-badge-sm' : ''} pill-neutral">
-        <span class="status-dot" style="background:${s.dot}"></span>
+        <span class="status-dot" style="background:var(--muted-foreground)"></span>
         <span class="truncate">${s.label}</span>
       </span>`;
     }
@@ -2626,7 +2616,7 @@
         </span>`;
       }
       return `<span class="ui-badge ${compact ? 'ui-badge-sm' : ''} pill-internal">
-        <span class="status-dot" style="background:var(--muted-foreground)"></span>
+        <span class="status-dot" style="background:var(--placeholder)"></span>
         <span class="truncate">Своя команда</span>
       </span>`;
     }
@@ -2676,15 +2666,12 @@
             type="button"
             onclick="toggleBlockFocus('${b.id}')"
             class="block-card ${isDimmed ? 'is-dimmed' : ''} text-left flex flex-col justify-between h-full p-3.5 sm:p-4 min-w-0"
-            style="${isSelected ? `border-color:${b.color}; box-shadow: 0 0 0 1px ${b.color}, var(--card-shadow-hover);` : ''}"
+            style="${isSelected ? 'border-color:var(--foreground); box-shadow: 0 0 0 1px var(--foreground), var(--card-shadow-hover);' : ''}"
           >
-            <!-- Top Accent Bar -->
-            <div class="absolute top-0 left-0 right-0 h-[3px]" style="background:${b.color}; opacity:${isSelected ? '1' : '0.72'}"></div>
-
-            <!-- Top Row: Icon + Name + Count -->
-            <div class="flex items-start justify-between gap-2 pt-0.5">
+            <!-- Top Row: Monochrome Icon + Name + Count -->
+            <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
-                <span class="icon-well" style="background:color-mix(in srgb, ${b.color} 12%, transparent); color:${b.color}">
+                <span class="icon-well" style="background:var(--content); color:var(--secondary-text)">
                   ${iconSvg}
                 </span>
                 <div class="min-w-0">
@@ -2695,14 +2682,14 @@
               <span class="text-xl sm:text-2xl font-semibold tracking-tight tabular-nums leading-none shrink-0 text-[var(--foreground)]">${total}</span>
             </div>
 
-            <!-- Middle Row: Health Spectrum Bar (Always same height across all 4 cards) -->
+            <!-- Middle Row: Calm Health Bar (neutral for healthy, subtle color only for risk/issue) -->
             <div class="mt-3.5">
-              <div class="h-1.5 w-full rounded-full bg-[var(--content)] overflow-hidden flex gap-[1.5px]">
+              <div class="h-1 w-full rounded-full bg-[var(--content)] overflow-hidden flex gap-[2px]">
                 ${total ? `
-                  ${okPct ? `<div style="width:${okPct}%; background:var(--success)" class="h-full rounded-full"></div>` : ''}
-                  ${riskPct ? `<div style="width:${riskPct}%; background:var(--warning)" class="h-full rounded-full"></div>` : ''}
-                  ${offPct ? `<div style="width:${offPct}%; background:var(--error)" class="h-full rounded-full"></div>` : ''}
-                ` : `<div class="w-full h-full bg-[var(--border)] opacity-50"></div>`}
+                  ${okPct ? `<div style="width:${okPct}%; background:var(--border-strong)" class="h-full rounded-full"></div>` : ''}
+                  ${riskPct ? `<div style="width:${riskPct}%; background:var(--warning); opacity:0.8" class="h-full rounded-full"></div>` : ''}
+                  ${offPct ? `<div style="width:${offPct}%; background:var(--error); opacity:0.82" class="h-full rounded-full"></div>` : ''}
+                ` : `<div class="w-full h-full bg-[var(--border)] opacity-45"></div>`}
               </div>
             </div>
 
@@ -2714,7 +2701,7 @@
               ${dec > 0
                 ? `<span class="inline-flex items-center gap-1 font-medium whitespace-nowrap shrink-0" style="color:var(--error)"><span class="status-dot" style="background:var(--error)"></span>${dec} реш.</span>`
                 : (total > 0
-                    ? `<span class="whitespace-nowrap shrink-0 font-medium" style="color:var(--success)">В ритме</span>`
+                    ? `<span class="whitespace-nowrap shrink-0 text-[var(--muted-foreground)]">В норме</span>`
                     : `<span class="text-[var(--placeholder)] shrink-0">—</span>`)
               }
             </div>
@@ -2747,11 +2734,11 @@
 
       const chips = [
         { id: 'all', label: 'Все', count: total, dot: null, activeCls: 'is-active' },
-        { id: 'external', label: 'Подрядчики', count: external, dot: 'var(--primary)', activeCls: 'is-active' },
+        { id: 'external', label: 'Подрядчики', count: external, dot: null, activeCls: 'is-active' },
         { id: 'internal', label: 'Своя команда', count: internal, dot: null, activeCls: 'is-active' },
         { id: 'decision', label: 'Ждут решения', count: decision, dot: 'var(--error)', activeCls: 'is-active-error' },
         { id: 'risk', label: 'С рисками', count: risk, dot: 'var(--warning)', activeCls: 'is-active-warning' },
-        { id: 'stale', label: 'Нет апдейта > 7 дн.', count: stale, dot: 'var(--error)', activeCls: 'is-active-error' }
+        { id: 'stale', label: 'Нет апдейта > 7 дн.', count: stale, dot: null, activeCls: 'is-active' }
       ];
 
       bar.innerHTML = chips.map(c => {
@@ -2838,7 +2825,9 @@
                 <div onclick="toggleBlockCollapse('${block.id}')" class="px-3.5 sm:px-5 py-2.5 sm:py-3 bg-[var(--content)] ${isCollapsed ? '' : 'border-b border-[var(--border)]'} flex items-center justify-between gap-2 sm:gap-3 cursor-pointer select-none hover:bg-[color-mix(in_srgb,var(--foreground)_3%,var(--content))] transition">
                   <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
                     <svg class="block-chevron ${isCollapsed ? 'is-collapsed' : ''}" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${block.color}; box-shadow: 0 0 0 3px color-mix(in srgb, ${block.color} 18%, transparent)"></span>
+                    <span class="w-6 h-6 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--secondary-text)] inline-flex items-center justify-center shrink-0">
+                      ${BLOCK_ICONS[block.icon] || BLOCK_ICONS.default}
+                    </span>
                     <div class="min-w-0">
                       <div class="flex items-center gap-2 min-w-0">
                         <h2 class="text-[13px] sm:text-sm font-semibold text-[var(--foreground)] leading-snug truncate">${block.name}</h2>
@@ -2998,8 +2987,7 @@
                           <div class="flex items-center justify-between gap-1.5 min-w-0">
                             <div class="flex items-center gap-1.5 min-w-0">
                               ${renderPriorityIcon(p.priority)}
-                              <span class="status-dot shrink-0" style="background:${blk.color}"></span>
-                              <span class="text-xs font-medium truncate" style="color:${blk.color}">${blk.name}</span>
+                              <span class="text-xs font-medium text-[var(--muted-foreground)] truncate">${blk.name}</span>
                             </div>
                             <span class="status-dot shrink-0" data-tooltip="${HEALTH[p.health].label}" style="background: ${HEALTH[p.health].dot}"></span>
                           </div>
@@ -3067,7 +3055,7 @@
                         <div class="space-y-1 min-w-0">
                           <div class="text-sm font-medium text-[var(--foreground)] leading-snug">${p.decisionNeeded}</div>
                           <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--muted-foreground)]">
-                            <span class="inline-flex items-center gap-1 font-medium" style="color:${blk.color}"><span class="status-dot" style="background:${blk.color}"></span>${blk.name}</span>
+                            <span class="font-medium text-[var(--secondary-text)]">${blk.name}</span>
                             <span>·</span>
                             <span class="text-[var(--secondary-text)]">${p.name}</span>
                             <span>·</span>
@@ -3105,7 +3093,7 @@
                       <div class="flex items-baseline justify-between gap-3">
                         <div class="flex items-center gap-2 min-w-0">
                           <span class="status-dot" style="background:${h.dot}" data-tooltip="${h.label}"></span>
-                          <span class="text-xs font-medium shrink-0" style="color:${blk.color}">${blk.name}</span>
+                          <span class="text-xs font-medium shrink-0 text-[var(--muted-foreground)]">${blk.name}</span>
                           <span class="text-xs text-[var(--muted-foreground)]">·</span>
                           <span class="text-sm font-medium text-[var(--foreground)] truncate">${p.name}</span>
                         </div>
@@ -3150,7 +3138,7 @@
                         <div class="text-[11px] text-[var(--muted-foreground)] tabular-nums">${p.nextDemoTime || '—'}</div>
                       </div>
                       <div class="min-w-0 space-y-0.5">
-                        <div class="text-[11px] font-medium" style="color:${blk.color}">${blk.name}</div>
+                        <div class="text-[11px] font-medium text-[var(--muted-foreground)]">${blk.name}</div>
                         <div class="text-[13px] font-medium text-[var(--foreground)] leading-snug">${p.name}</div>
                         <div class="text-xs text-[var(--secondary-text)]">${p.nextDemoTopic || p.nextDemo}</div>
                         <div class="text-xs text-[var(--muted-foreground)]">${p.lead} · ${p.execution === 'external' ? p.vendor : 'Своя команда'}</div>
@@ -3179,7 +3167,7 @@
                     <div class="space-y-2.5">
                       <div class="flex items-start justify-between gap-2">
                         <div>
-                          <div class="text-[11px] font-medium" style="color:${blk.color}">${blk.name}</div>
+                          <div class="text-[11px] font-medium text-[var(--muted-foreground)]">${blk.name}</div>
                           <div class="text-[13px] font-medium text-[var(--foreground)]">${p.name}</div>
                           <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Ведёт: ${p.lead}</div>
                         </div>
