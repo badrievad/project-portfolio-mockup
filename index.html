@@ -396,8 +396,8 @@
   .min-w-\[840px\] {
     min-width: 840px;
   }
-  .min-w-\[880px\] {
-    min-width: 880px;
+  .min-w-\[980px\] {
+    min-width: 980px;
   }
   .flex-1 {
     flex: 1;
@@ -854,9 +854,6 @@
   .opacity-65 {
     opacity: 65%;
   }
-  .opacity-75 {
-    opacity: 75%;
-  }
   .shadow-2xl {
     --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -1308,37 +1305,57 @@
     }
 
     .status-dot {
-      width: 7px;
-      height: 7px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 9999px;
       display: inline-block;
       flex-shrink: 0;
     }
 
+    /* Unified Badge System (Stage, Health, Execution, Block, Alerts) */
+    .ui-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 1;
+      font-weight: 500;
+      white-space: nowrap;
+      max-width: 100%;
+      flex-shrink: 0;
+    }
+    .ui-badge-sm {
+      height: 22px;
+      padding: 0 7px;
+      font-size: 11px;
+    }
+
+    .pill-neutral {
+      background: var(--content);
+      color: var(--secondary-text);
+    }
     .pill-success {
       background: color-mix(in srgb, var(--success) 11%, transparent);
       color: var(--success);
-      border: 1px solid color-mix(in srgb, var(--success) 22%, transparent);
     }
     .pill-warning {
       background: color-mix(in srgb, var(--warning) 12%, transparent);
       color: var(--warning);
-      border: 1px solid color-mix(in srgb, var(--warning) 24%, transparent);
     }
     .pill-error {
       background: color-mix(in srgb, var(--error) 11%, transparent);
       color: var(--error);
-      border: 1px solid color-mix(in srgb, var(--error) 22%, transparent);
     }
     .pill-external {
       background: color-mix(in srgb, var(--primary) 10%, transparent);
       color: var(--primary);
-      border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
     }
     .pill-internal {
-      background: color-mix(in srgb, var(--foreground) 4.5%, transparent);
-      color: var(--muted-foreground);
-      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--secondary-text);
     }
 
     .decision-inline {
@@ -2584,28 +2601,40 @@
       `;
     }
 
-    function renderBlockTag(blockId) {
+    function renderBlockTag(blockId, compact = false) {
       const b = getBlock(blockId);
-      return `<span class="inline-flex items-center gap-1.5 whitespace-nowrap text-xs px-2 py-0.5 rounded-md font-medium" style="background:color-mix(in srgb, ${b.color} 11%, transparent); color:${b.color}; border:1px solid color-mix(in srgb, ${b.color} 22%, transparent)">
+      return `<span class="ui-badge ${compact ? 'ui-badge-sm' : ''}" style="background:color-mix(in srgb, ${b.color} 11%, transparent); color:${b.color}">
         <span class="status-dot" style="background:${b.color}"></span>
         <span class="truncate">${b.name}</span>
       </span>`;
     }
 
-    function renderExecBadge(p, compact = false) {
-      if (p.execution === 'external') {
-        const text = compact ? `Подряд · ${p.vendor}` : `Подрядчик · ${p.vendor}`;
-        return `<span class="inline-flex items-center gap-1 max-w-full whitespace-nowrap ${compact ? 'text-[11px] px-2' : 'text-xs px-2'} py-0.5 rounded-md font-medium pill-external overflow-hidden" data-tooltip="Подрядчик: ${p.vendor}">
-          <span class="truncate">${text}</span>
-        </span>`;
-      }
-      return `<span class="inline-flex items-center max-w-full whitespace-nowrap ${compact ? 'text-[11px] px-2' : 'text-xs px-2'} py-0.5 rounded-md font-medium pill-internal"><span class="truncate">Своя команда</span></span>`;
+    function renderStageBadge(stageId, compact = false) {
+      const s = getStage(stageId);
+      return `<span class="ui-badge ${compact ? 'ui-badge-sm' : ''} pill-neutral">
+        <span class="status-dot" style="background:${s.dot}"></span>
+        <span class="truncate">${s.label}</span>
+      </span>`;
     }
 
-    function renderHealthBadge(healthKey) {
+    function renderExecBadge(p, compact = false) {
+      if (p.execution === 'external') {
+        const text = `Подряд · ${p.vendor}`;
+        return `<span class="ui-badge ${compact ? 'ui-badge-sm' : ''} pill-external overflow-hidden" data-tooltip="Подрядчик: ${p.vendor}">
+          <span class="status-dot" style="background:var(--primary)"></span>
+          <span class="truncate min-w-0">${text}</span>
+        </span>`;
+      }
+      return `<span class="ui-badge ${compact ? 'ui-badge-sm' : ''} pill-internal">
+        <span class="status-dot" style="background:var(--muted-foreground)"></span>
+        <span class="truncate">Своя команда</span>
+      </span>`;
+    }
+
+    function renderHealthBadge(healthKey, compact = false) {
       const h = HEALTH[healthKey];
-      return `<span class="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 text-[11px] sm:text-xs leading-tight px-2 sm:px-2.5 py-0.5 rounded-full font-medium ${h.pill}">
-        <span class="status-dot" style="background: ${h.dot}"></span>
+      return `<span class="ui-badge ${compact ? 'ui-badge-sm' : ''} ${h.pill}">
+        <span class="status-dot" style="background:${h.dot}"></span>
         <span>${h.label}</span>
       </span>`;
     }
@@ -2822,12 +2851,12 @@
 
                   <div class="flex items-center gap-1.5 sm:gap-2 shrink-0" onclick="event.stopPropagation()">
                     ${decCount > 0 ? `
-                      <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] sm:text-xs leading-tight px-2 sm:px-2.5 py-0.5 rounded-full font-medium pill-error">
+                      <span class="ui-badge pill-error">
                         <span class="status-dot" style="background:var(--error)"></span>
                         <span>${decCount} <span class="hidden sm:inline">ждёт решения</span><span class="sm:hidden">реш.</span></span>
                       </span>
                     ` : (riskCount > 0 ? `
-                      <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] sm:text-xs leading-tight px-2 sm:px-2.5 py-0.5 rounded-full font-medium pill-warning">
+                      <span class="ui-badge pill-warning">
                         <span class="status-dot" style="background:var(--warning)"></span>
                         <span>${riskCount} риск</span>
                       </span>
@@ -2850,13 +2879,10 @@
                             <span class="mt-0.5 shrink-0">${renderPriorityIcon(p.priority)}</span>
                             <span class="text-[13px] font-medium text-[var(--foreground)] leading-snug">${p.name}</span>
                           </div>
-                          ${renderHealthBadge(p.health)}
+                          ${renderHealthBadge(p.health, true)}
                         </div>
                         <div class="flex flex-wrap items-center gap-1.5 pl-4">
-                          <span class="text-[11px] whitespace-nowrap px-2 py-0.5 rounded-md bg-[var(--content)] text-[var(--secondary-text)] inline-flex items-center gap-1.5">
-                            <span class="status-dot" style="background:${getStage(p.stage).dot}"></span>
-                            ${getStage(p.stage).label}
-                          </span>
+                          ${renderStageBadge(p.stage, true)}
                           ${renderExecBadge(p, true)}
                         </div>
                         ${p.decisionNeeded ? `
@@ -2874,14 +2900,14 @@
 
                   <!-- Desktop Aligned Table (>= 768px) -->
                   <div class="hidden md:block overflow-x-auto">
-                    <table class="w-full text-left border-collapse min-w-[880px] table-fixed">
+                    <table class="w-full text-left border-collapse min-w-[980px] table-fixed">
                       <colgroup>
-                        <col style="width: 34%" />
+                        <col style="width: 32%" />
+                        <col style="width: 15%" />
+                        <col style="width: 12%" />
+                        <col style="width: 17%" />
                         <col style="width: 13%" />
                         <col style="width: 11%" />
-                        <col style="width: 16%" />
-                        <col style="width: 11%" />
-                        <col style="width: 15%" />
                       </colgroup>
                       <thead>
                         <tr class="border-b border-[var(--border)] text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">
@@ -2896,7 +2922,7 @@
                       <tbody class="divide-y divide-[var(--border)] text-sm">
                         ${items.map(p => `
                           <tr onclick="openDrawer('${p.id}')" class="cursor-pointer row-hover transition">
-                            <td class="py-3.5 px-5 align-top">
+                            <td class="py-3.5 px-5 align-top overflow-hidden">
                               <div class="flex items-center gap-2 min-w-0">
                                 ${renderPriorityIcon(p.priority)}
                                 <span class="font-medium text-[var(--foreground)] leading-snug truncate">${p.name}</span>
@@ -2909,23 +2935,20 @@
                                 </div>
                               ` : ''}
                             </td>
-                            <td class="py-3.5 px-3 whitespace-nowrap align-top">
-                              <span class="text-xs px-2.5 py-1 rounded-md bg-[var(--content)] text-[var(--secondary-text)] inline-flex items-center gap-1.5 mt-0.5">
-                                <span class="status-dot" style="background:${getStage(p.stage).dot}"></span>
-                                ${getStage(p.stage).label}
-                              </span>
+                            <td class="py-3.5 px-3 align-top overflow-hidden">
+                              <div class="mt-0.5">${renderStageBadge(p.stage)}</div>
                             </td>
-                            <td class="py-3.5 px-3 whitespace-nowrap align-top">
+                            <td class="py-3.5 px-3 align-top overflow-hidden">
                               <div class="mt-0.5">${renderHealthBadge(p.health)}</div>
                             </td>
-                            <td class="py-3.5 px-3 align-top">
-                              <div class="mt-0.5 max-w-full overflow-hidden">${renderExecBadge(p)}</div>
+                            <td class="py-3.5 px-3 align-top overflow-hidden">
+                              <div class="mt-0.5">${renderExecBadge(p)}</div>
                             </td>
-                            <td class="py-3.5 px-3 whitespace-nowrap align-top">
+                            <td class="py-3.5 px-3 align-top overflow-hidden">
                               <div class="text-xs font-medium text-[var(--foreground)] mt-0.5 truncate">${p.lead}</div>
-                              <div class="text-xs text-[var(--muted-foreground)]">${p.leadRole}</div>
+                              <div class="text-xs text-[var(--muted-foreground)] truncate">${p.leadRole}</div>
                             </td>
-                            <td class="py-3.5 px-5 whitespace-nowrap text-right align-top">
+                            <td class="py-3.5 px-5 whitespace-nowrap text-right align-top overflow-hidden">
                               <div class="text-xs font-medium text-[var(--foreground)] mt-0.5">до ${formatShortDate(p.targetIso)}</div>
                               <div class="text-xs mt-0.5 ${p.lifecycle === 'active' && p.updatedDaysAgo >= 7 ? 'font-medium' : 'text-[var(--muted-foreground)]'}" style="${p.lifecycle === 'active' && p.updatedDaysAgo >= 7 ? 'color: var(--error)' : ''}">
                                 ${p.updatedLabel}
@@ -2982,15 +3005,7 @@
                           </div>
                           <div class="text-[13px] font-medium leading-snug break-words">${p.name}</div>
                           <div class="min-w-0">
-                            ${p.execution === 'external'
-                              ? `<div class="inline-flex items-center gap-1 max-w-full text-xs px-2 py-0.5 rounded-md font-medium pill-external overflow-hidden" data-tooltip="Подрядчик: ${p.vendor}">
-                                   <span class="shrink-0 opacity-75">Подряд ·</span>
-                                   <span class="truncate min-w-0">${p.vendor}</span>
-                                 </div>`
-                              : `<div class="inline-flex items-center max-w-full text-xs px-2 py-0.5 rounded-md font-medium pill-internal overflow-hidden">
-                                   <span class="truncate min-w-0">Своя команда</span>
-                                 </div>`
-                            }
+                            ${renderExecBadge(p, true)}
                           </div>
                           ${p.decisionNeeded ? `
                             <div class="px-2 py-1.5 rounded-md text-xs leading-snug decision-inline overflow-hidden" data-tooltip="${p.decisionNeeded}">
@@ -3037,8 +3052,9 @@
                   </span>
                   <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--foreground)]">Ждут решения руководства</h2>
                 </div>
-                <span class="text-xs px-2.5 py-0.5 rounded-full font-medium whitespace-nowrap ${needDecision.length ? 'pill-error' : 'pill-success'}">
-                  ${needDecision.length ? `${needDecision.length} вопроса` : 'Всё решено'}
+                <span class="ui-badge ${needDecision.length ? 'pill-error' : 'pill-success'}">
+                  <span class="status-dot" style="background:${needDecision.length ? 'var(--error)' : 'var(--success)'}"></span>
+                  <span>${needDecision.length ? `${needDecision.length} вопроса` : 'Всё решено'}</span>
                 </span>
               </div>
 
@@ -3614,10 +3630,7 @@
             <div class="space-y-1.5 min-w-0">
               <div class="flex flex-wrap items-center gap-2">
                 ${renderBlockTag(p.blockId)}
-                <span class="text-xs px-2.5 py-0.5 rounded-md bg-[var(--content)] text-[var(--secondary-text)] inline-flex items-center gap-1.5">
-                  <span class="status-dot" style="background:${getStage(p.stage).dot}"></span>
-                  ${getStage(p.stage).label}
-                </span>
+                ${renderStageBadge(p.stage)}
                 ${renderHealthBadge(p.health)}
               </div>
               <div class="flex items-center gap-2 pt-1">
