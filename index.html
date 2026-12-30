@@ -708,6 +708,12 @@
   .pt-4 {
     padding-top: calc(var(--spacing) * 4);
   }
+  .pr-2 {
+    padding-right: calc(var(--spacing) * 2);
+  }
+  .pr-2\.5 {
+    padding-right: calc(var(--spacing) * 2.5);
+  }
   .pr-3 {
     padding-right: calc(var(--spacing) * 3);
   }
@@ -725,6 +731,12 @@
   }
   .pb-4 {
     padding-bottom: calc(var(--spacing) * 4);
+  }
+  .pl-2\.5 {
+    padding-left: calc(var(--spacing) * 2.5);
+  }
+  .pl-3 {
+    padding-left: calc(var(--spacing) * 3);
   }
   .pl-4 {
     padding-left: calc(var(--spacing) * 4);
@@ -1359,7 +1371,7 @@
 
     .decision-inline {
       background: var(--content);
-      border-left: 2.5px solid var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
       color: var(--secondary-text);
     }
 
@@ -2720,7 +2732,7 @@
                 ${total ? (ext ? `Подряд: ${ext} из ${total}` : 'Своя команда') : 'Нет задач'}
               </span>
               ${dec > 0
-                ? `<span class="inline-flex items-center gap-1 font-medium whitespace-nowrap shrink-0" style="color:var(--error)"><span class="status-dot" style="background:var(--error)"></span>${dec} реш.</span>`
+                ? `<span class="inline-flex items-center gap-1 font-medium whitespace-nowrap shrink-0" style="color:var(--error)"><span class="status-dot" style="background:var(--error)"></span>${dec} ждёт</span>`
                 : (total > 0
                     ? `<span class="whitespace-nowrap shrink-0 text-[var(--muted-foreground)]">В норме</span>`
                     : `<span class="text-[var(--placeholder)] shrink-0">—</span>`)
@@ -2790,8 +2802,7 @@
       const btnCollapse = document.getElementById('btnToggleAllBlocks');
       if (btnCollapse) {
         const showBtn = state.view === 'table' && state.blockFilter === 'all';
-        btnCollapse.classList.toggle('md:inline-flex', showBtn);
-        btnCollapse.classList.toggle('hidden', true);
+        btnCollapse.style.display = showBtn ? '' : 'none';
         if (showBtn) {
           const allCollapsed = blocks.every(b => state.collapsedBlocks[b.id]);
           btnCollapse.innerHTML = allCollapsed
@@ -2896,8 +2907,8 @@
                           ${renderExecBadge(p, true)}
                         </div>
                         ${p.decisionNeeded ? `
-                          <div class="ml-4 px-2 py-1 rounded-md text-[11px] leading-snug decision-inline">
-                            <div class="clamp-2"><span class="font-medium">Решение:</span> ${p.decisionNeeded}</div>
+                          <div class="ml-4 pl-2.5 pr-2 py-1 rounded-md text-[11px] leading-snug decision-inline">
+                            <div class="clamp-2"><span class="font-medium text-[var(--foreground)]">Ждёт решения:</span> ${p.decisionNeeded}</div>
                           </div>
                         ` : ''}
                         <div class="pl-4 flex items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
@@ -2939,8 +2950,8 @@
                               </div>
                               <div class="text-xs text-[var(--muted-foreground)] mt-1 truncate">${p.summary}</div>
                               ${p.decisionNeeded ? `
-                                <div class="mt-2 px-2.5 py-1 rounded-md text-xs decision-inline inline-flex items-center gap-1.5 max-w-full overflow-hidden">
-                                  <span class="font-medium shrink-0">Решение:</span>
+                                <div class="mt-2 pl-3 pr-2.5 py-1 rounded-md text-xs decision-inline inline-flex items-center gap-1.5 max-w-full overflow-hidden">
+                                  <span class="font-medium text-[var(--foreground)] shrink-0">Ждёт решения:</span>
                                   <span class="truncate min-w-0">${p.decisionNeeded}</span>
                                 </div>
                               ` : ''}
@@ -3096,8 +3107,8 @@
                             ${renderExecBadge(p, true)}
                           </div>
                           ${p.decisionNeeded ? `
-                            <div class="px-2 py-1.5 rounded-md text-xs leading-snug decision-inline overflow-hidden" data-tooltip="${p.decisionNeeded}">
-                              <div class="clamp-2"><span class="font-medium">Решение:</span> ${p.decisionNeeded}</div>
+                            <div class="pl-2.5 pr-2 py-1.5 rounded-md text-xs leading-snug decision-inline overflow-hidden" data-tooltip="${p.decisionNeeded}">
+                              <div class="clamp-2"><span class="font-medium text-[var(--foreground)]">Ждёт решения:</span> ${p.decisionNeeded}</div>
                             </div>
                           ` : ''}
                           <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-1.5 text-xs text-[var(--muted-foreground)] min-w-0">
@@ -3746,7 +3757,7 @@
           ${p.decisionNeeded ? `
             <div class="surface-card rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-left: 3px solid var(--error)">
               <div class="space-y-1">
-                <div class="text-[11px] font-semibold uppercase tracking-wider" style="color:var(--error)">Нужно решение руководства</div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider" style="color:var(--error)">Ждёт решения руководства</div>
                 <div class="text-[13px] font-medium text-[var(--foreground)]">${p.decisionNeeded}</div>
               </div>
               <button onclick="resolveDecision('${p.id}')" class="btn-secondary shrink-0 text-xs px-3 py-1.5">Решено ✓</button>
