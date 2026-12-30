@@ -25,6 +25,8 @@
     --text-sm--line-height: calc(1.25 / 0.875);
     --text-lg: 1.125rem;
     --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
     --text-2xl: 1.5rem;
     --text-2xl--line-height: calc(2 / 1.5);
     --text-3xl: 1.875rem;
@@ -300,6 +302,9 @@
   }
   .mb-2 {
     margin-bottom: calc(var(--spacing) * 2);
+  }
+  .ml-4 {
+    margin-left: calc(var(--spacing) * 4);
   }
   .block {
     display: block;
@@ -613,6 +618,9 @@
   .p-2\.5 {
     padding: calc(var(--spacing) * 2.5);
   }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
   .p-3\.5 {
     padding: calc(var(--spacing) * 3.5);
   }
@@ -663,6 +671,9 @@
   }
   .py-2\.5 {
     padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
   }
   .py-3\.5 {
     padding-block: calc(var(--spacing) * 3.5);
@@ -722,10 +733,6 @@
     font-size: var(--text-2xl);
     line-height: var(--tw-leading, var(--text-2xl--line-height));
   }
-  .text-3xl {
-    font-size: var(--text-3xl);
-    line-height: var(--tw-leading, var(--text-3xl--line-height));
-  }
   .text-lg {
     font-size: var(--text-lg);
     line-height: var(--tw-leading, var(--text-lg--line-height));
@@ -733,6 +740,10 @@
   .text-sm {
     font-size: var(--text-sm);
     line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
   }
   .text-xs {
     font-size: var(--text-xs);
@@ -892,6 +903,12 @@
     outline-style: none;
   }
   @media (width >= 40rem) {
+    .sm\:mt-1 {
+      margin-top: var(--spacing);
+    }
+    .sm\:mt-1\.5 {
+      margin-top: calc(var(--spacing) * 1.5);
+    }
     .sm\:block {
       display: block;
     }
@@ -903,6 +920,9 @@
     }
     .sm\:inline-block {
       display: inline-block;
+    }
+    .sm\:inline-flex {
+      display: inline-flex;
     }
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -916,11 +936,55 @@
     .sm\:items-center {
       align-items: center;
     }
+    .sm\:gap-2 {
+      gap: calc(var(--spacing) * 2);
+    }
+    .sm\:gap-3 {
+      gap: calc(var(--spacing) * 3);
+    }
+    :where(.sm\:space-y-4 > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+    }
+    :where(.sm\:space-y-5 > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+    }
+    .sm\:p-4 {
+      padding: calc(var(--spacing) * 4);
+    }
+    .sm\:px-2\.5 {
+      padding-inline: calc(var(--spacing) * 2.5);
+    }
     .sm\:px-5 {
       padding-inline: calc(var(--spacing) * 5);
     }
     .sm\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
+    }
+    .sm\:py-3\.5 {
+      padding-block: calc(var(--spacing) * 3.5);
+    }
+    .sm\:py-6 {
+      padding-block: calc(var(--spacing) * 6);
+    }
+    .sm\:text-2xl {
+      font-size: var(--text-2xl);
+      line-height: var(--tw-leading, var(--text-2xl--line-height));
+    }
+    .sm\:text-3xl {
+      font-size: var(--text-3xl);
+      line-height: var(--tw-leading, var(--text-3xl--line-height));
+    }
+    .sm\:text-sm {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
+    }
+    .sm\:text-xs {
+      font-size: var(--text-xs);
+      line-height: var(--tw-leading, var(--text-xs--line-height));
     }
   }
   @media (width >= 48rem) {
@@ -1570,15 +1634,15 @@
 </head>
 <body class="antialiased m-0 p-0">
   <div id="appRoot" data-theme="light" class="bg-[var(--background)] text-[var(--foreground)] min-h-screen transition-colors duration-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-5">
 
       <!-- Header -->
-      <header class="space-y-4">
-        <div class="flex items-start justify-between gap-4">
+      <header class="space-y-3 sm:space-y-4">
+        <div class="flex items-start justify-between gap-3">
           <div>
-            <h1 class="text-2xl font-semibold tracking-tight leading-tight">Портфель проектов</h1>
-            <p class="text-xs text-[var(--muted-foreground)] mt-1">
-              Основные блоки и задачи внутри них · кликните по задаче, чтобы увидеть детали или обновить статус
+            <h1 class="text-xl sm:text-2xl font-semibold tracking-tight leading-tight">Портфель проектов</h1>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5 sm:mt-1">
+              Основные блоки и задачи внутри них<span class="hidden sm:inline"> · кликните по задаче, чтобы увидеть детали или обновить статус</span>
             </p>
           </div>
 
@@ -1630,7 +1694,7 @@
       </header>
 
       <!-- Summary KPI Strip -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="kpiStrip"></section>
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3" id="kpiStrip"></section>
 
       <!-- Lifecycle Tabs + Block Pills + Filters (hidden on Digest view) -->
       <section id="controlsWrapper" class="space-y-3">
@@ -2543,20 +2607,21 @@
       </span>`;
     }
 
-    function renderExecBadge(p) {
+    function renderExecBadge(p, compact = false) {
       if (p.execution === 'external') {
-        return `<span class="inline-flex items-center gap-1 max-w-full text-xs px-2 py-0.5 rounded-md font-medium pill-external" data-tooltip="Подрядчик: ${p.vendor}">
-          <span class="truncate">Подрядчик · ${p.vendor}</span>
+        const text = compact ? `Подряд · ${p.vendor}` : `Подрядчик · ${p.vendor}`;
+        return `<span class="inline-flex items-center gap-1 max-w-full whitespace-nowrap ${compact ? 'text-[11px] px-2' : 'text-xs px-2'} py-0.5 rounded-md font-medium pill-external overflow-hidden" data-tooltip="Подрядчик: ${p.vendor}">
+          <span class="truncate">${text}</span>
         </span>`;
       }
-      return `<span class="inline-flex items-center max-w-full text-xs px-2 py-0.5 rounded-md font-medium pill-internal"><span class="truncate">Своя команда</span></span>`;
+      return `<span class="inline-flex items-center max-w-full whitespace-nowrap ${compact ? 'text-[11px] px-2' : 'text-xs px-2'} py-0.5 rounded-md font-medium pill-internal"><span class="truncate">Своя команда</span></span>`;
     }
 
     function renderHealthBadge(healthKey) {
       const h = HEALTH[healthKey];
-      return `<span class="inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full font-medium ${h.pill}">
+      return `<span class="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 text-[11px] sm:text-xs leading-tight px-2 sm:px-2.5 py-0.5 rounded-full font-medium ${h.pill}">
         <span class="status-dot" style="background: ${h.dot}"></span>
-        ${h.label}
+        <span>${h.label}</span>
       </span>`;
     }
 
@@ -2592,7 +2657,8 @@
                 <div style="width:${100 - extPct}%; background: var(--border-strong)" class="h-full"></div>
               </div>
               <div class="flex items-center justify-between text-[11px] text-[var(--muted-foreground)]">
-                <span>${activeBlocksCount} блока · Свои: ${internal} · Подряд: ${external}</span>
+                <span class="truncate">${activeBlocksCount} блока · Подряд: ${external}</span>
+                <span class="hidden sm:inline shrink-0">Свои: ${internal}</span>
               </div>
             </div>
           `,
@@ -2607,9 +2673,9 @@
           iconColor: 'var(--primary)',
           icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
           footer: `
-            <div class="flex items-center justify-between pt-2 text-[11px]">
-              <span class="text-[var(--muted-foreground)]">Под контролем ПМа</span>
-              <span class="px-1.5 py-0.5 rounded-md font-medium pill-external">${extPct}% портфеля</span>
+            <div class="flex items-center justify-between gap-1 pt-2 text-[11px]">
+              <span class="text-[var(--muted-foreground)] hidden sm:inline">Под контролем ПМа</span>
+              <span class="px-1.5 py-0.5 rounded-md font-medium pill-external whitespace-nowrap">${extPct}% портфеля</span>
             </div>
           `,
           active: isListOrBoard && state.lifecycle === 'active' && state.execFilter === 'external' && !state.decisionOnly && !state.staleOnly,
@@ -2624,9 +2690,9 @@
           icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>`,
           footer: `
             <div class="flex items-center justify-between pt-2 text-[11px]">
-              <span class="inline-flex items-center gap-1.5 ${decisions > 0 ? 'text-[var(--error)] font-medium' : 'text-[var(--success)]'}">
+              <span class="inline-flex items-center gap-1.5 truncate ${decisions > 0 ? 'text-[var(--error)] font-medium' : 'text-[var(--success)]'}">
                 <span class="status-dot ${decisions > 0 ? 'pulse-dot' : ''}" style="background:${decisions > 0 ? 'var(--error)' : 'var(--success)'}"></span>
-                ${decisions > 0 ? 'Ждут ответа руководства' : 'Блокеров нет'}
+                <span class="truncate">${decisions > 0 ? 'Ждут ответа' : 'Блокеров нет'}</span>
               </span>
             </div>
           `,
@@ -2641,9 +2707,9 @@
           iconColor: stale > 0 ? 'var(--warning)' : 'var(--success)',
           icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
           footer: `
-            <div class="flex items-center justify-between pt-2 text-[11px] text-[var(--muted-foreground)]">
-              <span>${stale > 0 ? 'Нажмите, чтобы отфильтровать' : 'Все задачи в ритме'}</span>
-              ${stale > 0 ? `<span class="font-medium" style="color:var(--warning)">Показать →</span>` : ''}
+            <div class="flex items-center justify-between gap-1 pt-2 text-[11px] text-[var(--muted-foreground)]">
+              <span class="hidden sm:inline">${stale > 0 ? 'Нажмите для фильтра' : 'Все задачи в ритме'}</span>
+              ${stale > 0 ? `<span class="font-medium whitespace-nowrap" style="color:var(--warning)">Показать →</span>` : `<span class="sm:hidden">В ритме</span>`}
             </div>
           `,
           active: isListOrBoard && state.lifecycle === 'active' && state.staleOnly,
@@ -2652,13 +2718,13 @@
       ];
 
       document.getElementById('kpiStrip').innerHTML = items.map((item, idx) => `
-        <button onclick="kpiClick(${idx})" class="kpi-card ${item.active ? 'is-active' : ''} text-left rounded-xl p-4 flex flex-col justify-between">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <div class="text-xs font-medium text-[var(--muted-foreground)]">${item.label}</div>
-              <div class="text-3xl font-semibold tracking-tight mt-1.5 tabular-nums leading-none" style="color: ${item.accent}">${item.value}</div>
+        <button onclick="kpiClick(${idx})" class="kpi-card ${item.active ? 'is-active' : ''} text-left rounded-xl p-3 sm:p-4 flex flex-col justify-between min-w-0">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[11px] sm:text-xs font-medium text-[var(--muted-foreground)] leading-snug">${item.label}</div>
+              <div class="text-2xl sm:text-3xl font-semibold tracking-tight mt-1 sm:mt-1.5 tabular-nums leading-none" style="color: ${item.accent}">${item.value}</div>
             </div>
-            <div class="icon-well" style="background:${item.iconBg}; color:${item.iconColor}">
+            <div class="icon-well hidden sm:inline-flex" style="background:${item.iconBg}; color:${item.iconColor}">
               ${item.icon}
             </div>
           </div>
@@ -2766,34 +2832,34 @@
             return `
               <section class="surface-card rounded-2xl overflow-hidden">
                 <!-- Block Header -->
-                <div onclick="toggleBlockCollapse('${block.id}')" class="px-4 sm:px-5 py-3.5 bg-[var(--content)] ${isCollapsed ? '' : 'border-b border-[var(--border)]'} flex flex-wrap items-center justify-between gap-3 cursor-pointer select-none hover:bg-[color-mix(in_srgb,var(--foreground)_3%,var(--content))] transition">
-                  <div class="flex items-center gap-3 min-w-0">
+                <div onclick="toggleBlockCollapse('${block.id}')" class="px-3.5 sm:px-5 py-2.5 sm:py-3.5 bg-[var(--content)] ${isCollapsed ? '' : 'border-b border-[var(--border)]'} flex items-center justify-between gap-2 sm:gap-3 cursor-pointer select-none hover:bg-[color-mix(in_srgb,var(--foreground)_3%,var(--content))] transition">
+                  <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
                     <svg class="block-chevron ${isCollapsed ? 'is-collapsed' : ''}" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                     <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${block.color}; box-shadow: 0 0 0 3px color-mix(in srgb, ${block.color} 18%, transparent)"></span>
                     <div class="min-w-0">
-                      <div class="flex flex-wrap items-center gap-2">
-                        <h2 class="text-sm font-semibold text-[var(--foreground)] leading-snug">${block.name}</h2>
-                        <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${pluralTasks(items.length)}</span>
-                        ${extCount > 0 ? `<span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">· подряд: ${extCount}</span>` : ''}
+                      <div class="flex items-center gap-2 min-w-0">
+                        <h2 class="text-[13px] sm:text-sm font-semibold text-[var(--foreground)] leading-snug truncate">${block.name}</h2>
+                        <span class="text-[11px] sm:text-xs text-[var(--muted-foreground)] tabular-nums shrink-0">${pluralTasks(items.length)}</span>
+                        ${extCount > 0 ? `<span class="text-xs text-[var(--muted-foreground)] hidden sm:inline shrink-0">· подряд: ${extCount}</span>` : ''}
                       </div>
                       ${block.description ? `<p class="text-xs text-[var(--muted-foreground)] truncate max-w-xl mt-0.5 hidden sm:block">${block.description}</p>` : ''}
                     </div>
                   </div>
 
-                  <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
+                  <div class="flex items-center gap-1.5 sm:gap-2 shrink-0" onclick="event.stopPropagation()">
                     ${decCount > 0 ? `
-                      <span class="inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full font-medium pill-error">
+                      <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] sm:text-xs leading-tight px-2 sm:px-2.5 py-0.5 rounded-full font-medium pill-error">
                         <span class="status-dot" style="background:var(--error)"></span>
-                        ${decCount} ждёт решения
+                        <span>${decCount} <span class="hidden sm:inline">ждёт решения</span><span class="sm:hidden">реш.</span></span>
                       </span>
                     ` : (riskCount > 0 ? `
-                      <span class="inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full font-medium pill-warning">
+                      <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] sm:text-xs leading-tight px-2 sm:px-2.5 py-0.5 rounded-full font-medium pill-warning">
                         <span class="status-dot" style="background:var(--warning)"></span>
-                        ${riskCount} риск
+                        <span>${riskCount} риск</span>
                       </span>
                     ` : '')}
 
-                    <button type="button" onclick="openCreateDrawer('${block.id}')" class="btn-secondary text-xs px-2.5 py-1" data-tooltip="Добавить задачу в блок «${block.name}»">
+                    <button type="button" onclick="openCreateDrawer('${block.id}')" class="btn-secondary text-xs px-2 sm:px-2.5 py-1" data-tooltip="Добавить задачу в блок «${block.name}»">
                       <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>
                       <span class="hidden sm:inline">Задача</span>
                     </button>
@@ -2802,31 +2868,30 @@
 
                 <!-- Block Body -->
                 ${isCollapsed ? '' : (items.length ? `
-                  <!-- Mobile Cards (< 768px) -->
+                  <!-- Mobile Cards (< 768px): compact, scannable, no text wall -->
                   <div class="md:hidden divide-y divide-[var(--border)]">
                     ${items.map(p => `
-                      <div onclick="openDrawer('${p.id}')" class="p-3.5 space-y-2.5 cursor-pointer row-hover transition">
-                        <div class="flex items-center justify-between gap-2">
-                          <div class="flex items-center gap-2 min-w-0">
-                            ${renderPriorityIcon(p.priority)}
-                            <span class="text-sm font-medium text-[var(--foreground)] leading-snug">${p.name}</span>
+                      <div onclick="openDrawer('${p.id}')" class="px-3.5 py-3 space-y-2 cursor-pointer row-hover transition">
+                        <div class="flex items-start justify-between gap-2.5">
+                          <div class="flex items-start gap-2 min-w-0">
+                            <span class="mt-0.5 shrink-0">${renderPriorityIcon(p.priority)}</span>
+                            <span class="text-[13px] font-medium text-[var(--foreground)] leading-snug">${p.name}</span>
                           </div>
                           ${renderHealthBadge(p.health)}
                         </div>
-                        <div class="text-xs text-[var(--muted-foreground)] clamp-2">${p.summary}</div>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--content)] text-[var(--secondary-text)] inline-flex items-center gap-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5 pl-4">
+                          <span class="text-[11px] whitespace-nowrap px-2 py-0.5 rounded-md bg-[var(--content)] text-[var(--secondary-text)] inline-flex items-center gap-1.5">
                             <span class="status-dot" style="background:${getStage(p.stage).dot}"></span>
                             ${getStage(p.stage).label}
                           </span>
-                          ${renderExecBadge(p)}
+                          ${renderExecBadge(p, true)}
                         </div>
                         ${p.decisionNeeded ? `
-                          <div class="px-2.5 py-1.5 rounded-lg text-xs leading-snug decision-inline">
-                            <span class="font-medium">Нужно решение:</span> ${p.decisionNeeded}
+                          <div class="ml-4 px-2 py-1 rounded-md text-[11px] leading-snug decision-inline">
+                            <div class="clamp-2"><span class="font-medium">Решение:</span> ${p.decisionNeeded}</div>
                           </div>
                         ` : ''}
-                        <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pt-1">
+                        <div class="pl-4 flex items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
                           <span class="truncate">${p.lead} · до ${formatShortDate(p.targetIso)}</span>
                           <span class="shrink-0 ${p.lifecycle === 'active' && p.updatedDaysAgo >= 7 ? 'font-medium' : ''}" style="${p.lifecycle === 'active' && p.updatedDaysAgo >= 7 ? 'color: var(--error)' : ''}">${p.updatedLabel}</span>
                         </div>
