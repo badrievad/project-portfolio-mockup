@@ -560,6 +560,9 @@
   .overflow-x-auto {
     overflow-x: auto;
   }
+  .overflow-x-hidden {
+    overflow-x: hidden;
+  }
   .overflow-y-auto {
     overflow-y: auto;
   }
@@ -1494,7 +1497,6 @@
     }
 
     .theme-pill {
-      display: inline-flex;
       align-items: center;
       padding: 3px;
       border-radius: 9999px;
@@ -1648,7 +1650,7 @@
   </style>
 </head>
 <body class="antialiased m-0 p-0">
-  <div id="appRoot" data-theme="light" class="bg-[var(--background)] text-[var(--foreground)] min-h-screen transition-colors duration-200">
+  <div id="appRoot" data-theme="light" class="bg-[var(--background)] text-[var(--foreground)] min-h-screen overflow-x-hidden transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-4 sm:py-5 space-y-5">
 
       <!-- Clean Unified Top Bar (Single focal CTA + Views + Theme) -->
@@ -1665,13 +1667,15 @@
           </div>
 
           <!-- Theme toggle on mobile sits neatly at top-right -->
-          <div class="theme-pill md:hidden shrink-0" role="group" aria-label="Переключение темы">
-            <button id="btnThemeLightMob" onclick="setTheme('light')" class="theme-icon-btn" aria-label="Светлая тема">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-            </button>
-            <button id="btnThemeDarkMob" onclick="setTheme('dark')" class="theme-icon-btn" aria-label="Тёмная тема">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-            </button>
+          <div class="md:hidden shrink-0">
+            <div class="theme-pill inline-flex" role="group" aria-label="Переключение темы">
+              <button id="btnThemeLightMob" onclick="setTheme('light')" class="theme-icon-btn" aria-label="Светлая тема">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              </button>
+              <button id="btnThemeDarkMob" onclick="setTheme('dark')" class="theme-icon-btn" aria-label="Тёмная тема">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1698,13 +1702,15 @@
             <span class="btn-kbd hidden lg:inline-block">N</span>
           </button>
 
-          <div class="theme-pill hidden md:inline-flex shrink-0" role="group" aria-label="Переключение темы">
-            <button id="btnThemeLight" onclick="setTheme('light')" class="theme-icon-btn" data-tooltip="Светлая тема" aria-label="Светлая тема">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-            </button>
-            <button id="btnThemeDark" onclick="setTheme('dark')" class="theme-icon-btn" data-tooltip="Тёмная тема" aria-label="Тёмная тема">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-            </button>
+          <div class="hidden md:block shrink-0">
+            <div class="theme-pill inline-flex" role="group" aria-label="Переключение темы">
+              <button id="btnThemeLight" onclick="setTheme('light')" class="theme-icon-btn" data-tooltip="Светлая тема" aria-label="Светлая тема">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              </button>
+              <button id="btnThemeDark" onclick="setTheme('dark')" class="theme-icon-btn" data-tooltip="Тёмная тема" aria-label="Тёмная тема">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              </button>
+            </div>
           </div>
         </div>
       </header>
