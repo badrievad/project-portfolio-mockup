@@ -351,6 +351,9 @@
   .max-h-60 {
     max-height: calc(var(--spacing) * 60);
   }
+  .min-h-\[120px\] {
+    min-height: 120px;
+  }
   .min-h-screen {
     min-height: 100vh;
   }
@@ -1655,8 +1658,23 @@
     #floatingTooltip.visible { opacity: 1; transform: translateY(0); }
 
     .row-hover:hover { background: color-mix(in srgb, var(--foreground) 2.5%, transparent); }
-    .card-hover { transition: border-color 140ms ease, box-shadow 140ms ease; }
+    .card-hover { transition: border-color 140ms ease, box-shadow 140ms ease, opacity 140ms ease, transform 140ms ease; }
     .card-hover:hover { border-color: var(--border-strong); box-shadow: var(--card-shadow-hover); }
+
+    .kanban-col {
+      transition: background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .kanban-col.is-drag-over {
+      border-color: var(--foreground);
+      background: color-mix(in srgb, var(--foreground) 4.5%, var(--content));
+      box-shadow: inset 0 0 0 1px var(--foreground);
+    }
+    .kanban-card { cursor: grab; }
+    .kanban-card:active { cursor: grabbing; }
+    .kanban-card.is-dragging {
+      opacity: 0.42;
+      transform: scale(0.985);
+    }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -2965,8 +2983,77 @@
     }
 
     /* ========================
-       VIEW 2: 5-COLUMN EQUAL BOARD
+       VIEW 2: 5-COLUMN EQUAL BOARD (with Drag & Drop)
        ======================== */
+    let draggedTaskId = null;
+    let suppressCardClick = false;
+
+    function onCardDragStart(e, id) {
+      draggedTaskId = id;
+      suppressCardClick = true;
+      hideTooltip();
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', id);
+      }
+      e.currentTarget.classList.add('is-dragging');
+    }
+
+    function onCardDragEnd(e) {
+      e.currentTarget.classList.remove('is-dragging');
+      document.querySelectorAll('.kanban-col.is-drag-over').forEach(c => c.classList.remove('is-drag-over'));
+      draggedTaskId = null;
+      setTimeout(() => { suppressCardClick = false; }, 100);
+    }
+
+    function onColDragOver(e, stageId) {
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+      const col = e.currentTarget;
+      if (!col.classList.contains('is-drag-over')) {
+        document.querySelectorAll('.kanban-col.is-drag-over').forEach(c => {
+          if (c !== col) c.classList.remove('is-drag-over');
+        });
+        col.classList.add('is-drag-over');
+      }
+    }
+
+    function onColDragLeave(e) {
+      const col = e.currentTarget;
+      if (e.relatedTarget && col.contains(e.relatedTarget)) return;
+      col.classList.remove('is-drag-over');
+    }
+
+    function onColDrop(e, targetStageId) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('is-drag-over');
+      const id = draggedTaskId || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+      draggedTaskId = null;
+      if (!id) return;
+      const p = projects.find(x => x.id === id);
+      if (!p || p.stage === targetStageId) return;
+
+      const stageObj = getStage(targetStageId);
+      p.stage = targetStageId;
+      p.updatedDaysAgo = 0;
+      p.updatedLabel = 'только что';
+      p.updates.unshift({
+        date: 'Сегодня',
+        author: `${p.lead} (${p.leadRole})`,
+        health: p.health,
+        text: `Стадия изменена перетаскиванием: «${stageObj.label}».`
+      });
+
+      render();
+      saveData();
+      showToast(`«${p.name}» → ${stageObj.label}`);
+    }
+
+    function handleKanbanCardClick(id) {
+      if (suppressCardClick) return;
+      openDrawer(id);
+    }
+
     function renderBoard(list) {
       return `
         <div class="overflow-x-auto pb-2">
@@ -2974,19 +3061,29 @@
             ${STAGES.map(stage => {
               const col = list.filter(p => p.stage === stage.id);
               return `
-                <div class="min-w-0 flex flex-col bg-[var(--content)] border border-[var(--border)] rounded-xl p-2 space-y-2">
+                <div
+                  data-stage-col="${stage.id}"
+                  ondragover="onColDragOver(event, '${stage.id}')"
+                  ondragleave="onColDragLeave(event)"
+                  ondrop="onColDrop(event, '${stage.id}')"
+                  class="kanban-col min-w-0 flex flex-col bg-[var(--content)] border border-[var(--border)] rounded-xl p-2 space-y-2"
+                >
                   <div class="flex items-center justify-between gap-1.5 px-1.5 pt-1 pb-0.5">
-                    <div class="flex items-center gap-1.5 min-w-0">
-                      <span class="status-dot" style="background:${stage.dot}"></span>
-                      <span class="text-xs font-semibold text-[var(--foreground)] truncate">${stage.label}</span>
-                    </div>
+                    <span class="text-xs font-semibold text-[var(--foreground)] truncate">${stage.label}</span>
                     <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums shrink-0">${col.length}</span>
                   </div>
-                  <div class="space-y-2 flex-1">
+                  <div class="space-y-2 flex-1 min-h-[120px]">
                     ${col.length ? col.map(p => {
                       const blk = getBlock(p.blockId);
                       return `
-                        <div onclick="openDrawer('${p.id}')" class="min-w-0 w-full overflow-hidden cursor-pointer surface-card rounded-lg p-2.5 space-y-2 card-hover">
+                        <div
+                          draggable="true"
+                          data-task-id="${p.id}"
+                          ondragstart="onCardDragStart(event, '${p.id}')"
+                          ondragend="onCardDragEnd(event)"
+                          onclick="handleKanbanCardClick('${p.id}')"
+                          class="kanban-card min-w-0 w-full overflow-hidden surface-card rounded-lg p-2.5 space-y-2 card-hover select-none"
+                        >
                           <div class="flex items-center justify-between gap-1.5 min-w-0">
                             <div class="flex items-center gap-1.5 min-w-0">
                               ${renderPriorityIcon(p.priority)}
@@ -3009,7 +3106,7 @@
                           </div>
                         </div>
                       `;
-                    }).join('') : `<div class="text-xs text-[var(--muted-foreground)] text-center py-8 opacity-65">Пусто</div>`}
+                    }).join('') : `<div class="text-xs text-[var(--muted-foreground)] text-center py-8 opacity-65 pointer-events-none">Перетащите сюда</div>`}
                   </div>
                 </div>
               `;
