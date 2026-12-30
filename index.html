@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Портфель проектов — Обзор для руководства</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%230f172a%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%229%22%20width%3D%227%22%20height%3D%2214%22%20rx%3D%222%22%20fill%3D%22%2360a5fa%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%229%22%20width%3D%228%22%20height%3D%227%22%20rx%3D%222%22%20fill%3D%22%23f8fafc%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2218%22%20width%3D%228%22%20height%3D%225%22%20rx%3D%222%22%20fill%3D%22%2334d399%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%230f172a%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%229%22%20width%3D%227%22%20height%3D%2214%22%20rx%3D%222%22%20fill%3D%22%238b5cf6%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%229%22%20width%3D%228%22%20height%3D%227%22%20rx%3D%222%22%20fill%3D%22%2360a5fa%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2218%22%20width%3D%228%22%20height%3D%225%22%20rx%3D%222%22%20fill%3D%22%2334d399%22%2F%3E%3C%2Fsvg%3E" />
   <style id="tailwind-compiled">
 /*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
 @layer properties;
@@ -17,7 +17,6 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
     --spacing: 0.25rem;
-    --container-sm: 24rem;
     --container-xl: 36rem;
     --container-7xl: 80rem;
     --text-xs: 0.75rem;
@@ -326,6 +325,9 @@
   .h-1\.5 {
     height: calc(var(--spacing) * 1.5);
   }
+  .h-2\.5 {
+    height: calc(var(--spacing) * 2.5);
+  }
   .h-4 {
     height: calc(var(--spacing) * 4);
   }
@@ -343,6 +345,9 @@
   }
   .min-h-screen {
     min-height: 100vh;
+  }
+  .w-2\.5 {
+    width: calc(var(--spacing) * 2.5);
   }
   .w-4 {
     width: calc(var(--spacing) * 4);
@@ -368,9 +373,6 @@
   .max-w-full {
     max-width: 100%;
   }
-  .max-w-sm {
-    max-width: var(--container-sm);
-  }
   .max-w-xl {
     max-width: var(--container-xl);
   }
@@ -388,6 +390,9 @@
   }
   .shrink-0 {
     flex-shrink: 0;
+  }
+  .table-fixed {
+    table-layout: fixed;
   }
   .border-collapse {
     border-collapse: collapse;
@@ -544,9 +549,6 @@
   .overflow-y-auto {
     overflow-y: auto;
   }
-  .rounded {
-    border-radius: 0.25rem;
-  }
   .rounded-2xl {
     border-radius: var(--radius-2xl);
   }
@@ -661,9 +663,6 @@
   }
   .py-2\.5 {
     padding-block: calc(var(--spacing) * 2.5);
-  }
-  .py-3 {
-    padding-block: calc(var(--spacing) * 3);
   }
   .py-3\.5 {
     padding-block: calc(var(--spacing) * 3.5);
@@ -893,6 +892,9 @@
     outline-style: none;
   }
   @media (width >= 40rem) {
+    .sm\:block {
+      display: block;
+    }
     .sm\:hidden {
       display: none;
     }
@@ -914,6 +916,9 @@
     .sm\:items-center {
       align-items: center;
     }
+    .sm\:px-5 {
+      padding-inline: calc(var(--spacing) * 5);
+    }
     .sm\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
     }
@@ -925,6 +930,9 @@
     .md\:hidden {
       display: none;
     }
+    .md\:inline-flex {
+      display: inline-flex;
+    }
   }
   @media (width >= 64rem) {
     .lg\:col-span-4 {
@@ -933,8 +941,8 @@
     .lg\:col-span-8 {
       grid-column: span 8 / span 8;
     }
-    .lg\:w-64 {
-      width: calc(var(--spacing) * 64);
+    .lg\:w-72 {
+      width: calc(var(--spacing) * 72);
     }
     .lg\:grid-cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1285,6 +1293,45 @@
       border-bottom: 2px solid var(--foreground);
     }
 
+    .block-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--secondary-text);
+      transition: border-color 140ms ease, background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .block-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--foreground);
+    }
+    .block-pill.is-active {
+      background: var(--foreground);
+      color: var(--background);
+      border-color: var(--foreground);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+    }
+    .block-pill.is-active .block-count {
+      background: color-mix(in srgb, var(--background) 18%, transparent);
+      color: var(--background);
+    }
+
+    .block-chevron {
+      transition: transform 160ms ease;
+      color: var(--muted-foreground);
+      flex-shrink: 0;
+    }
+    .block-chevron.is-collapsed {
+      transform: rotate(-90deg);
+    }
+
     .clamp-2 {
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -1453,9 +1500,7 @@
       cursor: pointer;
       transition: background 100ms ease;
     }
-    .ui-option:hover {
-      background: var(--content);
-    }
+    .ui-option:hover { background: var(--content); }
     .ui-option.selected {
       background: color-mix(in srgb, var(--primary) 10%, transparent);
       color: var(--primary);
@@ -1533,7 +1578,7 @@
           <div>
             <h1 class="text-2xl font-semibold tracking-tight leading-tight">Портфель проектов</h1>
             <p class="text-xs text-[var(--muted-foreground)] mt-1">
-              Актуальный обзор для руководства · кликните по проекту, чтобы увидеть детали или обновить статус
+              Основные блоки и задачи внутри них · кликните по задаче, чтобы увидеть детали или обновить статус
             </p>
           </div>
 
@@ -1555,7 +1600,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="inline-flex p-1 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs">
             <button id="btnViewTable" onclick="setView('table')" class="px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer">
-              Таблица
+              По блокам
             </button>
             <button id="btnViewBoard" onclick="setView('board')" class="px-3.5 py-1.5 rounded-lg font-medium transition cursor-pointer">
               По стадиям
@@ -1566,28 +1611,39 @@
             </button>
           </div>
 
-          <button onclick="openCreateDrawer()" class="btn-primary text-xs px-3.5 py-2" data-tooltip="Создать проект (клавиша N)">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <path d="M8 3.25v9.5M3.25 8h9.5" />
-            </svg>
-            <span>Новый проект</span>
-            <span class="btn-kbd hidden sm:inline-block">N</span>
-          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="openCreateBlockDrawer()" class="btn-secondary text-xs px-3 py-2">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M8 3.25v9.5M3.25 8h9.5" />
+              </svg>
+              <span>Новый блок</span>
+            </button>
+            <button onclick="openCreateDrawer()" class="btn-primary text-xs px-3.5 py-2" data-tooltip="Добавить задачу (клавиша N)">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M8 3.25v9.5M3.25 8h9.5" />
+              </svg>
+              <span>Новая задача</span>
+              <span class="btn-kbd hidden sm:inline-block">N</span>
+            </button>
+          </div>
         </div>
       </header>
 
       <!-- Summary KPI Strip -->
       <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="kpiStrip"></section>
 
-      <!-- Lifecycle Tabs + Filters (hidden on Digest view) -->
+      <!-- Lifecycle Tabs + Block Pills + Filters (hidden on Digest view) -->
       <section id="controlsWrapper" class="space-y-3">
-        <!-- Lifecycle Tabs -->
+        <!-- Lifecycle Tabs + Collapse All -->
         <div class="flex items-center justify-between border-b border-[var(--border)] gap-4 overflow-x-auto">
           <div class="flex items-center gap-6 text-sm whitespace-nowrap" id="lifecycleTabs"></div>
-          <div class="text-xs text-[var(--muted-foreground)] pb-2.5 hidden md:block whitespace-nowrap">
-            Сначала требующие решения и срочные
+          <div class="flex items-center gap-3 pb-2 whitespace-nowrap">
+            <button id="btnToggleAllBlocks" onclick="toggleAllBlocks()" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer hidden md:inline-flex items-center gap-1.5"></button>
           </div>
         </div>
+
+        <!-- Quick Block Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-0.5" id="blockPillsBar"></div>
 
         <!-- Filter Toolbar -->
         <div class="surface-card rounded-xl p-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
@@ -1597,9 +1653,6 @@
               <button data-exec="external" onclick="setExecFilter('external')" class="px-2.5 py-1.5 rounded-md font-medium cursor-pointer">Подрядчики</button>
               <button data-exec="internal" onclick="setExecFilter('internal')" class="px-2.5 py-1.5 rounded-md font-medium cursor-pointer">Своя команда</button>
             </div>
-
-            <!-- Custom Department Select -->
-            <div id="deptSelectMount"></div>
 
             <button id="btnDecisionToggle" onclick="toggleDecisionOnly()" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition flex items-center gap-1.5 cursor-pointer">
               <span class="status-dot" style="background: var(--error)"></span>
@@ -1617,7 +1670,7 @@
             </button>
           </div>
 
-          <div class="relative w-full lg:w-64">
+          <div class="relative w-full lg:w-72">
             <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] pointer-events-none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
             </svg>
@@ -1625,7 +1678,7 @@
               id="searchInput"
               type="text"
               oninput="setSearch(this.value)"
-              placeholder="Поиск: проект, ПМ, подрядчик..."
+              placeholder="Поиск: блок, задача, ПМ, подрядчик..."
               class="w-full text-xs pl-8 pr-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] transition"
             />
           </div>
@@ -1642,7 +1695,7 @@
 
     </div>
 
-    <!-- Slide-Over Project Drawer -->
+    <!-- Slide-Over Drawer -->
     <div id="drawerOverlay" class="fixed inset-0 z-50 hidden">
       <div class="drawer-backdrop absolute inset-0" onclick="closeDrawer()"></div>
       <aside class="absolute right-0 top-0 bottom-0 w-full max-w-xl bg-[var(--background)] border-l border-[var(--border)] shadow-2xl flex flex-col overflow-hidden">
@@ -1684,6 +1737,15 @@
       low: { label: 'Низкий', tooltip: 'Низкий приоритет', rank: 1, bars: 1, color: 'var(--muted-foreground)' }
     };
 
+    const BLOCK_COLORS = [
+      { id: '#8b5cf6', label: 'Фиолетовый' },
+      { id: '#2563eb', label: 'Синий' },
+      { id: '#0ea5e9', label: 'Голубой' },
+      { id: '#10b981', label: 'Изумрудный' },
+      { id: '#f59e0b', label: 'Янтарный' },
+      { id: '#ec4899', label: 'Розовый' }
+    ];
+
     const MONTHS_SHORT = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
     const MONTHS_FULL = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
     const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
@@ -1691,7 +1753,7 @@
     function formatShortDate(iso) {
       if (!iso) return 'Без срока';
       if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
-      const [y, m, d] = iso.split('-').map(Number);
+      const [, m, d] = iso.split('-').map(Number);
       return `${d} ${MONTHS_SHORT[m - 1]}`;
     }
 
@@ -1702,18 +1764,182 @@
       return `${d} ${MONTHS_SHORT[m - 1]} ${y}`;
     }
 
-    const STORAGE_KEY = "portfolio_mockup_projects_v3";
-    const THEME_KEY = "portfolio_mockup_theme_v3";
-    const DEFAULT_PROJECTS = [
+    function pluralTasks(n) {
+      const mod10 = n % 10, mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return `${n} задача`;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} задачи`;
+      return `${n} задач`;
+    }
+
+    const STORAGE_KEY = "portfolio_mockup_data_v4";
+    const THEME_KEY = "portfolio_mockup_theme_v4";
+    const DEFAULT_BLOCKS = [
       {
-        id: 'p3',
+        id: 'ai',
+        name: 'ИИ',
+        description: 'Автоматизация процессов и внедрение ИИ-инструментов',
+        owner: 'Алексей Орлов',
+        color: '#8b5cf6'
+      },
+      {
+        id: 'asu',
+        name: 'АСУ',
+        description: 'Учёт, склад, ERP и производственные контуры',
+        owner: 'Мария Соколова',
+        color: '#2563eb'
+      },
+      {
+        id: 'client',
+        name: 'Клиентские сервисы',
+        description: 'Мобильное приложение, B2B-кабинет и сайт',
+        owner: 'Мария Соколова',
+        color: '#0ea5e9'
+      },
+      {
+        id: 'analytics',
+        name: 'Аналитика и финансы',
+        description: 'Управленческая отчётность, BI и юнит-экономика',
+        owner: 'Игорь Титов',
+        color: '#10b981'
+      }
+    ];
+
+    const DEFAULT_PROJECTS = [
+      // === ИИ ===
+      {
+        id: 'p_ai_1',
+        blockId: 'ai',
+        name: 'Автоматизация табелей',
+        summary: 'Автоматический сбор смен, сверка переработок и выгрузка табелей в учётную систему.',
+        lifecycle: 'active',
+        stage: 'development',
+        health: 'on_track',
+        priority: 'high',
+        sponsor: 'HR и операционный директор',
+        decisionNeeded: '',
+        execution: 'internal',
+        vendor: null,
+        vendorContact: null,
+        lead: 'Алексей Орлов',
+        leadRole: 'Разработчик',
+        targetIso: '2027-01-25',
+        nextDemoDay: 'Чт',
+        nextDemoTime: '14:00',
+        nextDemo: 'Чт, 14:00 · сверка смен',
+        nextDemoTopic: 'Автосверка смен и экспорт табеля',
+        demoThisWeek: true,
+        updatedDaysAgo: 0,
+        updatedLabel: 'сегодня',
+        links: [
+          { label: 'Репозиторий', url: '#' },
+          { label: 'Спецификация правил', url: '#' }
+        ],
+        milestones: [
+          { title: 'Сбор форматов табелей по точкам', done: true, date: '10 дек' },
+          { title: 'Распознавание и проверка расхождений', done: true, date: '24 дек' },
+          { title: 'Пилот на 3 подразделениях', done: false, date: '25 янв' }
+        ],
+        updates: [
+          {
+            date: '30 дек',
+            author: 'Алексей Орлов (Разраб)',
+            health: 'on_track',
+            text: 'Закрыли автосверку ночных смен и невыходов. В четверг показываем рабочий сценарий на реальных данных.'
+          }
+        ]
+      },
+      {
+        id: 'p_ai_2',
+        blockId: 'ai',
+        name: 'Распознавание первичных документов',
+        summary: 'Извлечение позиций и сумм из накладных и счетов перед заведением в учёт.',
+        lifecycle: 'active',
+        stage: 'design',
+        health: 'at_risk',
+        priority: 'high',
+        sponsor: 'Главный бухгалтер',
+        decisionNeeded: 'Согласовать доступ к тестовому архиву актов за прошлый квартал',
+        execution: 'external',
+        vendor: 'КодКрафт',
+        vendorContact: 'Дмитрий Белов (аккаунт-менеджер)',
+        lead: 'Мария Соколова',
+        leadRole: 'ПМ',
+        targetIso: '2027-02-20',
+        nextDemoDay: 'Пт',
+        nextDemoTime: '12:00',
+        nextDemo: 'Пт, 12:00 · точность распознавания',
+        nextDemoTopic: 'Замер точности на 50 документах',
+        demoThisWeek: true,
+        updatedDaysAgo: 1,
+        updatedLabel: 'вчера',
+        links: [
+          { label: 'Тестовый стенд', url: '#' },
+          { label: 'Матрица полей', url: '#' }
+        ],
+        milestones: [
+          { title: 'Подбор эталонных документов', done: true, date: '18 дек' },
+          { title: 'Прототип распознавания и сверки сумм', done: false, date: '22 янв' },
+          { title: 'Интеграция с учётной системой', done: false, date: '20 фев' }
+        ],
+        updates: [
+          {
+            date: '29 дек',
+            author: 'Мария Соколова (ПМ)',
+            health: 'at_risk',
+            text: 'КодКрафт собрал пайплайн распознавания, но для замера точности нужен расширенный тестовый архив актов.'
+          }
+        ]
+      },
+      {
+        id: 'p_ai_3',
+        blockId: 'ai',
+        name: 'Внутренний бот обработки заявок',
+        summary: 'Автоматический разбор обращений сотрудников и маршрутизация по ответственным отделам.',
+        lifecycle: 'active',
+        stage: 'testing',
+        health: 'on_track',
+        priority: 'medium',
+        sponsor: 'Административный отдел',
+        decisionNeeded: '',
+        execution: 'internal',
+        vendor: null,
+        vendorContact: null,
+        lead: 'Алексей Орлов',
+        leadRole: 'Разработчик',
+        targetIso: '2027-01-30',
+        nextDemoDay: 'Пт',
+        nextDemoTime: '16:00',
+        nextDemo: 'Пт, 16:00 · пилотный сценарий',
+        nextDemoTopic: 'Пилотный сценарий',
+        demoThisWeek: true,
+        updatedDaysAgo: 2,
+        updatedLabel: '2 дн. назад',
+        links: [{ label: 'Описание сценариев', url: '#' }],
+        milestones: [
+          { title: 'Сбор частых запросов от отделов', done: true, date: '12 дек' },
+          { title: 'Базовый бот и классификация', done: true, date: '24 дек' },
+          { title: 'Пилот на отделе продаж', done: false, date: '30 янв' }
+        ],
+        updates: [
+          {
+            date: '28 дек',
+            author: 'Алексей Орлов (Разраб)',
+            health: 'on_track',
+            text: 'Собран рабочий прототип, 8 из 10 типовых заявок разбирает корректно. В пятницу покажу короткое демо.'
+          }
+        ]
+      },
+
+      // === АСУ ===
+      {
+        id: 'p_asu_1',
+        blockId: 'asu',
         name: 'Интеграция склада с ERP',
         summary: 'Автоматический обмен остатками и накладными в реальном времени.',
         lifecycle: 'active',
         stage: 'development',
         health: 'off_track',
         priority: 'high',
-        department: 'Склад и логистика',
         sponsor: 'Операционный директор',
         decisionNeeded: 'Ускорить выдачу прав к тестовой базе склада (ждём 6 дней)',
         execution: 'external',
@@ -1736,7 +1962,7 @@
         ],
         updates: [
           {
-            date: '20 дек',
+            date: '21 дек',
             author: 'Мария Соколова (ПМ)',
             health: 'off_track',
             text: 'Сдвиг сроков: на стороне склада не готовы права для тестовой базы. Подрядчик готов продолжать, как только дадим доступ.'
@@ -1744,14 +1970,86 @@
         ]
       },
       {
-        id: 'p1',
+        id: 'p_asu_2',
+        blockId: 'asu',
+        name: 'Учёт внутренних перемещений',
+        summary: 'Контроль перемещений между складами и точками с мобильным сканированием.',
+        lifecycle: 'active',
+        stage: 'discovery',
+        health: 'on_track',
+        priority: 'medium',
+        sponsor: 'Руководитель логистики',
+        decisionNeeded: '',
+        execution: 'external',
+        vendor: 'Альфа Интеграции',
+        vendorContact: 'Елена Морозова (РП подрядчика)',
+        lead: 'Мария Соколова',
+        leadRole: 'ПМ',
+        targetIso: '2027-03-15',
+        nextDemo: 'После согласования ТЗ',
+        demoThisWeek: false,
+        updatedDaysAgo: 3,
+        updatedLabel: '3 дн. назад',
+        links: [{ label: 'Черновик ТЗ', url: '#' }],
+        milestones: [
+          { title: 'Интервью со складской командой', done: true, date: '22 дек' },
+          { title: 'Согласование оценки подрядчика', done: false, date: '18 янв' }
+        ],
+        updates: [
+          {
+            date: '27 дек',
+            author: 'Мария Соколова (ПМ)',
+            health: 'on_track',
+            text: 'Собрали требования логистики, ждём от Альфа Интеграции финальную оценку по срокам.'
+          }
+        ]
+      },
+      {
+        id: 'p_asu_3',
+        blockId: 'asu',
+        name: 'Выгрузка каталога на маркетплейсы',
+        summary: 'Автоматическое обновление цен и остатков на 2 площадках.',
+        lifecycle: 'paused',
+        stage: 'discovery',
+        health: 'on_track',
+        priority: 'low',
+        sponsor: 'Коммерческий директор',
+        decisionNeeded: '',
+        execution: 'external',
+        vendor: 'КодКрафт',
+        vendorContact: 'Дмитрий Белов (аккаунт-менеджер)',
+        lead: 'Мария Соколова',
+        leadRole: 'ПМ',
+        targetIso: '2027-04-30',
+        nextDemo: 'На паузе до запуска ERP',
+        demoThisWeek: false,
+        updatedDaysAgo: 12,
+        updatedLabel: '12 дн. назад',
+        links: [{ label: 'Оценка подрядчика', url: '#' }],
+        milestones: [
+          { title: 'Оценка сроков и бюджета', done: true, date: '08 дек' },
+          { title: 'Старт разработки после интеграции склада', done: false, date: 'Апр' }
+        ],
+        updates: [
+          {
+            date: '18 дек',
+            author: 'Мария Соколова (ПМ)',
+            health: 'on_track',
+            text: 'Поставили на паузу по решению руководства: сначала закрываем интеграцию склада с ERP.'
+          }
+        ]
+      },
+
+      // === Клиентские сервисы ===
+      {
+        id: 'p_cl_1',
+        blockId: 'client',
         name: 'Мобильное приложение клиента v2',
         summary: 'Новый каталог, быстрый повтор заказа и пуш-уведомления по доставке.',
         lifecycle: 'active',
         stage: 'development',
         health: 'at_risk',
         priority: 'high',
-        department: 'Продажи',
         sponsor: 'Коммерческий директор',
         decisionNeeded: 'Согласовать подключение резервного эквайринга, если основной не ответит до пятницы',
         execution: 'external',
@@ -1761,16 +2059,15 @@
         leadRole: 'ПМ',
         targetIso: '2027-02-15',
         nextDemoDay: 'Чт',
-        nextDemoTime: '14:00',
-        nextDemo: 'Чт, 14:00 · корзина и оплата',
+        nextDemoTime: '15:30',
+        nextDemo: 'Чт, 15:30 · корзина и оплата',
         nextDemoTopic: 'Корзина и оплата',
         demoThisWeek: true,
         updatedDaysAgo: 1,
         updatedLabel: 'вчера',
         links: [
           { label: 'Тестовый стенд', url: '#' },
-          { label: 'Макеты Figma', url: '#' },
-          { label: 'План релиза', url: '#' }
+          { label: 'Макеты Figma', url: '#' }
         ],
         milestones: [
           { title: 'Дизайн и кликабельный прототип', done: true, date: '10 дек' },
@@ -1780,28 +2077,22 @@
         ],
         updates: [
           {
-            date: '28 дек',
+            date: '29 дек',
             author: 'Мария Соколова (ПМ)',
             health: 'at_risk',
-            text: 'Каталог приняли на демо. Есть задержка на 4 дня по оплате: ждём ключи от эквайринга, подрядчик пока переключился на экран профиля.'
-          },
-          {
-            date: '21 дек',
-            author: 'Мария Соколова (ПМ)',
-            health: 'on_track',
-            text: 'Студия Вектор сдала поиск и фильтры, показали руководству на демо — замечаний по UX нет.'
+            text: 'Каталог приняли на демо. Есть задержка на 4 дня по оплате: ждём ключи от эквайринга, подрядчик переключился на экран профиля.'
           }
         ]
       },
       {
-        id: 'p2',
+        id: 'p_cl_2',
+        blockId: 'client',
         name: 'Личный кабинет B2B-партнёров',
         summary: 'Самостоятельное оформление оптовых заявок, акты сверки и история отгрузок.',
         lifecycle: 'active',
         stage: 'testing',
         health: 'on_track',
         priority: 'high',
-        department: 'B2B',
         sponsor: 'Руководитель оптового отдела',
         decisionNeeded: '',
         execution: 'external',
@@ -1828,7 +2119,7 @@
         ],
         updates: [
           {
-            date: '29 дек',
+            date: '30 дек',
             author: 'Мария Соколова (ПМ)',
             health: 'on_track',
             text: 'КодКрафт закрыл все замечания с прошлой недели. Готовим финальное демо для руководства завтра в 11:00.'
@@ -1836,56 +2127,86 @@
         ]
       },
       {
-        id: 'p4',
-        name: 'Внутренний бот для обработки заявок',
-        summary: 'Автоматический разбор входящих обращений сотрудников и маршрутизация по отделам.',
-        lifecycle: 'active',
-        stage: 'development',
+        id: 'p_cl_3',
+        blockId: 'client',
+        name: 'Обновление сайта и формы заявок',
+        summary: 'Новый лендинг с быстрой передачей лидов в CRM без потерь.',
+        lifecycle: 'completed',
+        stage: 'live',
         health: 'on_track',
         priority: 'medium',
-        department: 'Внутренние процессы',
-        sponsor: 'HR и административный отдел',
+        sponsor: 'Руководитель маркетинга',
         decisionNeeded: '',
         execution: 'internal',
         vendor: null,
         vendorContact: null,
         lead: 'Алексей Орлов',
         leadRole: 'Разработчик',
-        targetIso: '2027-01-30',
-        nextDemoDay: 'Пт',
-        nextDemoTime: '16:00',
-        nextDemo: 'Пт, 16:00 · пилотный сценарий',
-        nextDemoTopic: 'Пилотный сценарий',
-        demoThisWeek: true,
-        updatedDaysAgo: 2,
-        updatedLabel: '2 дн. назад',
-        links: [
-          { label: 'Репозиторий', url: '#' },
-          { label: 'Описание сценариев', url: '#' }
-        ],
+        targetIso: '2026-12-18',
+        nextDemo: 'Запущено в прод',
+        demoThisWeek: false,
+        updatedDaysAgo: 5,
+        updatedLabel: '5 дн. назад',
+        links: [{ label: 'Боевой сайт', url: '#' }],
         milestones: [
-          { title: 'Сбор частых запросов от отделов', done: true, date: '12 дек' },
-          { title: 'Базовый бот и классификация', done: true, date: '24 дек' },
-          { title: 'Пилот на отделе продаж', done: false, date: '30 янв' }
+          { title: 'Вёрстка и мобильная адаптация', done: true, date: '10 дек' },
+          { title: 'Интеграция с CRM и запуск', done: true, date: '18 дек' }
         ],
         updates: [
           {
-            date: '27 дек',
+            date: '25 дек',
             author: 'Алексей Орлов (Разраб)',
             health: 'on_track',
-            text: 'Собран рабочий прототип, 8 из 10 типовых заявок разбирает корректно. В пятницу покажу короткое демо.'
+            text: 'Неделя в проде без сбоев, заявки доходят в CRM стабильно. Задача завершена.'
           }
         ]
       },
       {
-        id: 'p5',
+        id: 'p_cl_4',
+        blockId: 'client',
+        name: 'Телефония и запись звонков в CRM',
+        summary: 'Подключение облачной АТС к карточкам клиентов и отчётам отдела продаж.',
+        lifecycle: 'completed',
+        stage: 'live',
+        health: 'on_track',
+        priority: 'high',
+        sponsor: 'Коммерческий директор',
+        decisionNeeded: '',
+        execution: 'external',
+        vendor: 'Альфа Интеграции',
+        vendorContact: 'Елена Морозова (РП подрядчика)',
+        lead: 'Мария Соколова',
+        leadRole: 'ПМ',
+        targetIso: '2026-12-04',
+        nextDemo: 'Принято и закрыто',
+        demoThisWeek: false,
+        updatedDaysAgo: 20,
+        updatedLabel: '20 дн. назад',
+        links: [{ label: 'Акт приёмки', url: '#' }],
+        milestones: [
+          { title: 'Настройка АТС и маршрутов', done: true, date: '22 ноя' },
+          { title: 'Интеграция с CRM и обучение менеджеров', done: true, date: '04 дек' }
+        ],
+        updates: [
+          {
+            date: '10 дек',
+            author: 'Мария Соколова (ПМ)',
+            health: 'on_track',
+            text: 'Работы приняты, отдел продаж перешёл на новую схему звонков.'
+          }
+        ]
+      },
+
+      // === Аналитика и финансы ===
+      {
+        id: 'p_an_1',
+        blockId: 'analytics',
         name: 'Дашборд юнит-экономики для директора',
         summary: 'Сводка по марже, расходам на рекламу и возвратам в одном окне.',
         lifecycle: 'active',
         stage: 'design',
         health: 'on_track',
         priority: 'medium',
-        department: 'Финансы',
         sponsor: 'Финансовый директор',
         decisionNeeded: '',
         execution: 'internal',
@@ -1909,133 +2230,33 @@
         ],
         updates: [
           {
-            date: '26 дек',
+            date: '27 дек',
             author: 'Игорь Титов (Разраб)',
             health: 'on_track',
             text: 'Собрали источники данных, в среду показываем макет финальных показателей финдиректору.'
           }
         ]
-      },
-      {
-        id: 'p7',
-        name: 'Выгрузка каталога на маркетплейсы',
-        summary: 'Автоматическое обновление цен и карточек товаров на 2 площадках.',
-        lifecycle: 'paused',
-        stage: 'discovery',
-        health: 'on_track',
-        priority: 'low',
-        department: 'Продажи',
-        sponsor: 'Коммерческий директор',
-        decisionNeeded: '',
-        execution: 'external',
-        vendor: 'КодКрафт',
-        vendorContact: 'Дмитрий Белов (аккаунт-менеджер)',
-        lead: 'Мария Соколова',
-        leadRole: 'ПМ',
-        targetIso: '2027-04-30',
-        nextDemo: 'На паузе до запуска ERP',
-        demoThisWeek: false,
-        updatedDaysAgo: 12,
-        updatedLabel: '12 дн. назад',
-        links: [{ label: 'Оценка подрядчика', url: '#' }],
-        milestones: [
-          { title: 'Оценка сроков и бюджета', done: true, date: '08 дек' },
-          { title: 'Старт разработки после интеграции склада', done: false, date: 'Апр' }
-        ],
-        updates: [
-          {
-            date: '17 дек',
-            author: 'Мария Соколова (ПМ)',
-            health: 'on_track',
-            text: 'Поставили на паузу по решению руководства: сначала закрываем интеграцию склада с ERP.'
-          }
-        ]
-      },
-      {
-        id: 'p6',
-        name: 'Обновление сайта и формы заявок',
-        summary: 'Новый лендинг с быстрой передачей лидов в CRM без потерь.',
-        lifecycle: 'completed',
-        stage: 'live',
-        health: 'on_track',
-        priority: 'medium',
-        department: 'Продажи',
-        sponsor: 'Руководитель маркетинга',
-        decisionNeeded: '',
-        execution: 'internal',
-        vendor: null,
-        vendorContact: null,
-        lead: 'Алексей Орлов',
-        leadRole: 'Разработчик',
-        targetIso: '2026-12-18',
-        nextDemo: 'Запущено в прод',
-        demoThisWeek: false,
-        updatedDaysAgo: 5,
-        updatedLabel: '5 дн. назад',
-        links: [{ label: 'Боевой сайт', url: '#' }],
-        milestones: [
-          { title: 'Вёрстка и мобильная адаптация', done: true, date: '10 дек' },
-          { title: 'Интеграция с CRM и запуск', done: true, date: '18 дек' }
-        ],
-        updates: [
-          {
-            date: '24 дек',
-            author: 'Алексей Орлов (Разраб)',
-            health: 'on_track',
-            text: 'Неделя в проде без сбоев, заявки доходят в CRM стабильно. Проект завершён.'
-          }
-        ]
-      },
-      {
-        id: 'p8',
-        name: 'Телефония и запись звонков в CRM',
-        summary: 'Подключение облачной АТС к карточкам клиентов и отчётам отдела продаж.',
-        lifecycle: 'completed',
-        stage: 'live',
-        health: 'on_track',
-        priority: 'high',
-        department: 'Продажи',
-        sponsor: 'Коммерческий директор',
-        decisionNeeded: '',
-        execution: 'external',
-        vendor: 'Альфа Интеграции',
-        vendorContact: 'Елена Морозова (РП подрядчика)',
-        lead: 'Мария Соколова',
-        leadRole: 'ПМ',
-        targetIso: '2026-12-04',
-        nextDemo: 'Принято и закрыто',
-        demoThisWeek: false,
-        updatedDaysAgo: 20,
-        updatedLabel: '20 дн. назад',
-        links: [{ label: 'Акт приёмки', url: '#' }],
-        milestones: [
-          { title: 'Настройка АТС и маршрутов', done: true, date: '22 ноя' },
-          { title: 'Интеграция с CRM и обучение менеджеров', done: true, date: '04 дек' }
-        ],
-        updates: [
-          {
-            date: '09 дек',
-            author: 'Мария Соколова (ПМ)',
-            health: 'on_track',
-            text: 'Работы приняты, отдел продаж перешёл на новую схему звонков.'
-          }
-        ]
       }
     ];
 
-    function loadProjects() {
+    function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
+          if (parsed && Array.isArray(parsed.blocks) && Array.isArray(parsed.projects) && parsed.blocks.length) {
+            return parsed;
+          }
         }
       } catch (_) {}
-      return JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+      return {
+        blocks: JSON.parse(JSON.stringify(DEFAULT_BLOCKS)),
+        projects: JSON.parse(JSON.stringify(DEFAULT_PROJECTS))
+      };
     }
 
-    function saveProjects() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(projects)); } catch (_) {}
+    function saveData() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ blocks, projects })); } catch (_) {}
     }
 
     function loadTheme() {
@@ -2046,13 +2267,17 @@
       return 'light';
     }
 
-    let projects = loadProjects();
+    const _initial = loadData();
+    let blocks = _initial.blocks;
+    let projects = _initial.projects;
 
     function resetDemoData() {
       try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      blocks = JSON.parse(JSON.stringify(DEFAULT_BLOCKS));
       projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+      state.blockFilter = 'all';
+      state.collapsedBlocks = {};
       closeDrawer();
-      renderDeptSelect();
       syncControls();
       render();
       showToast('Демо-данные сброшены');
@@ -2062,23 +2287,24 @@
       theme: loadTheme(),
       view: 'table',
       lifecycle: 'active',
+      blockFilter: 'all',
       execFilter: 'all',
-      deptFilter: 'all',
       decisionOnly: false,
       riskOnly: false,
       staleOnly: false,
       search: '',
+      collapsedBlocks: {},
       selectedId: null,
-      // Draft states for drawer update form & create form
       updDraft: null,
-      createDraft: null
+      createDraft: null,
+      createBlockDraft: null
     };
 
     /* ========================
-       CUSTOM ANCHORED DROPDOWN ENGINE (Select + Calendar Date Picker)
+       CUSTOM ANCHORED DROPDOWN ENGINE (Zero Popover API collision!)
        ======================== */
-    let activePopoverKey = null;
-    const popoverRegistry = {};
+    let activeDropdownKey = null;
+    const dropdownRegistry = {};
 
     function chevronSvg() {
       return `<svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
@@ -2089,7 +2315,7 @@
     }
 
     function closeUiDropdown() {
-      activePopoverKey = null;
+      activeDropdownKey = null;
       document.querySelectorAll('.ui-menu').forEach(m => m.classList.add('hidden'));
       document.querySelectorAll('.ui-trigger.is-open').forEach(b => b.classList.remove('is-open'));
     }
@@ -2104,14 +2330,14 @@
       const wasOpen = !menu.classList.contains('hidden');
       closeUiDropdown();
       if (!wasOpen) {
-        activePopoverKey = key;
+        activeDropdownKey = key;
         menu.classList.remove('hidden');
         btn.classList.add('is-open');
       }
     }
 
     function renderCustomSelect({ key, value, options, prefix = '', fullWidth = false, openUp = false, alignRight = false, onSelect }) {
-      popoverRegistry[key] = { type: 'select', value, options, onSelect };
+      dropdownRegistry[key] = { type: 'select', value, options, onSelect };
       const current = options.find(o => o.value === value) || options[0];
       const posCls = `${openUp ? 'bottom-full mb-1.5' : 'top-full mt-1.5'} ${alignRight ? 'right-0' : 'left-0'}`;
       return `
@@ -2143,7 +2369,7 @@
 
     function pickUiOption(e, key, idx) {
       if (e) e.stopPropagation();
-      const cfg = popoverRegistry[key];
+      const cfg = dropdownRegistry[key];
       if (!cfg || !cfg.options[idx]) return;
       const val = cfg.options[idx].value;
       closeUiDropdown();
@@ -2159,7 +2385,7 @@
       const startDow = (first.getDay() + 6) % 7;
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const prevMonthDays = new Date(year, month, 0).getDate();
-      const todayIso = '2026-12-29';
+      const todayIso = '2026-12-30';
 
       const cells = [];
       for (let i = startDow - 1; i >= 0; i--) {
@@ -2206,7 +2432,7 @@
           </div>
           <div class="pt-2 border-t border-[var(--border)] flex items-center gap-1.5">
             <button type="button" onclick="pickDate(event, '${key}', '2027-01-15')" class="flex-1 text-[11px] py-1 rounded-md bg-[var(--content)] hover:text-[var(--primary)] text-[var(--muted-foreground)] cursor-pointer">+2 нед</button>
-            <button type="button" onclick="pickDate(event, '${key}', '2027-01-29')" class="flex-1 text-[11px] py-1 rounded-md bg-[var(--content)] hover:text-[var(--primary)] text-[var(--muted-foreground)] cursor-pointer">+1 мес</button>
+            <button type="button" onclick="pickDate(event, '${key}', '2027-01-30')" class="flex-1 text-[11px] py-1 rounded-md bg-[var(--content)] hover:text-[var(--primary)] text-[var(--muted-foreground)] cursor-pointer">+1 мес</button>
             <button type="button" onclick="pickDate(event, '${key}', '2027-03-31')" class="flex-1 text-[11px] py-1 rounded-md bg-[var(--content)] hover:text-[var(--primary)] text-[var(--muted-foreground)] cursor-pointer">Конец Q1</button>
           </div>
         </div>
@@ -2214,7 +2440,7 @@
     }
 
     function renderDateTrigger({ key, valueIso, fullWidth = false, openUp = false, alignRight = true, onSelect }) {
-      popoverRegistry[key] = { type: 'date', valueIso, onSelect };
+      dropdownRegistry[key] = { type: 'date', valueIso, onSelect };
       const base = /^\d{4}-\d{2}-\d{2}$/.test(valueIso || '') ? new Date(valueIso + 'T12:00:00') : new Date(2027, 0, 20);
       const posCls = `${openUp ? 'bottom-full mb-1.5' : 'top-full mt-1.5'} ${alignRight ? 'right-0' : 'left-0'}`;
       return `
@@ -2235,7 +2461,7 @@
 
     function navCalendar(e, key, y, m) {
       if (e) e.stopPropagation();
-      const cfg = popoverRegistry[key];
+      const cfg = dropdownRegistry[key];
       const wrap = document.querySelector(`[data-dropdown-key="${key}"]`);
       if (!cfg || !wrap) return;
       const menu = wrap.querySelector('.ui-menu');
@@ -2244,18 +2470,18 @@
 
     function pickDate(e, key, iso) {
       if (e) e.stopPropagation();
-      const cfg = popoverRegistry[key];
+      const cfg = dropdownRegistry[key];
       if (!cfg) return;
       closeUiDropdown();
       cfg.onSelect(iso);
     }
 
     document.addEventListener('click', () => {
-      if (activePopoverKey) closeUiDropdown();
+      if (activeDropdownKey) closeUiDropdown();
     });
 
     /* ========================
-       DATA & FILTERING
+       HELPERS & FILTERING
        ======================== */
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -2265,41 +2491,27 @@
       window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
-    function getDepartments() {
-      return [...new Set(projects.map(p => p.department))].sort();
-    }
-
-    function renderDeptSelect() {
-      const mount = document.getElementById('deptSelectMount');
-      if (!mount) return;
-      const opts = [
-        { value: 'all', label: 'Все направления' },
-        ...getDepartments().map(d => ({ value: d, label: d }))
-      ];
-      mount.innerHTML = renderCustomSelect({
-        key: 'toolbar-dept',
-        value: state.deptFilter,
-        options: opts,
-        onSelect: val => { state.deptFilter = val; renderDeptSelect(); render(); }
-      });
+    function getBlock(id) {
+      return blocks.find(b => b.id === id) || { id: 'other', name: 'Прочее', description: '', owner: '—', color: '#64748b' };
     }
 
     function getStage(id) {
       return STAGES.find(s => s.id === id) || { id, label: id, dot: '#94a3b8' };
     }
 
-    function getFilteredProjects() {
+    function getFilteredProjects({ ignoreBlockFilter = false } = {}) {
       return projects
         .filter(p => {
           if (p.lifecycle !== state.lifecycle) return false;
+          if (!ignoreBlockFilter && state.blockFilter !== 'all' && p.blockId !== state.blockFilter) return false;
           if (state.execFilter !== 'all' && p.execution !== state.execFilter) return false;
-          if (state.deptFilter !== 'all' && p.department !== state.deptFilter) return false;
           if (state.decisionOnly && !p.decisionNeeded) return false;
           if (state.riskOnly && p.health === 'on_track') return false;
           if (state.staleOnly && p.updatedDaysAgo < 7) return false;
           if (state.search.trim()) {
             const q = state.search.toLowerCase();
-            const hay = [p.name, p.summary, p.lead, p.vendor || 'своя команда', p.department, p.decisionNeeded || ''].join(' ').toLowerCase();
+            const blk = getBlock(p.blockId);
+            const hay = [blk.name, blk.description, p.name, p.summary, p.lead, p.vendor || 'своя команда', p.decisionNeeded || ''].join(' ').toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -2323,6 +2535,14 @@
       `;
     }
 
+    function renderBlockTag(blockId) {
+      const b = getBlock(blockId);
+      return `<span class="inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-md font-medium" style="background:color-mix(in srgb, ${b.color} 11%, transparent); color:${b.color}; border:1px solid color-mix(in srgb, ${b.color} 22%, transparent)">
+        <span class="status-dot" style="background:${b.color}"></span>
+        <span class="truncate">${b.name}</span>
+      </span>`;
+    }
+
     function renderExecBadge(p) {
       if (p.execution === 'external') {
         return `<span class="inline-flex items-center gap-1 max-w-full text-xs px-2 py-0.5 rounded-md font-medium pill-external" data-tooltip="Подрядчик: ${p.vendor}">
@@ -2341,11 +2561,12 @@
     }
 
     /* ========================
-       MODERN KPI CARDS
+       KPI CARDS
        ======================== */
     function renderKPIs() {
       const activeList = projects.filter(p => p.lifecycle === 'active');
       const active = activeList.length;
+      const activeBlocksCount = new Set(activeList.map(p => p.blockId)).size;
       const external = activeList.filter(p => p.execution === 'external').length;
       const internal = active - external;
       const extPct = active ? Math.round((external / active) * 100) : 0;
@@ -2354,11 +2575,11 @@
 
       const isListOrBoard = state.view === 'table' || state.view === 'board';
       const ensureListView = () => { if (!isListOrBoard) state.view = 'table'; };
-      const noExtraFilters = state.lifecycle === 'active' && state.execFilter === 'all' && !state.decisionOnly && !state.riskOnly && !state.staleOnly && isListOrBoard;
+      const noExtraFilters = state.lifecycle === 'active' && state.blockFilter === 'all' && state.execFilter === 'all' && !state.decisionOnly && !state.riskOnly && !state.staleOnly && isListOrBoard;
 
       const items = [
         {
-          label: 'Активных проектов',
+          label: 'Активных задач',
           value: active,
           accent: 'var(--foreground)',
           iconBg: 'color-mix(in srgb, var(--foreground) 7%, transparent)',
@@ -2371,13 +2592,12 @@
                 <div style="width:${100 - extPct}%; background: var(--border-strong)" class="h-full"></div>
               </div>
               <div class="flex items-center justify-between text-[11px] text-[var(--muted-foreground)]">
-                <span>Свои: ${internal} · Подряд: ${external}</span>
-                <span>Пауза: ${projects.filter(p => p.lifecycle === 'paused').length}</span>
+                <span>${activeBlocksCount} блока · Свои: ${internal} · Подряд: ${external}</span>
               </div>
             </div>
           `,
           active: noExtraFilters,
-          action: () => { ensureListView(); state.lifecycle = 'active'; state.execFilter = 'all'; state.riskOnly = false; state.decisionOnly = false; state.staleOnly = false; syncControls(); render(); }
+          action: () => { ensureListView(); state.lifecycle = 'active'; state.blockFilter = 'all'; state.execFilter = 'all'; state.riskOnly = false; state.decisionOnly = false; state.staleOnly = false; syncControls(); render(); }
         },
         {
           label: 'Ведут подрядчики',
@@ -2422,7 +2642,7 @@
           icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
           footer: `
             <div class="flex items-center justify-between pt-2 text-[11px] text-[var(--muted-foreground)]">
-              <span>${stale > 0 ? 'Нажмите, чтобы отфильтровать' : 'Все проекты в ритме'}</span>
+              <span>${stale > 0 ? 'Нажмите, чтобы отфильтровать' : 'Все задачи в ритме'}</span>
               ${stale > 0 ? `<span class="font-medium" style="color:var(--warning)">Показать →</span>` : ''}
             </div>
           `,
@@ -2464,126 +2684,235 @@
           </button>
         `;
       }).join('');
+
+      const btnCollapse = document.getElementById('btnToggleAllBlocks');
+      if (btnCollapse) {
+        const showBtn = state.view === 'table';
+        btnCollapse.classList.toggle('md:inline-flex', showBtn);
+        btnCollapse.classList.toggle('hidden', true);
+        if (showBtn) {
+          const allCollapsed = blocks.every(b => state.collapsedBlocks[b.id]);
+          btnCollapse.innerHTML = allCollapsed
+            ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><span>Развернуть все блоки</span>`
+            : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg><span>Свернуть все блоки</span>`;
+        }
+      }
+    }
+
+    function renderBlockPills() {
+      const bar = document.getElementById('blockPillsBar');
+      if (!bar) return;
+      const listAllBlocks = getFilteredProjects({ ignoreBlockFilter: true });
+      const total = listAllBlocks.length;
+
+      bar.innerHTML = `
+        <button onclick="setBlockFilter('all')" class="block-pill ${state.blockFilter === 'all' ? 'is-active' : ''}">
+          <span>Все блоки</span>
+          <span class="block-count text-[11px] px-1.5 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] tabular-nums">${total}</span>
+        </button>
+        ${blocks.map(b => {
+          const cnt = listAllBlocks.filter(p => p.blockId === b.id).length;
+          const active = state.blockFilter === b.id;
+          return `
+            <button onclick="setBlockFilter('${b.id}')" class="block-pill ${active ? 'is-active' : ''}">
+              <span class="status-dot" style="background:${b.color}"></span>
+              <span>${b.name}</span>
+              <span class="block-count text-[11px] px-1.5 py-0.5 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] tabular-nums">${cnt}</span>
+            </button>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function toggleBlockCollapse(blockId) {
+      state.collapsedBlocks[blockId] = !state.collapsedBlocks[blockId];
+      render();
+    }
+
+    function toggleAllBlocks() {
+      const allCollapsed = blocks.every(b => state.collapsedBlocks[b.id]);
+      blocks.forEach(b => { state.collapsedBlocks[b.id] = !allCollapsed; });
+      render();
     }
 
     /* ========================
-       TABLE + MOBILE CARDS
+       VIEW 1: GROUPED COLLAPSIBLE BLOCKS (Linear Initiatives -> Projects style)
        ======================== */
-    function renderTable(list) {
-      if (!list.length) {
-        return `<div class="surface-card rounded-xl p-10 text-center text-sm text-[var(--muted-foreground)]">
-          По выбранным фильтрам проектов нет
+    function renderGroupedBlocks(list) {
+      const visibleBlocks = state.blockFilter === 'all'
+        ? blocks
+        : blocks.filter(b => b.id === state.blockFilter);
+
+      const nonEmptyOnly = Boolean(state.search.trim() || state.execFilter !== 'all' || state.decisionOnly || state.riskOnly || state.staleOnly || state.lifecycle !== 'active');
+
+      const sections = visibleBlocks
+        .map(b => ({ block: b, items: list.filter(p => p.blockId === b.id) }))
+        .filter(sec => !nonEmptyOnly || sec.items.length > 0);
+
+      if (!sections.length) {
+        return `<div class="surface-card rounded-2xl p-10 text-center text-sm text-[var(--muted-foreground)]">
+          По выбранным фильтрам задач нет
         </div>`;
       }
 
       return `
-        <!-- Mobile Card List (< 768px) -->
-        <div class="md:hidden space-y-2.5">
-          ${list.map(p => `
-            <div onclick="openDrawer('${p.id}')" class="cursor-pointer surface-card rounded-xl p-3.5 space-y-2.5 card-hover">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5 min-w-0">
-                  ${renderPriorityIcon(p.priority)}
-                  <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--content)] text-[var(--secondary-text)] truncate">${p.department}</span>
-                </div>
-                ${renderHealthBadge(p.health)}
-              </div>
-              <div>
-                <div class="text-sm font-medium text-[var(--foreground)] leading-snug">${p.name}</div>
-                <div class="text-xs text-[var(--muted-foreground)] mt-1 clamp-2">${p.summary}</div>
-              </div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--content)] text-[var(--secondary-text)] inline-flex items-center gap-1.5">
-                  <span class="status-dot" style="background:${getStage(p.stage).dot}"></span>
-                  ${getStage(p.stage).label}
-                </span>
-                ${renderExecBadge(p)}
-              </div>
-              ${p.decisionNeeded ? `
-                <div class="px-2.5 py-1.5 rounded-lg text-xs leading-snug decision-inline">
-                  <span class="font-medium">Нужно решение:</span> ${p.decisionNeeded}
-                </div>
-              ` : ''}
-              <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-                <span class="truncate">${p.lead} · до ${formatShortDate(p.targetIso)}</span>
-                <span class="shrink-0 ${p.lifecycle === 'active' && p.updatedDaysAgo >= 7 ? 'font-medium' : ''}" style="${p.lifecycle === 'active' && p.updatedDaysAgo >= 7 ? 'color: var(--error)' : ''}">
-                  ${p.updatedLabel}
-                </span>
-              </div>
-            </div>
-          `).join('')}
-        </div>
+        <div class="space-y-4">
+          ${sections.map(({ block, items }) => {
+            const isCollapsed = Boolean(state.collapsedBlocks[block.id]);
+            const extCount = items.filter(p => p.execution === 'external').length;
+            const decCount = items.filter(p => p.decisionNeeded).length;
+            const riskCount = items.filter(p => p.health !== 'on_track').length;
 
-        <!-- Desktop Table (>= 768px) -->
-        <div class="hidden md:block surface-card rounded-xl overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse min-w-[880px]">
-              <thead>
-                <tr class="border-b border-[var(--border)] text-[11px] uppercase tracking-wider text-[var(--muted-foreground)] bg-[var(--content)]">
-                  <th class="py-3 px-4 font-semibold">Проект и направление</th>
-                  <th class="py-3 px-3 font-semibold">Стадия</th>
-                  <th class="py-3 px-3 font-semibold">Состояние</th>
-                  <th class="py-3 px-3 font-semibold">Кто разрабатывает</th>
-                  <th class="py-3 px-3 font-semibold">Ответственный</th>
-                  <th class="py-3 px-3 font-semibold">Срок / Демо</th>
-                  <th class="py-3 px-4 font-semibold text-right">Апдейт</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-[var(--border)] text-sm">
-                ${list.map(p => `
-                  <tr onclick="openDrawer('${p.id}')" class="cursor-pointer row-hover transition">
-                    <td class="py-3.5 px-4 max-w-sm">
-                      <div class="flex items-center gap-2">
-                        ${renderPriorityIcon(p.priority)}
-                        <span class="font-medium text-[var(--foreground)] leading-snug">${p.name}</span>
+            return `
+              <section class="surface-card rounded-2xl overflow-hidden">
+                <!-- Block Header -->
+                <div onclick="toggleBlockCollapse('${block.id}')" class="px-4 sm:px-5 py-3.5 bg-[var(--content)] ${isCollapsed ? '' : 'border-b border-[var(--border)]'} flex flex-wrap items-center justify-between gap-3 cursor-pointer select-none hover:bg-[color-mix(in_srgb,var(--foreground)_3%,var(--content))] transition">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <svg class="block-chevron ${isCollapsed ? 'is-collapsed' : ''}" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${block.color}; box-shadow: 0 0 0 3px color-mix(in srgb, ${block.color} 18%, transparent)"></span>
+                    <div class="min-w-0">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h2 class="text-sm font-semibold text-[var(--foreground)] leading-snug">${block.name}</h2>
+                        <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${pluralTasks(items.length)}</span>
+                        ${extCount > 0 ? `<span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">· подряд: ${extCount}</span>` : ''}
                       </div>
-                      <div class="flex items-center gap-2 mt-1 text-xs text-[var(--muted-foreground)] min-w-0">
-                        <span class="px-1.5 py-0.5 rounded bg-[var(--content)] text-[var(--secondary-text)] shrink-0">${p.department}</span>
-                        <span class="truncate min-w-0">${p.summary}</span>
-                      </div>
-                      ${p.decisionNeeded ? `
-                        <div class="mt-2 px-2.5 py-1 rounded-md text-xs decision-inline inline-flex items-center gap-1.5 max-w-full overflow-hidden">
-                          <span class="font-medium shrink-0">Нужно решение:</span>
-                          <span class="truncate min-w-0">${p.decisionNeeded}</span>
+                      ${block.description ? `<p class="text-xs text-[var(--muted-foreground)] truncate max-w-xl mt-0.5 hidden sm:block">${block.description}</p>` : ''}
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
+                    ${decCount > 0 ? `
+                      <span class="inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full font-medium pill-error">
+                        <span class="status-dot" style="background:var(--error)"></span>
+                        ${decCount} ждёт решения
+                      </span>
+                    ` : (riskCount > 0 ? `
+                      <span class="inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full font-medium pill-warning">
+                        <span class="status-dot" style="background:var(--warning)"></span>
+                        ${riskCount} риск
+                      </span>
+                    ` : '')}
+
+                    <button type="button" onclick="openCreateDrawer('${block.id}')" class="btn-secondary text-xs px-2.5 py-1" data-tooltip="Добавить задачу в блок «${block.name}»">
+                      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>
+                      <span class="hidden sm:inline">Задача</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Block Body -->
+                ${isCollapsed ? '' : (items.length ? `
+                  <!-- Mobile Cards (< 768px) -->
+                  <div class="md:hidden divide-y divide-[var(--border)]">
+                    ${items.map(p => `
+                      <div onclick="openDrawer('${p.id}')" class="p-3.5 space-y-2.5 cursor-pointer row-hover transition">
+                        <div class="flex items-center justify-between gap-2">
+                          <div class="flex items-center gap-2 min-w-0">
+                            ${renderPriorityIcon(p.priority)}
+                            <span class="text-sm font-medium text-[var(--foreground)] leading-snug">${p.name}</span>
+                          </div>
+                          ${renderHealthBadge(p.health)}
                         </div>
-                      ` : ''}
-                    </td>
-                    <td class="py-3.5 px-3 whitespace-nowrap align-top">
-                      <span class="text-xs px-2.5 py-1 rounded-md bg-[var(--content)] text-[var(--secondary-text)] inline-flex items-center gap-1.5 mt-0.5">
-                        <span class="status-dot" style="background:${getStage(p.stage).dot}"></span>
-                        ${getStage(p.stage).label}
-                      </span>
-                    </td>
-                    <td class="py-3.5 px-3 whitespace-nowrap align-top">
-                      <div class="mt-0.5">${renderHealthBadge(p.health)}</div>
-                    </td>
-                    <td class="py-3.5 px-3 whitespace-nowrap align-top">
-                      <div class="mt-0.5">${renderExecBadge(p)}</div>
-                    </td>
-                    <td class="py-3.5 px-3 whitespace-nowrap align-top">
-                      <div class="text-xs font-medium text-[var(--foreground)] mt-0.5">${p.lead}</div>
-                      <div class="text-xs text-[var(--muted-foreground)]">${p.leadRole}</div>
-                    </td>
-                    <td class="py-3.5 px-3 whitespace-nowrap align-top">
-                      <div class="text-xs font-medium text-[var(--foreground)] mt-0.5">до ${formatShortDate(p.targetIso)}</div>
-                      <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${p.nextDemo}</div>
-                    </td>
-                    <td class="py-3.5 px-4 whitespace-nowrap text-right align-top">
-                      <span class="text-xs inline-block mt-0.5 ${p.lifecycle === 'active' && p.updatedDaysAgo >= 7 ? 'font-medium' : 'text-[var(--muted-foreground)]'}" style="${p.lifecycle === 'active' && p.updatedDaysAgo >= 7 ? 'color: var(--error)' : ''}">
-                        ${p.updatedLabel}
-                      </span>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
+                        <div class="text-xs text-[var(--muted-foreground)] clamp-2">${p.summary}</div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--content)] text-[var(--secondary-text)] inline-flex items-center gap-1.5">
+                            <span class="status-dot" style="background:${getStage(p.stage).dot}"></span>
+                            ${getStage(p.stage).label}
+                          </span>
+                          ${renderExecBadge(p)}
+                        </div>
+                        ${p.decisionNeeded ? `
+                          <div class="px-2.5 py-1.5 rounded-lg text-xs leading-snug decision-inline">
+                            <span class="font-medium">Нужно решение:</span> ${p.decisionNeeded}
+                          </div>
+                        ` : ''}
+                        <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pt-1">
+                          <span class="truncate">${p.lead} · до ${formatShortDate(p.targetIso)}</span>
+                          <span class="shrink-0 ${p.lifecycle === 'active' && p.updatedDaysAgo >= 7 ? 'font-medium' : ''}" style="${p.lifecycle === 'active' && p.updatedDaysAgo >= 7 ? 'color: var(--error)' : ''}">${p.updatedLabel}</span>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+
+                  <!-- Desktop Aligned Table (>= 768px) -->
+                  <div class="hidden md:block overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[880px] table-fixed">
+                      <colgroup>
+                        <col style="width: 34%" />
+                        <col style="width: 13%" />
+                        <col style="width: 11%" />
+                        <col style="width: 16%" />
+                        <col style="width: 11%" />
+                        <col style="width: 15%" />
+                      </colgroup>
+                      <thead>
+                        <tr class="border-b border-[var(--border)] text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">
+                          <th class="py-2.5 px-5 font-medium">Задача</th>
+                          <th class="py-2.5 px-3 font-medium">Стадия</th>
+                          <th class="py-2.5 px-3 font-medium">Состояние</th>
+                          <th class="py-2.5 px-3 font-medium">Разработка</th>
+                          <th class="py-2.5 px-3 font-medium">Ведёт</th>
+                          <th class="py-2.5 px-5 font-medium text-right">Срок / Апдейт</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-[var(--border)] text-sm">
+                        ${items.map(p => `
+                          <tr onclick="openDrawer('${p.id}')" class="cursor-pointer row-hover transition">
+                            <td class="py-3.5 px-5 align-top">
+                              <div class="flex items-center gap-2 min-w-0">
+                                ${renderPriorityIcon(p.priority)}
+                                <span class="font-medium text-[var(--foreground)] leading-snug truncate">${p.name}</span>
+                              </div>
+                              <div class="text-xs text-[var(--muted-foreground)] mt-1 truncate">${p.summary}</div>
+                              ${p.decisionNeeded ? `
+                                <div class="mt-2 px-2.5 py-1 rounded-md text-xs decision-inline inline-flex items-center gap-1.5 max-w-full overflow-hidden">
+                                  <span class="font-medium shrink-0">Решение:</span>
+                                  <span class="truncate min-w-0">${p.decisionNeeded}</span>
+                                </div>
+                              ` : ''}
+                            </td>
+                            <td class="py-3.5 px-3 whitespace-nowrap align-top">
+                              <span class="text-xs px-2.5 py-1 rounded-md bg-[var(--content)] text-[var(--secondary-text)] inline-flex items-center gap-1.5 mt-0.5">
+                                <span class="status-dot" style="background:${getStage(p.stage).dot}"></span>
+                                ${getStage(p.stage).label}
+                              </span>
+                            </td>
+                            <td class="py-3.5 px-3 whitespace-nowrap align-top">
+                              <div class="mt-0.5">${renderHealthBadge(p.health)}</div>
+                            </td>
+                            <td class="py-3.5 px-3 align-top">
+                              <div class="mt-0.5 max-w-full overflow-hidden">${renderExecBadge(p)}</div>
+                            </td>
+                            <td class="py-3.5 px-3 whitespace-nowrap align-top">
+                              <div class="text-xs font-medium text-[var(--foreground)] mt-0.5 truncate">${p.lead}</div>
+                              <div class="text-xs text-[var(--muted-foreground)]">${p.leadRole}</div>
+                            </td>
+                            <td class="py-3.5 px-5 whitespace-nowrap text-right align-top">
+                              <div class="text-xs font-medium text-[var(--foreground)] mt-0.5">до ${formatShortDate(p.targetIso)}</div>
+                              <div class="text-xs mt-0.5 ${p.lifecycle === 'active' && p.updatedDaysAgo >= 7 ? 'font-medium' : 'text-[var(--muted-foreground)]'}" style="${p.lifecycle === 'active' && p.updatedDaysAgo >= 7 ? 'color: var(--error)' : ''}">
+                                ${p.updatedLabel}
+                              </div>
+                            </td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                ` : `
+                  <div class="px-5 py-6 text-xs text-[var(--muted-foreground)] flex items-center justify-between">
+                    <span>В этом блоке пока нет задач со статусом «${LIFECYCLES.find(l => l.id === state.lifecycle).label}».</span>
+                    <button type="button" onclick="openCreateDrawer('${block.id}')" class="text-[var(--link)] hover:underline cursor-pointer">+ Добавить первую</button>
+                  </div>
+                `)}
+              </section>
+            `;
+          }).join('')}
         </div>
       `;
     }
 
     /* ========================
-       5-COLUMN EQUAL BOARD
+       VIEW 2: 5-COLUMN EQUAL BOARD
        ======================== */
     function renderBoard(list) {
       return `
@@ -2601,38 +2930,42 @@
                     <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums shrink-0">${col.length}</span>
                   </div>
                   <div class="space-y-2 flex-1">
-                    ${col.length ? col.map(p => `
-                      <div onclick="openDrawer('${p.id}')" class="min-w-0 w-full overflow-hidden cursor-pointer surface-card rounded-lg p-2.5 space-y-2 card-hover">
-                        <div class="flex items-center justify-between gap-1.5 min-w-0">
-                          <div class="flex items-center gap-1.5 min-w-0">
-                            ${renderPriorityIcon(p.priority)}
-                            <span class="text-xs text-[var(--muted-foreground)] truncate">${p.department}</span>
+                    ${col.length ? col.map(p => {
+                      const blk = getBlock(p.blockId);
+                      return `
+                        <div onclick="openDrawer('${p.id}')" class="min-w-0 w-full overflow-hidden cursor-pointer surface-card rounded-lg p-2.5 space-y-2 card-hover">
+                          <div class="flex items-center justify-between gap-1.5 min-w-0">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                              ${renderPriorityIcon(p.priority)}
+                              <span class="status-dot shrink-0" style="background:${blk.color}"></span>
+                              <span class="text-xs font-medium truncate" style="color:${blk.color}">${blk.name}</span>
+                            </div>
+                            <span class="status-dot shrink-0" data-tooltip="${HEALTH[p.health].label}" style="background: ${HEALTH[p.health].dot}"></span>
                           </div>
-                          <span class="status-dot shrink-0" data-tooltip="${HEALTH[p.health].label}" style="background: ${HEALTH[p.health].dot}"></span>
-                        </div>
-                        <div class="text-[13px] font-medium leading-snug break-words">${p.name}</div>
-                        <div class="min-w-0">
-                          ${p.execution === 'external'
-                            ? `<div class="inline-flex items-center gap-1 max-w-full text-xs px-2 py-0.5 rounded-md font-medium pill-external overflow-hidden" data-tooltip="Подрядчик: ${p.vendor}">
-                                 <span class="shrink-0 opacity-75">Подряд ·</span>
-                                 <span class="truncate min-w-0">${p.vendor}</span>
-                               </div>`
-                            : `<div class="inline-flex items-center max-w-full text-xs px-2 py-0.5 rounded-md font-medium pill-internal overflow-hidden">
-                                 <span class="truncate min-w-0">Своя команда</span>
-                               </div>`
-                          }
-                        </div>
-                        ${p.decisionNeeded ? `
-                          <div class="px-2 py-1.5 rounded-md text-xs leading-snug decision-inline overflow-hidden" data-tooltip="${p.decisionNeeded}">
-                            <div class="clamp-2"><span class="font-medium">Решение:</span> ${p.decisionNeeded}</div>
+                          <div class="text-[13px] font-medium leading-snug break-words">${p.name}</div>
+                          <div class="min-w-0">
+                            ${p.execution === 'external'
+                              ? `<div class="inline-flex items-center gap-1 max-w-full text-xs px-2 py-0.5 rounded-md font-medium pill-external overflow-hidden" data-tooltip="Подрядчик: ${p.vendor}">
+                                   <span class="shrink-0 opacity-75">Подряд ·</span>
+                                   <span class="truncate min-w-0">${p.vendor}</span>
+                                 </div>`
+                              : `<div class="inline-flex items-center max-w-full text-xs px-2 py-0.5 rounded-md font-medium pill-internal overflow-hidden">
+                                   <span class="truncate min-w-0">Своя команда</span>
+                                 </div>`
+                            }
                           </div>
-                        ` : ''}
-                        <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-1.5 text-xs text-[var(--muted-foreground)] min-w-0">
-                          <span class="truncate min-w-0">${p.lead}</span>
-                          <span class="shrink-0 tabular-nums">${formatShortDate(p.targetIso)}</span>
+                          ${p.decisionNeeded ? `
+                            <div class="px-2 py-1.5 rounded-md text-xs leading-snug decision-inline overflow-hidden" data-tooltip="${p.decisionNeeded}">
+                              <div class="clamp-2"><span class="font-medium">Решение:</span> ${p.decisionNeeded}</div>
+                            </div>
+                          ` : ''}
+                          <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-1.5 text-xs text-[var(--muted-foreground)] min-w-0">
+                            <span class="truncate min-w-0">${p.lead}</span>
+                            <span class="shrink-0 tabular-nums">${formatShortDate(p.targetIso)}</span>
+                          </div>
                         </div>
-                      </div>
-                    `).join('') : `<div class="text-xs text-[var(--muted-foreground)] text-center py-8 opacity-65">Пусто</div>`}
+                      `;
+                    }).join('') : `<div class="text-xs text-[var(--muted-foreground)] text-center py-8 opacity-65">Пусто</div>`}
                   </div>
                 </div>
               `;
@@ -2643,7 +2976,7 @@
     }
 
     /* ========================
-       CLEAN EDITORIAL WEEKLY DIGEST
+       VIEW 3: EDITORIAL WEEKLY DIGEST
        ======================== */
     function renderDigest() {
       const activeList = projects.filter(p => p.lifecycle === 'active');
@@ -2656,7 +2989,6 @@
 
       return `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <!-- Left 8 columns: Decisions + Weekly Updates -->
           <div class="lg:col-span-8 space-y-5">
 
             <!-- Panel 1: Decisions Needed -->
@@ -2675,28 +3007,33 @@
 
               ${needDecision.length ? `
                 <div class="divide-y divide-[var(--border)]">
-                  ${needDecision.map(p => `
-                    <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[var(--content)]/40 transition" style="border-left: 3px solid var(--error)">
-                      <div class="space-y-1 min-w-0">
-                        <div class="text-sm font-medium text-[var(--foreground)] leading-snug">${p.decisionNeeded}</div>
-                        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--muted-foreground)]">
-                          <span class="text-[var(--secondary-text)]">${p.name}</span>
-                          <span>·</span>
-                          <span>${p.execution === 'external' ? `Подряд: ${p.vendor}` : 'Своя команда'}</span>
-                          <span>·</span>
-                          <span>Запросил ${p.lead}</span>
+                  ${needDecision.map(p => {
+                    const blk = getBlock(p.blockId);
+                    return `
+                      <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[var(--content)]/40 transition" style="border-left: 3px solid var(--error)">
+                        <div class="space-y-1 min-w-0">
+                          <div class="text-sm font-medium text-[var(--foreground)] leading-snug">${p.decisionNeeded}</div>
+                          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--muted-foreground)]">
+                            <span class="inline-flex items-center gap-1 font-medium" style="color:${blk.color}"><span class="status-dot" style="background:${blk.color}"></span>${blk.name}</span>
+                            <span>·</span>
+                            <span class="text-[var(--secondary-text)]">${p.name}</span>
+                            <span>·</span>
+                            <span>${p.execution === 'external' ? `Подряд: ${p.vendor}` : 'Своя команда'}</span>
+                            <span>·</span>
+                            <span>${p.lead}</span>
+                          </div>
                         </div>
+                        <button onclick="openDrawer('${p.id}')" class="btn-secondary text-xs px-3 py-1.5 shrink-0">
+                          Открыть →
+                        </button>
                       </div>
-                      <button onclick="openDrawer('${p.id}')" class="btn-secondary text-xs px-3 py-1.5 shrink-0">
-                        Открыть →
-                      </button>
-                    </div>
-                  `).join('')}
+                    `;
+                  }).join('')}
                 </div>
-              ` : `<div class="px-5 py-6 text-xs text-[var(--muted-foreground)]">Сейчас нет проектов, заблокированных ожиданием решения.</div>`}
+              ` : `<div class="px-5 py-6 text-xs text-[var(--muted-foreground)]">Сейчас нет задач, заблокированных ожиданием решения.</div>`}
             </section>
 
-            <!-- Panel 2: Weekly Updates Feed -->
+            <!-- Panel 2: Weekly Updates -->
             <section class="surface-card rounded-2xl overflow-hidden">
               <div class="px-5 py-3.5 bg-[var(--content)] border-b border-[var(--border)] flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
@@ -2705,18 +3042,21 @@
                   </span>
                   <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--foreground)]">Обновления за 7 дней</h2>
                 </div>
-                <span class="text-xs text-[var(--muted-foreground)]">${freshUpdates.length} проектов</span>
+                <span class="text-xs text-[var(--muted-foreground)]">${pluralTasks(freshUpdates.length)}</span>
               </div>
 
               <div class="divide-y divide-[var(--border)]">
                 ${freshUpdates.map(p => {
                   const u = p.updates[0];
                   const h = HEALTH[u.health];
+                  const blk = getBlock(p.blockId);
                   return `
                     <div onclick="openDrawer('${p.id}')" class="px-5 py-4 cursor-pointer row-hover transition space-y-2">
                       <div class="flex items-baseline justify-between gap-3">
                         <div class="flex items-center gap-2 min-w-0">
                           <span class="status-dot" style="background:${h.dot}" data-tooltip="${h.label}"></span>
+                          <span class="text-xs font-medium shrink-0" style="color:${blk.color}">${blk.name}</span>
+                          <span class="text-xs text-[var(--muted-foreground)]">·</span>
                           <span class="text-sm font-medium text-[var(--foreground)] truncate">${p.name}</span>
                         </div>
                         <span class="text-xs text-[var(--muted-foreground)] shrink-0">${p.updatedLabel}</span>
@@ -2738,10 +3078,9 @@
             </section>
           </div>
 
-          <!-- Right 4 columns: Upcoming Demos + Stale Projects -->
           <div class="lg:col-span-4 space-y-5">
 
-            <!-- Panel 3: Upcoming Demos (Clean Agenda) -->
+            <!-- Panel 3: Upcoming Demos -->
             <section class="surface-card rounded-2xl overflow-hidden">
               <div class="px-5 py-3.5 bg-[var(--content)] border-b border-[var(--border)] flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
@@ -2754,23 +3093,27 @@
               </div>
 
               <div class="divide-y divide-[var(--border)]">
-                ${demos.map(p => `
-                  <div onclick="openDrawer('${p.id}')" class="px-5 py-3.5 cursor-pointer row-hover transition flex items-start gap-3">
-                    <div class="w-16 shrink-0 text-center rounded-lg py-1.5 px-1 bg-[var(--content)] border border-[var(--border)]">
-                      <div class="text-[11px] font-semibold" style="color:var(--primary)">${p.nextDemoDay || 'Скоро'}</div>
-                      <div class="text-[11px] text-[var(--muted-foreground)] tabular-nums">${p.nextDemoTime || '—'}</div>
+                ${demos.map(p => {
+                  const blk = getBlock(p.blockId);
+                  return `
+                    <div onclick="openDrawer('${p.id}')" class="px-5 py-3.5 cursor-pointer row-hover transition flex items-start gap-3">
+                      <div class="w-16 shrink-0 text-center rounded-lg py-1.5 px-1 bg-[var(--content)] border border-[var(--border)]">
+                        <div class="text-[11px] font-semibold" style="color:var(--primary)">${p.nextDemoDay || 'Скоро'}</div>
+                        <div class="text-[11px] text-[var(--muted-foreground)] tabular-nums">${p.nextDemoTime || '—'}</div>
+                      </div>
+                      <div class="min-w-0 space-y-0.5">
+                        <div class="text-[11px] font-medium" style="color:${blk.color}">${blk.name}</div>
+                        <div class="text-[13px] font-medium text-[var(--foreground)] leading-snug">${p.name}</div>
+                        <div class="text-xs text-[var(--secondary-text)]">${p.nextDemoTopic || p.nextDemo}</div>
+                        <div class="text-xs text-[var(--muted-foreground)]">${p.lead} · ${p.execution === 'external' ? p.vendor : 'Своя команда'}</div>
+                      </div>
                     </div>
-                    <div class="min-w-0 space-y-0.5">
-                      <div class="text-[13px] font-medium text-[var(--foreground)] leading-snug">${p.name}</div>
-                      <div class="text-xs text-[var(--secondary-text)]">${p.nextDemoTopic || p.nextDemo}</div>
-                      <div class="text-xs text-[var(--muted-foreground)]">${p.lead} · ${p.execution === 'external' ? p.vendor : 'Своя команда'}</div>
-                    </div>
-                  </div>
-                `).join('')}
+                  `;
+                }).join('')}
               </div>
             </section>
 
-            <!-- Panel 4: Stale Projects -->
+            <!-- Panel 4: Stale -->
             <section class="surface-card rounded-2xl overflow-hidden">
               <div class="px-5 py-3.5 bg-[var(--content)] border-b border-[var(--border)] flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
@@ -2783,21 +3126,25 @@
               </div>
 
               <div class="p-4 space-y-3">
-                ${stale.length ? stale.map(p => `
-                  <div class="space-y-2.5">
-                    <div class="flex items-start justify-between gap-2">
-                      <div>
-                        <div class="text-[13px] font-medium text-[var(--foreground)]">${p.name}</div>
-                        <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Ведёт: ${p.lead}</div>
+                ${stale.length ? stale.map(p => {
+                  const blk = getBlock(p.blockId);
+                  return `
+                    <div class="space-y-2.5">
+                      <div class="flex items-start justify-between gap-2">
+                        <div>
+                          <div class="text-[11px] font-medium" style="color:${blk.color}">${blk.name}</div>
+                          <div class="text-[13px] font-medium text-[var(--foreground)]">${p.name}</div>
+                          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Ведёт: ${p.lead}</div>
+                        </div>
+                        <span class="text-xs font-medium shrink-0" style="color:var(--error)">${p.updatedLabel}</span>
                       </div>
-                      <span class="text-xs font-medium shrink-0" style="color:var(--error)">${p.updatedLabel}</span>
+                      <button onclick="sendReminder('${p.id}')" class="btn-secondary w-full text-xs py-2 px-3">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                        <span>Напомнить в Telegram</span>
+                      </button>
                     </div>
-                    <button onclick="sendReminder('${p.id}')" class="btn-secondary w-full text-xs py-2 px-3">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-                      <span>Напомнить в Telegram</span>
-                    </button>
-                  </div>
-                `).join('') : `<p class="text-xs text-[var(--muted-foreground)]">Все активные проекты обновлены на этой неделе.</p>`}
+                  `;
+                }).join('') : `<p class="text-xs text-[var(--muted-foreground)]">Все активные задачи обновлены на этой неделе.</p>`}
                 <p class="text-[11px] text-[var(--muted-foreground)] pt-3 border-t border-[var(--border)] leading-relaxed">
                   Авто-напоминание ведущим можно настроить по расписанию (например, каждый четверг в 16:00).
                 </p>
@@ -2815,55 +3162,126 @@
     }
 
     /* ========================
-       DRAWERS (VIEW/UPDATE + CREATE)
+       DRAWERS: CREATE BLOCK / CREATE TASK / TASK DETAILS
        ======================== */
-    function openDrawer(id) {
-      closeUiDropdown();
-      state.selectedId = id;
-      const p = projects.find(x => x.id === id);
-      if (p) {
-        state.updDraft = {
-          lifecycle: p.lifecycle,
-          stage: p.stage,
-          health: p.health,
-          text: '',
-          decisionChecked: Boolean(p.decisionNeeded),
-          decisionText: p.decisionNeeded || ''
-        };
-      }
-      renderDrawer();
-      document.getElementById('drawerOverlay').classList.remove('hidden');
-    }
-
-    function syncUpdInputs() {
-      const d = state.updDraft;
-      if (!d) return;
-      const t = document.getElementById('updText');
-      const chk = document.getElementById('updDecisionCheck');
-      const dt = document.getElementById('updDecisionText');
-      if (t) d.text = t.value;
-      if (chk) d.decisionChecked = chk.checked;
-      if (dt) d.decisionText = dt.value;
-    }
-
     function closeDrawer() {
       closeUiDropdown();
       state.selectedId = null;
       state.updDraft = null;
       state.createDraft = null;
+      state.createBlockDraft = null;
       document.getElementById('drawerOverlay').classList.add('hidden');
     }
 
-    function openCreateDrawer() {
+    function openCreateBlockDrawer() {
       closeUiDropdown();
       state.selectedId = null;
+      state.createDraft = null;
+      state.createBlockDraft = {
+        name: '',
+        description: '',
+        owner: 'Мария Соколова',
+        color: '#8b5cf6'
+      };
+      renderCreateBlockDrawer();
+      document.getElementById('drawerOverlay').classList.remove('hidden');
+      setTimeout(() => document.getElementById('newBlockName')?.focus(), 50);
+    }
+
+    function syncBlockInputs() {
+      const d = state.createBlockDraft;
+      if (!d) return;
+      const n = document.getElementById('newBlockName');
+      const desc = document.getElementById('newBlockDesc');
+      const own = document.getElementById('newBlockOwner');
+      if (n) d.name = n.value;
+      if (desc) d.description = desc.value;
+      if (own) d.owner = own.value;
+    }
+
+    function renderCreateBlockDrawer() {
+      const d = state.createBlockDraft;
+      if (!d) return;
+      document.getElementById('drawerContent').innerHTML = `
+        <div class="p-5 border-b border-[var(--border)] bg-[var(--card)] sticky top-0 z-10 flex items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-semibold leading-snug">Новый основной блок</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Крупное направление (например: ИИ, АСУ, Маркетинг), внутри которого живут задачи</p>
+          </div>
+          <button onclick="closeDrawer()" class="btn-secondary text-xs px-2.5 py-1.5">Закрыть</button>
+        </div>
+
+        <form onsubmit="submitNewBlock(event)" class="p-5 space-y-4 flex-1 text-xs">
+          <div class="space-y-1.5">
+            <label class="font-medium text-[var(--foreground)] block">Название блока *</label>
+            <input id="newBlockName" required type="text" value="${d.name.replace(/"/g, '&quot;')}" placeholder="Например: Инфраструктура или 1С / Учёт" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="font-medium text-[var(--foreground)] block">Короткое описание</label>
+            <input id="newBlockDesc" type="text" value="${d.description.replace(/"/g, '&quot;')}" placeholder="Какие задачи входят в этот блок" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="font-medium text-[var(--foreground)] block">Куратор блока</label>
+            <input id="newBlockOwner" type="text" value="${d.owner.replace(/"/g, '&quot;')}" placeholder="Кто отвечает за направление" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="font-medium text-[var(--foreground)] block">Цвет метки</label>
+            <div class="flex flex-wrap gap-2">
+              ${BLOCK_COLORS.map(c => `
+                <button type="button" onclick="syncBlockInputs(); state.createBlockDraft.color='${c.id}'; renderCreateBlockDrawer()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border transition cursor-pointer ${d.color === c.id ? 'border-[var(--primary)] bg-[var(--content)] text-[var(--foreground)] font-medium' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]'}">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background:${c.id}"></span>
+                  <span>${c.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[var(--border)] flex items-center justify-end gap-2">
+            <button type="button" onclick="closeDrawer()" class="btn-secondary text-xs px-3.5 py-2">Отмена</button>
+            <button type="submit" class="btn-primary text-xs px-4 py-2">Создать блок</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function submitNewBlock(e) {
+      e.preventDefault();
+      syncBlockInputs();
+      const d = state.createBlockDraft;
+      if (!d || !d.name.trim()) return;
+      const id = 'blk_' + Date.now();
+      blocks.push({
+        id,
+        name: d.name.trim(),
+        description: d.description.trim() || 'Направление портфеля',
+        owner: d.owner.trim() || 'Руководство',
+        color: d.color
+      });
+      state.blockFilter = 'all';
+      state.lifecycle = 'active';
+      if (state.view === 'digest') state.view = 'table';
+      closeDrawer();
+      syncControls();
+      render();
+      saveData();
+      showToast(`Блок «${d.name.trim()}» добавлен`);
+    }
+
+    function openCreateDrawer(presetBlockId) {
+      closeUiDropdown();
+      state.selectedId = null;
+      state.createBlockDraft = null;
+      const defaultBlock = presetBlockId || (state.blockFilter !== 'all' ? state.blockFilter : (blocks[0] && blocks[0].id) || 'ai');
       state.createDraft = {
+        blockId: defaultBlock,
         name: '',
         summary: '',
         priority: 'medium',
         stage: 'discovery',
         targetIso: '2027-03-30',
-        department: 'Продажи',
         sponsor: '',
         execution: 'internal',
         vendor: '',
@@ -2893,21 +3311,31 @@
     function renderCreateDrawer() {
       const d = state.createDraft;
       if (!d) return;
-      const depts = [...new Set([...getDepartments(), 'Продажи', 'B2B', 'Склад и логистика', 'Финансы', 'Внутренние процессы'])].sort();
 
       document.getElementById('drawerContent').innerHTML = `
         <div class="p-5 border-b border-[var(--border)] bg-[var(--card)] sticky top-0 z-10 flex items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-semibold leading-snug">Новый проект</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Базовая карточка — этапы и ссылки можно дополнить позже</p>
+            <h2 class="text-lg font-semibold leading-snug">Новая задача</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Добавьте задачу внутрь одного из основных блоков (ИИ, АСУ и т.д.)</p>
           </div>
           <button onclick="closeDrawer()" class="btn-secondary text-xs px-2.5 py-1.5">Закрыть</button>
         </div>
 
         <form id="createProjectForm" onsubmit="submitNewProject(event)" class="p-5 space-y-4 flex-1 text-xs">
           <div class="space-y-1.5">
-            <label class="font-medium text-[var(--foreground)] block">Название проекта *</label>
-            <input id="newName" required type="text" value="${d.name.replace(/"/g, '&quot;')}" placeholder="Например: Интеграция с курьерской службой" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <label class="font-medium text-[var(--foreground)] block">Основной блок *</label>
+            ${renderCustomSelect({
+              key: 'create-block',
+              value: d.blockId,
+              fullWidth: true,
+              options: blocks.map(b => ({ value: b.id, label: b.name, dot: b.color })),
+              onSelect: val => { syncCreateTextInputs(); state.createDraft.blockId = val; renderCreateDrawer(); }
+            })}
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="font-medium text-[var(--foreground)] block">Название задачи *</label>
+            <input id="newName" required type="text" value="${d.name.replace(/"/g, '&quot;')}" placeholder="Например: Автоматизация сверки накладных" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
           </div>
 
           <div class="space-y-1.5">
@@ -2948,23 +3376,6 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="space-y-1.5">
-              <label class="font-medium text-[var(--foreground)] block">Направление</label>
-              ${renderCustomSelect({
-                key: 'create-dept',
-                value: d.department,
-                fullWidth: true,
-                options: depts.map(dep => ({ value: dep, label: dep })),
-                onSelect: val => { syncCreateTextInputs(); state.createDraft.department = val; renderCreateDrawer(); }
-              })}
-            </div>
-            <div class="space-y-1.5">
-              <label class="font-medium text-[var(--foreground)] block">Заказчик от бизнеса</label>
-              <input id="newSponsor" type="text" value="${d.sponsor.replace(/"/g, '&quot;')}" placeholder="Коммерческий директор" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
-            </div>
-          </div>
-
           <div class="surface-card rounded-xl p-3.5 space-y-3">
             <div class="font-medium text-[var(--foreground)]">Кто разрабатывает</div>
             <div class="grid grid-cols-2 gap-2">
@@ -2998,14 +3409,20 @@
             </div>
           </div>
 
-          <div class="space-y-1.5">
-            <label class="font-medium text-[var(--foreground)] block">Ближайшее демо (опционально)</label>
-            <input id="newNextDemo" type="text" value="${d.nextDemo.replace(/"/g, '&quot;')}" placeholder="Например: Пт, 15:00 · прототип" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1.5">
+              <label class="font-medium text-[var(--foreground)] block">Заказчик от бизнеса</label>
+              <input id="newSponsor" type="text" value="${d.sponsor.replace(/"/g, '&quot;')}" placeholder="Например: Операционный директор" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div class="space-y-1.5">
+              <label class="font-medium text-[var(--foreground)] block">Ближайшее демо</label>
+              <input id="newNextDemo" type="text" value="${d.nextDemo.replace(/"/g, '&quot;')}" placeholder="Например: Пт, 15:00 · прототип" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
           </div>
 
           <div class="pt-3 border-t border-[var(--border)] flex items-center justify-end gap-2">
             <button type="button" onclick="closeDrawer()" class="btn-secondary text-xs px-3.5 py-2">Отмена</button>
-            <button type="submit" class="btn-primary text-xs px-4 py-2">Создать проект</button>
+            <button type="submit" class="btn-primary text-xs px-4 py-2">Создать задачу</button>
           </div>
         </form>
       `;
@@ -3022,19 +3439,19 @@
         return;
       }
 
-      const id = 'p' + Date.now();
+      const id = 'p_' + Date.now();
       const lead = d.lead.trim() || 'Мария Соколова';
       const nextDemo = d.nextDemo.trim();
 
       projects.unshift({
         id,
+        blockId: d.blockId,
         name: d.name.trim(),
-        summary: d.summary.trim() || 'Описание проекта добавится позже.',
+        summary: d.summary.trim() || 'Описание задачи добавится позже.',
         lifecycle: 'active',
         stage: d.stage,
         health: 'on_track',
         priority: d.priority,
-        department: d.department || 'Общее',
         sponsor: d.sponsor.trim() || 'Руководство',
         decisionNeeded: '',
         execution: d.execution,
@@ -3056,26 +3473,67 @@
           date: 'Сегодня',
           author: `${lead} (${d.leadRole})`,
           health: 'on_track',
-          text: 'Проект добавлен в портфель.'
+          text: `Задача добавлена в блок «${getBlock(d.blockId).name}».`
         }]
       });
 
       state.lifecycle = 'active';
+      state.collapsedBlocks[d.blockId] = false;
       if (state.view === 'digest') state.view = 'table';
-      renderDeptSelect();
       syncControls();
       render();
       openDrawer(id);
-      saveProjects();
-      showToast(`Проект «${d.name.trim()}» создан`);
+      saveData();
+      showToast(`Задача «${d.name.trim()}» создана`);
+    }
+
+    function openDrawer(id) {
+      closeUiDropdown();
+      state.selectedId = id;
+      state.createDraft = null;
+      state.createBlockDraft = null;
+      const p = projects.find(x => x.id === id);
+      if (p) {
+        state.updDraft = {
+          lifecycle: p.lifecycle,
+          stage: p.stage,
+          health: p.health,
+          text: '',
+          decisionChecked: Boolean(p.decisionNeeded),
+          decisionText: p.decisionNeeded || ''
+        };
+      }
+      renderDrawer();
+      document.getElementById('drawerOverlay').classList.remove('hidden');
+    }
+
+    function syncUpdInputs() {
+      const d = state.updDraft;
+      if (!d) return;
+      const t = document.getElementById('updText');
+      const chk = document.getElementById('updDecisionCheck');
+      const dt = document.getElementById('updDecisionText');
+      if (t) d.text = t.value;
+      if (chk) d.decisionChecked = chk.checked;
+      if (dt) d.decisionText = dt.value;
     }
 
     function changePriority(id, prio) {
       const p = projects.find(x => x.id === id);
       if (!p || p.priority === prio) return;
       p.priority = prio;
-      saveProjects();
+      saveData();
       showToast(`Срочность изменена: ${PRIORITY[prio].label}`);
+      render();
+      renderDrawer();
+    }
+
+    function changeBlock(id, blockId) {
+      const p = projects.find(x => x.id === id);
+      if (!p || p.blockId === blockId) return;
+      p.blockId = blockId;
+      saveData();
+      showToast(`Перенесено в блок «${getBlock(blockId).name}»`);
       render();
       renderDrawer();
     }
@@ -3084,7 +3542,7 @@
       const p = projects.find(x => x.id === id);
       if (!p) return;
       p.targetIso = iso;
-      saveProjects();
+      saveData();
       showToast(`Плановый срок обновлён: ${formatFullDate(iso)}`);
       render();
       renderDrawer();
@@ -3094,7 +3552,7 @@
       const p = projects.find(x => x.id === id);
       if (!p || !p.milestones[idx]) return;
       p.milestones[idx].done = !p.milestones[idx].done;
-      saveProjects();
+      saveData();
       renderDrawer();
     }
 
@@ -3102,7 +3560,11 @@
       const p = projects.find(x => x.id === id);
       if (!p) return;
       p.decisionNeeded = '';
-      saveProjects();
+      if (state.updDraft) {
+        state.updDraft.decisionChecked = false;
+        state.updDraft.decisionText = '';
+      }
+      saveData();
       showToast('Вопрос отмечен как решённый');
       render();
       renderDrawer();
@@ -3111,7 +3573,7 @@
     function renderDrawer() {
       const p = projects.find(x => x.id === state.selectedId);
       if (!p) return;
-      const draft = state.updDraft || { lifecycle: p.lifecycle, stage: p.stage, health: p.health };
+      const draft = state.updDraft || { lifecycle: p.lifecycle, stage: p.stage, health: p.health, text: '', decisionChecked: Boolean(p.decisionNeeded), decisionText: p.decisionNeeded || '' };
       const doneCount = p.milestones.filter(m => m.done).length;
 
       document.getElementById('drawerContent').innerHTML = `
@@ -3119,12 +3581,12 @@
           <div class="flex items-start justify-between gap-3">
             <div class="space-y-1.5 min-w-0">
               <div class="flex flex-wrap items-center gap-2">
+                ${renderBlockTag(p.blockId)}
                 <span class="text-xs px-2.5 py-0.5 rounded-md bg-[var(--content)] text-[var(--secondary-text)] inline-flex items-center gap-1.5">
                   <span class="status-dot" style="background:${getStage(p.stage).dot}"></span>
                   ${getStage(p.stage).label}
                 </span>
                 ${renderHealthBadge(p.health)}
-                ${renderExecBadge(p)}
               </div>
               <div class="flex items-center gap-2 pt-1">
                 ${renderPriorityIcon(p.priority)}
@@ -3136,7 +3598,7 @@
           </div>
 
           <div class="mt-3.5 pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="text-[var(--muted-foreground)]">Срочность проекта:</span>
+            <span class="text-[var(--muted-foreground)]">Срочность задачи:</span>
             <div class="inline-flex p-0.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">
               ${['low', 'medium', 'high'].map(key => `
                 <button onclick="changePriority('${p.id}', '${key}')" class="px-2.5 py-1 rounded-md font-medium transition cursor-pointer ${p.priority === key ? 'tab-active' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
@@ -3160,8 +3622,29 @@
 
           <!-- Key Info Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="surface-card rounded-xl p-3.5 space-y-2">
+              <div class="text-[var(--muted-foreground)]">Основной блок</div>
+              ${renderCustomSelect({
+                key: 'drawer-block',
+                value: p.blockId,
+                fullWidth: true,
+                options: blocks.map(b => ({ value: b.id, label: b.name, dot: b.color })),
+                onSelect: val => changeBlock(p.id, val)
+              })}
+              <div class="text-[var(--muted-foreground)] truncate">Заказчик: ${p.sponsor}</div>
+            </div>
+            <div class="surface-card rounded-xl p-3.5 space-y-2">
+              <div class="text-[var(--muted-foreground)]">Плановый срок</div>
+              ${renderDateTrigger({
+                key: 'drawer-date',
+                valueIso: p.targetIso,
+                fullWidth: true,
+                onSelect: iso => changeTargetDate(p.id, iso)
+              })}
+              <div class="text-[var(--muted-foreground)] truncate">Демо: ${p.nextDemo}</div>
+            </div>
             <div class="surface-card rounded-xl p-3.5">
-              <div class="text-[var(--muted-foreground)]">Ведёт проект (внутри)</div>
+              <div class="text-[var(--muted-foreground)]">Ведёт задачу (внутри)</div>
               <div class="font-medium text-sm mt-1">${p.lead}</div>
               <div class="text-[var(--muted-foreground)] mt-0.5">${p.leadRole}</div>
             </div>
@@ -3174,21 +3657,6 @@
                 <div class="font-medium text-sm mt-1">Своя команда</div>
                 <div class="text-[var(--muted-foreground)] mt-0.5">Внутренняя разработка</div>
               `}
-            </div>
-            <div class="surface-card rounded-xl p-3.5">
-              <div class="text-[var(--muted-foreground)]">Направление и заказчик</div>
-              <div class="font-medium text-sm mt-1">${p.department}</div>
-              <div class="text-[var(--muted-foreground)] mt-0.5">${p.sponsor}</div>
-            </div>
-            <div class="surface-card rounded-xl p-3.5 space-y-2">
-              <div class="text-[var(--muted-foreground)]">Плановый срок</div>
-              ${renderDateTrigger({
-                key: 'drawer-date',
-                valueIso: p.targetIso,
-                fullWidth: true,
-                onSelect: iso => changeTargetDate(p.id, iso)
-              })}
-              <div class="text-[var(--muted-foreground)] truncate">Демо: ${p.nextDemo}</div>
             </div>
           </div>
 
@@ -3224,7 +3692,7 @@
             </div>
           </div>
 
-          <!-- Quick Status Update Form (Custom Selects!) -->
+          <!-- Quick Status Update Form -->
           <div class="surface-card rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold">Обновить статус</span>
@@ -3343,8 +3811,8 @@
         decisionText: p.decisionNeeded || ''
       };
 
-      saveProjects();
-      showToast('Статус проекта обновлён');
+      saveData();
+      showToast('Статус задачи обновлён');
       render();
       renderDrawer();
     }
@@ -3352,6 +3820,7 @@
     function setTheme(t) { state.theme = t; try { localStorage.setItem(THEME_KEY, t); } catch (_) {} syncControls(); }
     function setView(v) { closeUiDropdown(); state.view = v; syncControls(); render(); }
     function setLifecycle(lc) { state.lifecycle = lc; syncControls(); render(); }
+    function setBlockFilter(b) { state.blockFilter = b; render(); }
     function setExecFilter(val) { state.execFilter = val; syncControls(); render(); }
     function toggleDecisionOnly() { state.decisionOnly = !state.decisionOnly; syncControls(); render(); }
     function toggleRiskOnly() { state.riskOnly = !state.riskOnly; syncControls(); render(); }
@@ -3391,18 +3860,19 @@
     function render() {
       renderKPIs();
       renderLifecycleTabs();
+      renderBlockPills();
       const main = document.getElementById('mainView');
       if (state.view === 'digest') {
         main.innerHTML = renderDigest();
       } else {
         const list = getFilteredProjects();
-        main.innerHTML = state.view === 'table' ? renderTable(list) : renderBoard(list);
+        main.innerHTML = state.view === 'table' ? renderGroupedBlocks(list) : renderBoard(list);
       }
     }
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        if (activePopoverKey) { closeUiDropdown(); return; }
+        if (activeDropdownKey) { closeUiDropdown(); return; }
         closeDrawer();
       }
       const tag = (e.target && e.target.tagName || '').toLowerCase();
@@ -3462,7 +3932,6 @@
     window.addEventListener('scroll', hideTooltip, true);
     document.addEventListener('mousedown', hideTooltip);
 
-    renderDeptSelect();
     syncControls();
     render();
   </script>
