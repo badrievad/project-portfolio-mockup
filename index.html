@@ -297,6 +297,9 @@
   .mt-3\.5 {
     margin-top: calc(var(--spacing) * 3.5);
   }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
   .mb-1\.5 {
     margin-bottom: calc(var(--spacing) * 1.5);
   }
@@ -333,9 +336,6 @@
   .h-1\.5 {
     height: calc(var(--spacing) * 1.5);
   }
-  .h-2\.5 {
-    height: calc(var(--spacing) * 2.5);
-  }
   .h-4 {
     height: calc(var(--spacing) * 4);
   }
@@ -365,9 +365,6 @@
   }
   .w-1\.5 {
     width: calc(var(--spacing) * 1.5);
-  }
-  .w-2\.5 {
-    width: calc(var(--spacing) * 2.5);
   }
   .w-4 {
     width: calc(var(--spacing) * 4);
@@ -444,6 +441,9 @@
   }
   .grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .grid-cols-7 {
     grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -1321,6 +1321,40 @@
     .block-card.is-dimmed:hover {
       opacity: 0.9;
     }
+    .block-card .block-edit-trigger {
+      opacity: 0;
+      transition: opacity 140ms ease, background 140ms ease, color 140ms ease;
+    }
+    .block-card:hover .block-edit-trigger,
+    .block-card:focus-within .block-edit-trigger {
+      opacity: 1;
+    }
+    @media (hover: none) {
+      .block-card .block-edit-trigger { opacity: 0.65; }
+    }
+
+    .icon-pick-btn {
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-foreground);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+    }
+    .icon-pick-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--foreground);
+      background: var(--content);
+    }
+    .icon-pick-btn.is-selected {
+      border-color: var(--foreground);
+      background: var(--foreground);
+      color: var(--background);
+    }
 
     .icon-well {
       width: 30px;
@@ -1886,22 +1920,48 @@
       low: { label: 'Низкий', tooltip: 'Низкий приоритет', rank: 1, bars: 1, color: 'var(--placeholder)' }
     };
 
-    const BLOCK_COLORS = [
-      { id: '#8b5cf6', label: 'Фиолетовый' },
-      { id: '#2563eb', label: 'Синий' },
-      { id: '#0ea5e9', label: 'Голубой' },
-      { id: '#10b981', label: 'Изумрудный' },
-      { id: '#f59e0b', label: 'Янтарный' },
-      { id: '#ec4899', label: 'Розовый' }
-    ];
-
     const BLOCK_ICONS = {
       ai: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>`,
       asu: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>`,
       client: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>`,
       analytics: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>`,
+      finance: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>`,
+      logistics: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>`,
+      marketing: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>`,
+      hr: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      security: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>`,
+      infra: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`,
+      integration: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>`,
       default: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>`
     };
+
+    const BLOCK_ICON_OPTIONS = [
+      { id: 'ai', label: 'ИИ и автоматизация', keywords: ['ии', 'ai', 'нейро', 'llm', 'бот', 'автомат', 'ml', 'gpt', 'агент'] },
+      { id: 'asu', label: 'АСУ, ERP и учёт', keywords: ['асу', 'erp', '1с', '1c', 'учёт', 'учет', 'производ', 'бэкенд', 'систем'] },
+      { id: 'client', label: 'Клиентские сервисы', keywords: ['клиент', 'прилож', 'мобил', 'сайт', 'портал', 'кабинет', 'b2b', 'b2c', 'веб', 'web'] },
+      { id: 'analytics', label: 'Аналитика и BI', keywords: ['аналит', 'bi', 'дашборд', 'отчет', 'отчёт', 'метрик', 'данн', 'data'] },
+      { id: 'finance', label: 'Финансы и бухгалтерия', keywords: ['финанс', 'бухг', 'бюджет', 'казнач', 'оплат', 'биллинг', 'деньг', 'экономик', 'налог'] },
+      { id: 'logistics', label: 'Склад и логистика', keywords: ['склад', 'логист', 'доставк', 'закуп', 'постав', 'товар', 'wms', 'перемещ'] },
+      { id: 'marketing', label: 'Маркетинг и продажи', keywords: ['маркет', 'продаж', 'crm', 'реклам', 'лид', 'бренд', 'трафик'] },
+      { id: 'hr', label: 'HR и команда', keywords: ['hr', 'кадр', 'персонал', 'команд', 'найм', 'обучен', 'табел', 'сотрудн'] },
+      { id: 'security', label: 'Безопасность и право', keywords: ['безопас', 'иб', 'sec', 'прав', 'юрид', 'комплаенс', 'доступ', 'аудит'] },
+      { id: 'infra', label: 'Инфраструктура и облако', keywords: ['инфра', 'облак', 'cloud', 'devops', 'сеть', 'хостинг', 'сервер', 'ит', 'it'] },
+      { id: 'integration', label: 'Интеграции и API', keywords: ['интеграц', 'api', 'обмен', 'шин', 'шлюз', 'коннект', 'сервис'] },
+      { id: 'default', label: 'Общее направление', keywords: [] }
+    ];
+
+    function suggestBlockIcon(text) {
+      const lower = (text || '').toLowerCase();
+      if (!lower.trim()) return 'default';
+      for (const opt of BLOCK_ICON_OPTIONS) {
+        if (opt.keywords.some(kw => lower.includes(kw))) return opt.id;
+      }
+      return 'default';
+    }
+
+    function pencilSvg(size = 12) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>`;
+    }
 
     const MONTHS_SHORT = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
     const MONTHS_FULL = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
@@ -1928,15 +1988,14 @@
       return `${n} задач`;
     }
 
-    const STORAGE_KEY = "portfolio_mockup_data_v6";
-    const THEME_KEY = "portfolio_mockup_theme_v6";
+    const STORAGE_KEY = "portfolio_mockup_data_v7";
+    const THEME_KEY = "portfolio_mockup_theme_v7";
     const DEFAULT_BLOCKS = [
       {
         id: 'ai',
         name: 'ИИ',
         description: 'Автоматизация процессов и внедрение ИИ-инструментов',
         owner: 'Алексей Орлов',
-        color: '#8b5cf6',
         icon: 'ai'
       },
       {
@@ -1944,7 +2003,6 @@
         name: 'АСУ',
         description: 'Учёт, склад, ERP и производственные контуры',
         owner: 'Мария Соколова',
-        color: '#2563eb',
         icon: 'asu'
       },
       {
@@ -1952,7 +2010,6 @@
         name: 'Клиентские сервисы',
         description: 'Мобильное приложение, B2B-кабинет и сайт',
         owner: 'Мария Соколова',
-        color: '#0ea5e9',
         icon: 'client'
       },
       {
@@ -1960,7 +2017,6 @@
         name: 'Аналитика и финансы',
         description: 'Управленческая отчётность, BI и юнит-экономика',
         owner: 'Игорь Титов',
-        color: '#10b981',
         icon: 'analytics'
       }
     ];
@@ -2618,7 +2674,7 @@
     }
 
     function getBlock(id) {
-      return blocks.find(b => b.id === id) || { id: 'other', name: 'Прочее', description: '', owner: '—', color: '#64748b', icon: 'default' };
+      return blocks.find(b => b.id === id) || { id: 'other', name: 'Прочее', description: '', owner: '—', icon: 'default' };
     }
 
     function getStage(id) {
@@ -2732,13 +2788,15 @@
         const offPct = total ? (off / total) * 100 : 0;
 
         return `
-          <button
-            type="button"
+          <div
+            role="button"
+            tabindex="0"
             onclick="toggleBlockFocus('${b.id}')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBlockFocus('${b.id}')}"
             class="block-card ${isDimmed ? 'is-dimmed' : ''} text-left flex flex-col justify-between h-full p-3.5 sm:p-4 min-w-0"
             style="${isSelected ? 'border-color:var(--foreground); box-shadow: 0 0 0 1px var(--foreground), var(--card-shadow-hover);' : ''}"
           >
-            <!-- Top Row: Monochrome Icon + Name + Count -->
+            <!-- Top Row: Monochrome Icon + Name + Edit + Count -->
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="icon-well" style="background:var(--content); color:var(--secondary-text)">
@@ -2749,7 +2807,16 @@
                   <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5 truncate">${b.owner}</div>
                 </div>
               </div>
-              <span class="text-xl sm:text-2xl font-semibold tracking-tight tabular-nums leading-none shrink-0 text-[var(--foreground)]">${total}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); openEditBlockDrawer('${b.id}')"
+                  class="block-edit-trigger w-6 h-6 rounded-md inline-flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] cursor-pointer"
+                  data-tooltip="Редактировать блок"
+                  aria-label="Редактировать блок ${b.name}"
+                >${pencilSvg(12)}</button>
+                <span class="text-xl sm:text-2xl font-semibold tracking-tight tabular-nums leading-none text-[var(--foreground)]">${total}</span>
+              </div>
             </div>
 
             <!-- Middle Row: Calm Health Bar (neutral for healthy, subtle color only for risk/issue) -->
@@ -2775,7 +2842,7 @@
                     : `<span class="text-[var(--placeholder)] shrink-0">—</span>`)
               }
             </div>
-          </button>
+          </div>
         `;
       }).join('');
     }
@@ -2919,6 +2986,10 @@
                         <span>${riskCount} риск</span>
                       </span>
                     ` : '')}
+
+                    <button type="button" onclick="openEditBlockDrawer('${block.id}')" class="btn-secondary text-xs w-7 h-7 p-0" data-tooltip="Редактировать блок «${block.name}»" aria-label="Редактировать блок ${block.name}">
+                      ${pencilSvg(12)}
+                    </button>
 
                     <button type="button" onclick="openCreateDrawer('${block.id}')" class="btn-secondary text-xs px-2 sm:px-2.5 py-1" data-tooltip="Добавить задачу в блок «${block.name}»">
                       <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M8 3.25v9.5M3.25 8h9.5"/></svg>
@@ -3526,12 +3597,40 @@
       state.selectedId = null;
       state.createDraft = null;
       state.createBlockDraft = {
+        mode: 'create',
+        editId: null,
         name: '',
         description: '',
         owner: 'Мария Соколова',
-        color: '#8b5cf6'
+        icon: 'default',
+        iconManual: false,
+        confirmDelete: false,
+        moveTargetId: ''
       };
-      renderCreateBlockDrawer();
+      renderBlockDrawer();
+      document.getElementById('drawerOverlay').classList.remove('hidden');
+      setTimeout(() => document.getElementById('newBlockName')?.focus(), 50);
+    }
+
+    function openEditBlockDrawer(blockId) {
+      const b = blocks.find(x => x.id === blockId);
+      if (!b) return;
+      closeUiDropdown();
+      state.selectedId = null;
+      state.createDraft = null;
+      const fallbackTarget = blocks.find(x => x.id !== blockId);
+      state.createBlockDraft = {
+        mode: 'edit',
+        editId: b.id,
+        name: b.name || '',
+        description: b.description || '',
+        owner: b.owner || '',
+        icon: b.icon || 'default',
+        iconManual: true,
+        confirmDelete: false,
+        moveTargetId: fallbackTarget ? fallbackTarget.id : ''
+      };
+      renderBlockDrawer();
       document.getElementById('drawerOverlay').classList.remove('hidden');
       setTimeout(() => document.getElementById('newBlockName')?.focus(), 50);
     }
@@ -3547,27 +3646,76 @@
       if (own) d.owner = own.value;
     }
 
-    function renderCreateBlockDrawer() {
+    function onBlockTitleInput() {
+      syncBlockInputs();
+      const d = state.createBlockDraft;
+      if (!d || d.iconManual) return;
+      const suggested = suggestBlockIcon(`${d.name} ${d.description}`);
+      if (suggested !== d.icon) {
+        d.icon = suggested;
+        updateBlockIconPickerDom();
+      }
+    }
+
+    function selectBlockIcon(iconId) {
+      syncBlockInputs();
       const d = state.createBlockDraft;
       if (!d) return;
+      d.icon = iconId;
+      d.iconManual = true;
+      updateBlockIconPickerDom();
+    }
+
+    function updateBlockIconPickerDom() {
+      const d = state.createBlockDraft;
+      if (!d) return;
+      document.querySelectorAll('[data-block-icon-opt]').forEach(btn => {
+        const id = btn.getAttribute('data-block-icon-opt');
+        btn.classList.toggle('is-selected', id === d.icon);
+      });
+      const hint = document.getElementById('blockIconAutoHint');
+      const chosen = BLOCK_ICON_OPTIONS.find(o => o.id === d.icon);
+      if (hint) {
+        if (!d.iconManual && d.icon !== 'default' && chosen) {
+          hint.textContent = `Подобрана автоматически: ${chosen.label.toLowerCase()}`;
+        } else if (!d.iconManual) {
+          hint.textContent = 'Подбирается автоматически по названию или выберите вручную';
+        } else if (chosen) {
+          hint.textContent = chosen.label;
+        }
+      }
+    }
+
+    function renderBlockDrawer() {
+      const d = state.createBlockDraft;
+      if (!d) return;
+      const isEdit = d.mode === 'edit';
+      const chosenIcon = BLOCK_ICON_OPTIONS.find(o => o.id === d.icon);
+      const iconHintText = (!d.iconManual && d.icon !== 'default' && chosenIcon)
+        ? `Подобрана автоматически: ${chosenIcon.label.toLowerCase()}`
+        : (!d.iconManual ? 'Подбирается автоматически по названию или выберите вручную' : (chosenIcon ? chosenIcon.label : ''));
+
+      const linkedTasksCount = isEdit ? projects.filter(p => p.blockId === d.editId).length : 0;
+      const otherBlocks = isEdit ? blocks.filter(b => b.id !== d.editId) : [];
+
       document.getElementById('drawerContent').innerHTML = `
         <div class="p-5 border-b border-[var(--border)] bg-[var(--card)] sticky top-0 z-10 flex items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-semibold leading-snug">Новый основной блок</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Крупное направление (например: ИИ, АСУ, Маркетинг), внутри которого живут задачи</p>
+            <h2 class="text-lg font-semibold leading-snug">${isEdit ? 'Настройки блока' : 'Новый основной блок'}</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${isEdit ? 'Измените название, куратора, описание или иконку направления' : 'Крупное направление (например: ИИ, АСУ, Маркетинг), внутри которого живут задачи'}</p>
           </div>
           <button onclick="closeDrawer()" class="btn-secondary text-xs px-2.5 py-1.5">Закрыть</button>
         </div>
 
-        <form onsubmit="submitNewBlock(event)" class="p-5 space-y-4 flex-1 text-xs">
+        <form onsubmit="submitBlockForm(event)" class="p-5 space-y-4 flex-1 text-xs">
           <div class="space-y-1.5">
             <label class="font-medium text-[var(--foreground)] block">Название блока *</label>
-            <input id="newBlockName" required type="text" value="${d.name.replace(/"/g, '&quot;')}" placeholder="Например: Инфраструктура или 1С / Учёт" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <input id="newBlockName" required type="text" oninput="onBlockTitleInput()" value="${d.name.replace(/"/g, '&quot;')}" placeholder="Например: Инфраструктура, Логистика или 1С / Учёт" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
           </div>
 
           <div class="space-y-1.5">
             <label class="font-medium text-[var(--foreground)] block">Короткое описание</label>
-            <input id="newBlockDesc" type="text" value="${d.description.replace(/"/g, '&quot;')}" placeholder="Какие задачи входят в этот блок" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <input id="newBlockDesc" type="text" oninput="onBlockTitleInput()" value="${d.description.replace(/"/g, '&quot;')}" placeholder="Какие задачи входят в этот блок" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
           </div>
 
           <div class="space-y-1.5">
@@ -3575,39 +3723,101 @@
             <input id="newBlockOwner" type="text" value="${d.owner.replace(/"/g, '&quot;')}" placeholder="Кто отвечает за направление" class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
           </div>
 
-          <div class="space-y-1.5">
-            <label class="font-medium text-[var(--foreground)] block">Цвет метки</label>
-            <div class="flex flex-wrap gap-2">
-              ${BLOCK_COLORS.map(c => `
-                <button type="button" onclick="syncBlockInputs(); state.createBlockDraft.color='${c.id}'; renderCreateBlockDrawer()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border transition cursor-pointer ${d.color === c.id ? 'border-[var(--primary)] bg-[var(--content)] text-[var(--foreground)] font-medium' : 'border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]'}">
-                  <span class="w-2.5 h-2.5 rounded-full" style="background:${c.id}"></span>
-                  <span>${c.label}</span>
-                </button>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="font-medium text-[var(--foreground)]">Иконка</label>
+              <span id="blockIconAutoHint" class="text-[11px] text-[var(--muted-foreground)] truncate">${iconHintText}</span>
+            </div>
+            <div class="grid grid-cols-6 gap-2">
+              ${BLOCK_ICON_OPTIONS.map(opt => `
+                <button
+                  type="button"
+                  data-block-icon-opt="${opt.id}"
+                  onclick="selectBlockIcon('${opt.id}')"
+                  data-tooltip="${opt.label}"
+                  aria-label="${opt.label}"
+                  class="icon-pick-btn ${d.icon === opt.id ? 'is-selected' : ''}"
+                >${BLOCK_ICONS[opt.id]}</button>
               `).join('')}
             </div>
           </div>
 
           <div class="pt-3 border-t border-[var(--border)] flex items-center justify-end gap-2">
             <button type="button" onclick="closeDrawer()" class="btn-secondary text-xs px-3.5 py-2">Отмена</button>
-            <button type="submit" class="btn-primary text-xs px-4 py-2">Создать блок</button>
+            <button type="submit" class="btn-primary text-xs px-4 py-2">${isEdit ? 'Сохранить изменения' : 'Создать блок'}</button>
           </div>
+
+          ${isEdit && otherBlocks.length > 0 ? `
+            <div class="pt-4 mt-4 border-t border-[var(--border)]">
+              ${!d.confirmDelete ? `
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-medium text-[var(--foreground)]">Удаление блока</div>
+                    <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${linkedTasksCount ? `Внутри ${pluralTasks(linkedTasksCount)} — перед удалением можно перенести их в другой блок` : 'В блоке нет задач, его можно безопасно удалить'}</div>
+                  </div>
+                  <button type="button" onclick="syncBlockInputs(); state.createBlockDraft.confirmDelete=true; renderBlockDrawer()" class="btn-secondary text-xs px-3 py-1.5 shrink-0" style="color:var(--error)">Удалить</button>
+                </div>
+              ` : `
+                <div class="surface-card rounded-xl p-3.5 space-y-3" style="border-left: 3px solid var(--error)">
+                  <div class="font-medium text-[var(--foreground)]">Удалить блок «${d.name || 'без названия'}»?</div>
+                  ${linkedTasksCount ? `
+                    <div class="space-y-1.5">
+                      <div class="text-[11px] text-[var(--muted-foreground)]">Куда перенести ${pluralTasks(linkedTasksCount)} из этого блока:</div>
+                      ${renderCustomSelect({
+                        key: 'delete-block-target',
+                        value: d.moveTargetId || otherBlocks[0].id,
+                        fullWidth: true,
+                        openUp: true,
+                        options: otherBlocks.map(ob => ({ value: ob.id, label: ob.name })),
+                        onSelect: val => { syncBlockInputs(); state.createBlockDraft.moveTargetId = val; renderBlockDrawer(); }
+                      })}
+                    </div>
+                  ` : `<div class="text-[11px] text-[var(--muted-foreground)]">В блоке нет задач. Действие удалит только само направление.</div>`}
+                  <div class="flex items-center justify-end gap-2">
+                    <button type="button" onclick="syncBlockInputs(); state.createBlockDraft.confirmDelete=false; renderBlockDrawer()" class="btn-secondary text-xs px-3 py-1.5">Отмена</button>
+                    <button type="button" onclick="confirmDeleteBlock()" class="btn-secondary text-xs px-3 py-1.5 font-medium" style="color:var(--error); border-color: color-mix(in srgb, var(--error) 40%, var(--border))">
+                      ${linkedTasksCount ? 'Перенести задачи и удалить' : 'Подтвердить удаление'}
+                    </button>
+                  </div>
+                </div>
+              `}
+            </div>
+          ` : ''}
         </form>
       `;
     }
 
-    function submitNewBlock(e) {
+    function submitBlockForm(e) {
       e.preventDefault();
       syncBlockInputs();
       const d = state.createBlockDraft;
       if (!d || !d.name.trim()) return;
+      const cleanName = d.name.trim();
+      const cleanDesc = d.description.trim() || 'Направление портфеля';
+      const cleanOwner = d.owner.trim() || 'Руководство';
+
+      if (d.mode === 'edit' && d.editId) {
+        const blk = blocks.find(b => b.id === d.editId);
+        if (!blk) return;
+        blk.name = cleanName;
+        blk.description = cleanDesc;
+        blk.owner = cleanOwner;
+        blk.icon = d.icon || 'default';
+        closeDrawer();
+        syncControls();
+        render();
+        saveData();
+        showToast(`Блок «${cleanName}» обновлён`);
+        return;
+      }
+
       const id = 'blk_' + Date.now();
       blocks.push({
         id,
-        name: d.name.trim(),
-        description: d.description.trim() || 'Направление портфеля',
-        owner: d.owner.trim() || 'Руководство',
-        color: d.color,
-        icon: 'default'
+        name: cleanName,
+        description: cleanDesc,
+        owner: cleanOwner,
+        icon: d.icon || suggestBlockIcon(`${cleanName} ${cleanDesc}`)
       });
       state.blockFilter = 'all';
       state.lifecycle = 'active';
@@ -3616,7 +3826,35 @@
       syncControls();
       render();
       saveData();
-      showToast(`Блок «${d.name.trim()}» добавлен`);
+      showToast(`Блок «${cleanName}» добавлен`);
+    }
+
+    function confirmDeleteBlock() {
+      const d = state.createBlockDraft;
+      if (!d || d.mode !== 'edit' || !d.editId || blocks.length <= 1) return;
+      const idx = blocks.findIndex(b => b.id === d.editId);
+      if (idx === -1) return;
+      const removed = blocks[idx];
+      const otherBlocks = blocks.filter(b => b.id !== d.editId);
+      const targetId = (d.moveTargetId && otherBlocks.some(b => b.id === d.moveTargetId)) ? d.moveTargetId : otherBlocks[0].id;
+      const targetBlock = blocks.find(b => b.id === targetId);
+
+      let moved = 0;
+      projects.forEach(p => {
+        if (p.blockId === d.editId) {
+          p.blockId = targetId;
+          moved++;
+        }
+      });
+
+      blocks.splice(idx, 1);
+      if (state.blockFilter === d.editId) state.blockFilter = 'all';
+      delete state.collapsedBlocks[d.editId];
+      closeDrawer();
+      syncControls();
+      render();
+      saveData();
+      showToast(moved > 0 ? `Блок «${removed.name}» удалён, ${pluralTasks(moved)} перенесено в «${targetBlock.name}»` : `Блок «${removed.name}» удалён`);
     }
 
     function openCreateDrawer(presetBlockId) {
@@ -3677,7 +3915,7 @@
               key: 'create-block',
               value: d.blockId,
               fullWidth: true,
-              options: blocks.map(b => ({ value: b.id, label: b.name, dot: b.color })),
+              options: blocks.map(b => ({ value: b.id, label: b.name })),
               onSelect: val => { syncCreateTextInputs(); state.createDraft.blockId = val; renderCreateDrawer(); }
             })}
           </div>
@@ -3973,7 +4211,7 @@
                 key: 'drawer-block',
                 value: p.blockId,
                 fullWidth: true,
-                options: blocks.map(b => ({ value: b.id, label: b.name, dot: b.color })),
+                options: blocks.map(b => ({ value: b.id, label: b.name })),
                 onSelect: val => changeBlock(p.id, val)
               })}
               <div class="text-[var(--muted-foreground)] truncate">Заказчик: ${p.sponsor}</div>
